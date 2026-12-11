@@ -34,7 +34,7 @@ def generate_healthcare(seed: int = 7, scale: float = 1.0, tenant_id: str = "hea
         for sy in rng.sample(syms, 3):
             ds.add_rel("HAS_SYMPTOM", c, sy)
 
-    pairs = list({(rng.choice(meds), rng.choice(conds)) for _ in range(s(120))})
+    pairs = sorted({(rng.choice(meds), rng.choice(conds)) for _ in range(s(120))})
     for m, c in pairs:
         ds.add_rel("INVESTIGATED_FOR", m, c)
 
@@ -77,7 +77,7 @@ def generate_healthcare(seed: int = 7, scale: float = 1.0, tenant_id: str = "hea
         g = ds.add_entity("ClinicalGuideline", f"hc-guide-{i:03d}", f"Guideline {nm.word()}")
         refs = set(rng.sample(docs, 4))
         guideline_refs[g] = refs
-        for d in refs:
+        for d in sorted(refs):
             ds.add_rel("REFERENCES", g, d)
         ds.add_doc(f"{g}-text", ds.name_of(g), "guideline",
                    f"{ds.name_of(g)} summarises evidence from selected research reports.", [g])
@@ -88,7 +88,7 @@ def generate_healthcare(seed: int = 7, scale: float = 1.0, tenant_id: str = "hea
         g = rng.choice(list(guideline_refs))
         refs = set(rng.sample(sorted(guideline_refs[g]), 2)) | set(rng.sample(docs, 2))
         policy_refs[p] = refs
-        for d in refs:
+        for d in sorted(refs):
             ds.add_rel("REFERENCES", p, d)
         ds.add_rel("GOVERNS", p, rng.choice(orgs))
         ds.add_doc(f"{p}-text", ds.name_of(p), "policy",

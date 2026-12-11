@@ -110,7 +110,7 @@ def generate_finance(seed: int = 11, scale: float = 1.0, tenant_id: str = "finan
             flagged.append(t)
     org_set = set(orgs)
     for o, cps in org_cps.items():
-        for cp in cps:
+        for cp in sorted(cps):
             ds.add_rel("TRANSACTS_WITH", o, cp)
 
     # Account profile documents (what a conventional RAG corpus would contain)

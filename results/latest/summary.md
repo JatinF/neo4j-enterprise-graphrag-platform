@@ -1,36 +1,36 @@
 # Benchmark results: conventional RAG vs GraphRAG
 
-Generated 2026-12-11T06:34:38.575716+00:00 · Neo4j 5.26.35 enterprise · embedder `hashing-256` · errors: 0
+Generated 2026-12-11T06:39:38.607171+00:00 · Neo4j 5.26.35 enterprise · embedder `hashing-256` · errors: 0
 
 ## Overall (all questions)
 
 | Strategy | n | Precision | Recall | F1 | Exact | MRR | nDCG@10 | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| R1 Vector RAG (baseline) | 163 | 0.184 | 0.402 | 0.199 | 0.025 | 0.437 | 0.384 | 6.1 | 10.1 |
-| R2 Hybrid RAG (vector + full-text, RRF) | 163 | 0.148 | 0.431 | 0.187 | 0.000 | 0.448 | 0.402 | 12.6 | 19.0 |
-| R3 GraphRAG local expansion | 163 | 0.642 | 0.531 | 0.514 | 0.411 | 0.660 | 0.538 | 12.2 | 25.3 |
-| R4 Text2Cypher (template catalogue) | 163 | 0.670 | 0.667 | 0.667 | 0.632 | 0.676 | 0.664 | 13.3 | 65.4 |
-| R6 GraphRAG router | 163 | 0.675 | 0.684 | 0.674 | 0.632 | 0.682 | 0.671 | 10.1 | 21.3 |
+| R1 Vector RAG (baseline) | 163 | 0.164 | 0.397 | 0.188 | 0.018 | 0.436 | 0.388 | 2.9 | 5.3 |
+| R2 Hybrid RAG (vector + full-text, RRF) | 163 | 0.145 | 0.441 | 0.184 | 0.000 | 0.439 | 0.405 | 6.5 | 12.4 |
+| R3 GraphRAG local expansion | 163 | 0.635 | 0.518 | 0.505 | 0.411 | 0.656 | 0.535 | 8.8 | 16.9 |
+| R4 Text2Cypher (template catalogue) | 163 | 0.668 | 0.668 | 0.666 | 0.632 | 0.686 | 0.668 | 6.2 | 27.2 |
+| R6 GraphRAG router | 163 | 0.671 | 0.676 | 0.670 | 0.632 | 0.690 | 0.673 | 6.1 | 16.4 |
 
 ## F1 by question category
 
 | Strategy | aggregation | comparison | multi_hop | single_hop |
 |---|---|---|---|---|
-| R1 Vector RAG (baseline) | 0.312 | 0.030 | 0.078 | 0.410 |
-| R2 Hybrid RAG (vector + full-text, RRF) | 0.323 | 0.025 | 0.083 | 0.360 |
-| R3 GraphRAG local expansion | 0.302 | 0.041 | 0.385 | 1.000 |
-| R4 Text2Cypher (template catalogue) | 0.283 | 0.000 | 0.733 | 1.000 |
-| R6 GraphRAG router | 0.302 | 0.041 | 0.733 | 1.000 |
+| R1 Vector RAG (baseline) | 0.294 | 0.017 | 0.071 | 0.398 |
+| R2 Hybrid RAG (vector + full-text, RRF) | 0.349 | 0.028 | 0.080 | 0.345 |
+| R3 GraphRAG local expansion | 0.291 | 0.018 | 0.376 | 1.000 |
+| R4 Text2Cypher (template catalogue) | 0.281 | 0.000 | 0.733 | 1.000 |
+| R6 GraphRAG router | 0.291 | 0.018 | 0.733 | 1.000 |
 
 ## F1 by domain
 
 | Strategy | healthcare | finance |
 |---|---|---|
-| R1 Vector RAG (baseline) | 0.179 | 0.226 |
-| R2 Hybrid RAG (vector + full-text, RRF) | 0.164 | 0.220 |
-| R3 GraphRAG local expansion | 0.451 | 0.602 |
+| R1 Vector RAG (baseline) | 0.163 | 0.224 |
+| R2 Hybrid RAG (vector + full-text, RRF) | 0.159 | 0.220 |
+| R3 GraphRAG local expansion | 0.437 | 0.602 |
 | R4 Text2Cypher (template catalogue) | 0.428 | 1.000 |
-| R6 GraphRAG router | 0.441 | 1.000 |
+| R6 GraphRAG router | 0.433 | 1.000 |
 
 ## Entity resolution (771 entities, 1222 records with injected variants)
 

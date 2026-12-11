@@ -156,3 +156,19 @@ def test_ngrams_cover_multiword_names():
 
     g = ngrams("Which research studies connect Medication Zorivex to Condition Ravi-lex?")
     assert "medication zorivex" in g and "condition ravi-lex" in g
+
+
+@pytest.mark.parametrize("hashseed", ["1", "2"])
+def test_generators_deterministic_across_processes(hashseed):
+    """seed and benchmark run in separate processes; set ordering must not leak into data."""
+    import os
+    import subprocess
+    import sys
+
+    code = ("import hashlib,json;from graphrag_platform.datagen import *;"
+            "d=[generate_healthcare(scale=0.3),generate_finance(scale=0.3)];"
+            "print(hashlib.sha256(json.dumps([[x.entities,x.relationships,x.documents,"
+            "[q.gold for q in x.questions]] for x in d],sort_keys=True).encode()).hexdigest())")
+    outs = {subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                           env={**os.environ, "PYTHONHASHSEED": h}).stdout for h in (hashseed, "99")}
+    assert len(outs) == 1, outs
