@@ -284,11 +284,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Ratanmar to Condition Sordexcel?",
+  "question": "Which research studies connect Medication Dexmimar to Condition Dexphaox?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-037",
-   "condition": "hc-cond-031"
+   "medication": "hc-med-036",
+   "condition": "hc-cond-023"
   },
   "gold": [
    "hc-study-0017",
@@ -300,11 +300,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Bellubel to Condition Sorkaijor?",
+  "question": "Which research studies connect Medication Sorrador to Condition Genphami?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-054",
-   "condition": "hc-cond-001"
+   "medication": "hc-med-009",
+   "condition": "hc-cond-033"
   },
   "gold": [
    "hc-study-0035",
@@ -320,11 +320,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Venmibel to Condition Stamilex?",
+  "question": "Which research studies connect Medication Nypriqua to Condition Kaidexvi?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-008",
-   "condition": "hc-cond-002"
+   "medication": "hc-med-046",
+   "condition": "hc-cond-005"
   },
   "gold": [
    "hc-study-0001",
@@ -342,11 +342,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Ionquajor to Condition Stamilex?",
+  "question": "Which research studies connect Medication Lexphaox to Condition Lutrozo?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-049",
-   "condition": "hc-cond-002"
+   "medication": "hc-med-025",
+   "condition": "hc-cond-019"
   },
   "gold": [
    "hc-study-0132",
@@ -358,11 +358,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Bellujor to Condition Kaidexvi?",
+  "question": "Which research studies connect Medication Oxionion to Condition Vibellu?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-035",
-   "condition": "hc-cond-005"
+   "medication": "hc-med-047",
+   "condition": "hc-cond-026"
   },
   "gold": [
    "hc-study-0095",
@@ -374,11 +374,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Kellugen to Condition Zofindex?",
+  "question": "Which research studies connect Medication Ratanmar to Condition Dexhalqua?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-031",
-   "condition": "hc-cond-028"
+   "medication": "hc-med-037",
+   "condition": "hc-cond-012"
   },
   "gold": [
    "hc-study-0013",
@@ -391,11 +391,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Lupricel to Condition Stajorgen?",
+  "question": "Which research studies connect Medication Vidorlex to Condition Vivensor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-019",
-   "condition": "hc-cond-030"
+   "medication": "hc-med-033",
+   "condition": "hc-cond-013"
   },
   "gold": [
    "hc-study-0203",
@@ -407,11 +407,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Bellujor to Condition Vivensor?",
+  "question": "Which research studies connect Medication Kelvidex to Condition Genphasor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-035",
-   "condition": "hc-cond-013"
+   "medication": "hc-med-041",
+   "condition": "hc-cond-010"
   },
   "gold": [
    "hc-study-0055",
@@ -423,11 +423,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Halkeltan to Condition Martromi?",
+  "question": "Which research studies connect Medication Tanoxcel to Condition Staphara?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-048",
-   "condition": "hc-cond-017"
+   "medication": "hc-med-027",
+   "condition": "hc-cond-032"
   },
   "gold": [
    "hc-study-0021",
@@ -439,11 +439,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Kelvidex to Condition Zofindex?",
+  "question": "Which research studies connect Medication Genkelhal to Condition Martromi?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-041",
-   "condition": "hc-cond-028"
+   "medication": "hc-med-015",
+   "condition": "hc-cond-017"
   },
   "gold": [
    "hc-study-0187",
@@ -455,11 +455,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Genkelhal to Condition Kaidexvi?",
+  "question": "Which research studies connect Medication Venmibel to Condition Kelluvi?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-015",
-   "condition": "hc-cond-005"
+   "medication": "hc-med-008",
+   "condition": "hc-cond-038"
   },
   "gold": [
    "hc-study-0032",
@@ -471,11 +471,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Kaicelcel to Condition Venzoox?",
+  "question": "Which research studies connect Medication Kelstaion to Condition Dexphaox?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-017",
-   "condition": "hc-cond-006"
+   "medication": "hc-med-016",
+   "condition": "hc-cond-023"
   },
   "gold": [
    "hc-study-0073",
@@ -487,11 +487,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Ionquajor to Condition Dexphaox?",
+  "question": "Which research studies connect Medication Celquador to Condition Genvijor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-049",
-   "condition": "hc-cond-023"
+   "medication": "hc-med-004",
+   "condition": "hc-cond-025"
   },
   "gold": [
    "hc-study-0012",
@@ -506,11 +506,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Kaicelcel to Condition Tanlusta?",
+  "question": "Which research studies connect Medication Genkelhal to Condition Sorkaijor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-017",
-   "condition": "hc-cond-007"
+   "medication": "hc-med-015",
+   "condition": "hc-cond-001"
   },
   "gold": [
    "hc-study-0003",
@@ -526,11 +526,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Finphapha to Condition Halnydor?",
+  "question": "Which research studies connect Medication Bellujor to Condition Marluny?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-057",
-   "condition": "hc-cond-018"
+   "medication": "hc-med-035",
+   "condition": "hc-cond-014"
   },
   "gold": [
    "hc-study-0170",
@@ -542,11 +542,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Lexphaox to Condition Lutrozo?",
+  "question": "Which research studies connect Medication Kellugen to Condition Venvenpri?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-025",
-   "condition": "hc-cond-019"
+   "medication": "hc-med-031",
+   "condition": "hc-cond-003"
   },
   "gold": [
    "hc-study-0018",
@@ -558,11 +558,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Halkeltan to Condition Zofindex?",
+  "question": "Which research studies connect Medication Lulexlex to Condition Vibellu?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-048",
-   "condition": "hc-cond-028"
+   "medication": "hc-med-030",
+   "condition": "hc-cond-026"
   },
   "gold": [
    "hc-study-0016",
@@ -580,11 +580,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Dorpribel to Condition Migencel?",
+  "question": "Which research studies connect Medication Trokaipha to Condition Kailexven?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-028",
-   "condition": "hc-cond-039"
+   "medication": "hc-med-010",
+   "condition": "hc-cond-000"
   },
   "gold": [
    "hc-study-0008",
@@ -598,11 +598,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Stafinzo to Condition Kelluvi?",
+  "question": "Which research studies connect Medication Vendorkai to Condition Oxvilex?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-014",
-   "condition": "hc-cond-038"
+   "medication": "hc-med-024",
+   "condition": "hc-cond-016"
   },
   "gold": [
    "hc-study-0117",
@@ -614,11 +614,11 @@
   "domain": "healthcare",
   "category": "multi_hop",
   "intent": "pair_studies",
-  "question": "Which research studies connect Medication Genkelhal to Condition Zotanhal?",
+  "question": "Which research studies connect Medication Bellujor to Condition Dexhalqua?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-015",
-   "condition": "hc-cond-035"
+   "medication": "hc-med-035",
+   "condition": "hc-cond-012"
   },
   "gold": [
    "hc-study-0106",
@@ -630,22 +630,14 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Kaicelcel?",
+  "question": "Which organizations are conducting research on Medication Kelstaion?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-017"
+   "medication": "hc-med-016"
   },
   "gold": [
    "hc-org-000",
-   "hc-org-001",
-   "hc-org-003",
-   "hc-org-005",
-   "hc-org-007",
-   "hc-org-009",
-   "hc-org-010",
-   "hc-org-011",
-   "hc-org-014",
-   "hc-org-015"
+   "hc-org-007"
   ]
  },
  {
@@ -659,9 +651,10 @@
    "medication": "hc-med-045"
   },
   "gold": [
-   "hc-org-005",
-   "hc-org-013",
-   "hc-org-018"
+   "hc-org-003",
+   "hc-org-007",
+   "hc-org-008",
+   "hc-org-019"
   ]
  },
  {
@@ -669,17 +662,26 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Genkelhal?",
+  "question": "Which organizations are conducting research on Medication Stafinzo?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-015"
+   "medication": "hc-med-014"
   },
   "gold": [
+   "hc-org-000",
    "hc-org-001",
+   "hc-org-002",
+   "hc-org-003",
+   "hc-org-004",
+   "hc-org-006",
+   "hc-org-007",
+   "hc-org-008",
+   "hc-org-011",
+   "hc-org-012",
    "hc-org-013",
-   "hc-org-014",
    "hc-org-015",
-   "hc-org-017"
+   "hc-org-017",
+   "hc-org-019"
   ]
  },
  {
@@ -687,13 +689,15 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Tangenmi?",
+  "question": "Which organizations are conducting research on Medication Zotanvi?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-021"
+   "medication": "hc-med-020"
   },
   "gold": [
-   "hc-org-004"
+   "hc-org-000",
+   "hc-org-015",
+   "hc-org-019"
   ]
  },
  {
@@ -707,15 +711,16 @@
    "medication": "hc-med-048"
   },
   "gold": [
+   "hc-org-000",
    "hc-org-001",
-   "hc-org-002",
    "hc-org-005",
-   "hc-org-007",
+   "hc-org-009",
+   "hc-org-010",
    "hc-org-011",
    "hc-org-012",
+   "hc-org-014",
    "hc-org-015",
    "hc-org-016",
-   "hc-org-018",
    "hc-org-019"
   ]
  },
@@ -730,9 +735,9 @@
    "medication": "hc-med-029"
   },
   "gold": [
-   "hc-org-003",
-   "hc-org-009",
-   "hc-org-016"
+   "hc-org-002",
+   "hc-org-012",
+   "hc-org-015"
   ]
  },
  {
@@ -740,15 +745,13 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Maroxpri?",
+  "question": "Which organizations are conducting research on Medication Oxvenny?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-013"
+   "medication": "hc-med-011"
   },
   "gold": [
-   "hc-org-007",
-   "hc-org-012",
-   "hc-org-017"
+   "hc-org-007"
   ]
  },
  {
@@ -762,11 +765,12 @@
    "medication": "hc-med-057"
   },
   "gold": [
-   "hc-org-001",
+   "hc-org-000",
+   "hc-org-002",
    "hc-org-007",
    "hc-org-009",
-   "hc-org-010",
-   "hc-org-016",
+   "hc-org-012",
+   "hc-org-017",
    "hc-org-018"
   ]
  },
@@ -775,18 +779,14 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Stafinzo?",
+  "question": "Which organizations are conducting research on Medication Dordexkel?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-014"
+   "medication": "hc-med-012"
   },
   "gold": [
-   "hc-org-000",
-   "hc-org-005",
-   "hc-org-011",
-   "hc-org-013",
-   "hc-org-016",
-   "hc-org-018"
+   "hc-org-007",
+   "hc-org-012"
   ]
  },
  {
@@ -794,19 +794,14 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Kelvidex?",
+  "question": "Which organizations are conducting research on Medication Phamipha?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-041"
+   "medication": "hc-med-043"
   },
   "gold": [
    "hc-org-000",
-   "hc-org-004",
-   "hc-org-005",
-   "hc-org-007",
-   "hc-org-008",
-   "hc-org-010",
-   "hc-org-012"
+   "hc-org-008"
   ]
  },
  {
@@ -820,8 +815,12 @@
    "medication": "hc-med-003"
   },
   "gold": [
-   "hc-org-003",
-   "hc-org-007",
+   "hc-org-000",
+   "hc-org-001",
+   "hc-org-004",
+   "hc-org-005",
+   "hc-org-008",
+   "hc-org-012",
    "hc-org-013"
   ]
  },
@@ -836,13 +835,14 @@
    "medication": "hc-med-028"
   },
   "gold": [
+   "hc-org-000",
    "hc-org-001",
-   "hc-org-003",
-   "hc-org-004",
+   "hc-org-005",
    "hc-org-007",
-   "hc-org-008",
    "hc-org-011",
-   "hc-org-017"
+   "hc-org-012",
+   "hc-org-013",
+   "hc-org-014"
   ]
  },
  {
@@ -850,14 +850,20 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Zotanvi?",
+  "question": "Which organizations are conducting research on Medication Lupricel?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-020"
+   "medication": "hc-med-019"
   },
   "gold": [
-   "hc-org-002",
-   "hc-org-010"
+   "hc-org-005",
+   "hc-org-011",
+   "hc-org-012",
+   "hc-org-013",
+   "hc-org-015",
+   "hc-org-016",
+   "hc-org-018",
+   "hc-org-019"
   ]
  },
  {
@@ -865,14 +871,20 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Finnyfin?",
+  "question": "Which organizations are conducting research on Medication Bellujor?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-034"
+   "medication": "hc-med-035"
   },
   "gold": [
-   "hc-org-003",
-   "hc-org-015"
+   "hc-org-000",
+   "hc-org-002",
+   "hc-org-007",
+   "hc-org-008",
+   "hc-org-010",
+   "hc-org-012",
+   "hc-org-014",
+   "hc-org-018"
   ]
  },
  {
@@ -880,15 +892,19 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Ratanmar?",
+  "question": "Which organizations are conducting research on Medication Marsorpri?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-037"
+   "medication": "hc-med-040"
   },
   "gold": [
+   "hc-org-000",
    "hc-org-003",
-   "hc-org-007",
-   "hc-org-008"
+   "hc-org-004",
+   "hc-org-006",
+   "hc-org-009",
+   "hc-org-013",
+   "hc-org-017"
   ]
  },
  {
@@ -902,7 +918,7 @@
    "medication": "hc-med-059"
   },
   "gold": [
-   "hc-org-012"
+   "hc-org-016"
   ]
  },
  {
@@ -917,7 +933,12 @@
   },
   "gold": [
    "hc-org-000",
-   "hc-org-003"
+   "hc-org-008",
+   "hc-org-010",
+   "hc-org-012",
+   "hc-org-017",
+   "hc-org-018",
+   "hc-org-019"
   ]
  },
  {
@@ -925,13 +946,16 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Phamipha?",
+  "question": "Which organizations are conducting research on Medication Halquakai?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-043"
+   "medication": "hc-med-044"
   },
   "gold": [
-   "hc-org-019"
+   "hc-org-001",
+   "hc-org-011",
+   "hc-org-013",
+   "hc-org-018"
   ]
  },
  {
@@ -945,15 +969,9 @@
    "medication": "hc-med-031"
   },
   "gold": [
-   "hc-org-000",
-   "hc-org-001",
-   "hc-org-002",
-   "hc-org-004",
-   "hc-org-005",
-   "hc-org-007",
-   "hc-org-012",
-   "hc-org-013",
-   "hc-org-019"
+   "hc-org-003",
+   "hc-org-006",
+   "hc-org-014"
   ]
  },
  {
@@ -961,16 +979,19 @@
   "domain": "healthcare",
   "category": "aggregation",
   "intent": "med_orgs",
-  "question": "Which organizations are conducting research on Medication Kelstaion?",
+  "question": "Which organizations are conducting research on Medication Genkelhal?",
   "target_label": "Organization",
   "params": {
-   "medication": "hc-med-016"
+   "medication": "hc-med-015"
   },
   "gold": [
-   "hc-org-001",
-   "hc-org-004",
-   "hc-org-006",
-   "hc-org-019"
+   "hc-org-003",
+   "hc-org-005",
+   "hc-org-009",
+   "hc-org-010",
+   "hc-org-011",
+   "hc-org-013",
+   "hc-org-014"
   ]
  },
  {
@@ -978,11 +999,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Tanoxcel in Condition Lutrozo?",
+  "question": "What conflicting evidence exists for Medication Halquakai in Condition Tanlusta?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-027",
-   "condition": "hc-cond-019"
+   "medication": "hc-med-044",
+   "condition": "hc-cond-007"
   },
   "gold": [
    "hc-study-0000",
@@ -996,11 +1017,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Venmibel in Condition Stamilex?",
+  "question": "What conflicting evidence exists for Medication Nypriqua in Condition Kaidexvi?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-008",
-   "condition": "hc-cond-002"
+   "medication": "hc-med-046",
+   "condition": "hc-cond-005"
   },
   "gold": [
    "hc-study-0001",
@@ -1016,11 +1037,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Lexphaox in Condition Genphami?",
+  "question": "What conflicting evidence exists for Medication Halkeltan in Condition Venvenpri?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-025",
-   "condition": "hc-cond-033"
+   "medication": "hc-med-048",
+   "condition": "hc-cond-003"
   },
   "gold": [
    "hc-study-0002",
@@ -1034,11 +1055,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Kaicelcel in Condition Tanlusta?",
+  "question": "What conflicting evidence exists for Medication Genkelhal in Condition Sorkaijor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-017",
-   "condition": "hc-cond-007"
+   "medication": "hc-med-015",
+   "condition": "hc-cond-001"
   },
   "gold": [
    "hc-study-0003",
@@ -1054,11 +1075,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Celfinion in Condition Venzoox?",
+  "question": "What conflicting evidence exists for Medication Stafinzo in Condition Sordorfin?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-050",
-   "condition": "hc-cond-006"
+   "medication": "hc-med-014",
+   "condition": "hc-cond-036"
   },
   "gold": [
    "hc-study-0085",
@@ -1071,11 +1092,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Dordexkel in Condition Sorkaijor?",
+  "question": "What conflicting evidence exists for Medication Tanoxcel in Condition Stajorgen?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-012",
-   "condition": "hc-cond-001"
+   "medication": "hc-med-027",
+   "condition": "hc-cond-030"
   },
   "gold": [
    "hc-study-0006",
@@ -1088,11 +1109,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Ravikel in Condition Jornyny?",
+  "question": "What conflicting evidence exists for Medication Stafinzo in Condition Sordexcel?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-026",
-   "condition": "hc-cond-022"
+   "medication": "hc-med-014",
+   "condition": "hc-cond-031"
   },
   "gold": [
    "hc-study-0009",
@@ -1106,11 +1127,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Kaibeldor in Condition Kaitrohal?",
+  "question": "What conflicting evidence exists for Medication Marsorpri in Condition Nygenven?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-000",
-   "condition": "hc-cond-008"
+   "medication": "hc-med-040",
+   "condition": "hc-cond-009"
   },
   "gold": [
    "hc-study-0011",
@@ -1127,11 +1148,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Kellugen in Condition Zofindex?",
+  "question": "What conflicting evidence exists for Medication Ratanmar in Condition Dexhalqua?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-031",
-   "condition": "hc-cond-028"
+   "medication": "hc-med-037",
+   "condition": "hc-cond-012"
   },
   "gold": [
    "hc-study-0013",
@@ -1144,11 +1165,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Kaibeldor in Condition Kailexven?",
+  "question": "What conflicting evidence exists for Medication Dorpribel in Condition Kaivenion?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-000",
-   "condition": "hc-cond-000"
+   "medication": "hc-med-028",
+   "condition": "hc-cond-021"
   },
   "gold": [
    "hc-study-0062",
@@ -1161,11 +1182,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Halkeltan in Condition Zofindex?",
+  "question": "What conflicting evidence exists for Medication Lulexlex in Condition Vibellu?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-048",
-   "condition": "hc-cond-028"
+   "medication": "hc-med-030",
+   "condition": "hc-cond-026"
   },
   "gold": [
    "hc-study-0016",
@@ -1181,11 +1202,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Lexphaox in Condition Lutrozo?",
+  "question": "What conflicting evidence exists for Medication Kellugen in Condition Venvenpri?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-025",
-   "condition": "hc-cond-019"
+   "medication": "hc-med-031",
+   "condition": "hc-cond-003"
   },
   "gold": [
    "hc-study-0018",
@@ -1197,11 +1218,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Venmibel in Condition Staphara?",
+  "question": "What conflicting evidence exists for Medication Dorpribel in Condition Fingensor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-008",
-   "condition": "hc-cond-032"
+   "medication": "hc-med-028",
+   "condition": "hc-cond-015"
   },
   "gold": [
    "hc-study-0025",
@@ -1214,11 +1235,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Vendorkai in Condition Stavihal?",
+  "question": "What conflicting evidence exists for Medication Kaibeldor in Condition Tanphalex?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-024",
-   "condition": "hc-cond-020"
+   "medication": "hc-med-000",
+   "condition": "hc-cond-004"
   },
   "gold": [
    "hc-study-0030",
@@ -1231,11 +1252,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Stafinzo in Condition Nygenven?",
+  "question": "What conflicting evidence exists for Medication Halkeltan in Condition Zofindex?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-014",
-   "condition": "hc-cond-009"
+   "medication": "hc-med-048",
+   "condition": "hc-cond-028"
   },
   "gold": [
    "hc-study-0034",
@@ -1247,11 +1268,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Bellubel in Condition Sorkaijor?",
+  "question": "What conflicting evidence exists for Medication Sorrador in Condition Genphami?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-054",
-   "condition": "hc-cond-001"
+   "medication": "hc-med-009",
+   "condition": "hc-cond-033"
   },
   "gold": [
    "hc-study-0035",
@@ -1264,11 +1285,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Nypriqua in Condition Nygenven?",
+  "question": "What conflicting evidence exists for Medication Venmibel in Condition Genphasor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-046",
-   "condition": "hc-cond-009"
+   "medication": "hc-med-008",
+   "condition": "hc-cond-010"
   },
   "gold": [
    "hc-study-0036",
@@ -1280,11 +1301,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Celquador in Condition Dexphaox?",
+  "question": "What conflicting evidence exists for Medication Lexphaox in Condition Sorkaijor?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-004",
-   "condition": "hc-cond-023"
+   "medication": "hc-med-025",
+   "condition": "hc-cond-001"
   },
   "gold": [
    "hc-study-0038",
@@ -1297,11 +1318,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Lupricel in Condition Genphami?",
+  "question": "What conflicting evidence exists for Medication Luphafin in Condition Sorpriven?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-019",
-   "condition": "hc-cond-033"
+   "medication": "hc-med-052",
+   "condition": "hc-cond-029"
   },
   "gold": [
    "hc-study-0040",
@@ -1315,11 +1336,11 @@
   "domain": "healthcare",
   "category": "comparison",
   "intent": "conflicts",
-  "question": "What conflicting evidence exists for Medication Viqualex in Condition Zotanhal?",
+  "question": "What conflicting evidence exists for Medication Halkeltan in Condition Kaivenion?",
   "target_label": "ResearchStudy",
   "params": {
-   "medication": "hc-med-058",
-   "condition": "hc-cond-035"
+   "medication": "hc-med-048",
+   "condition": "hc-cond-021"
   },
   "gold": [
    "hc-study-0046",

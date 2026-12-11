@@ -10,8 +10,28 @@ measures GraphRAG against conventional RAG on questions that need relationships,
 ## Results
 
 <!-- RESULTS:START -->
-The benchmark runs in CI against a real Neo4j 5 Enterprise instance (APOC + GDS). See
-[`results/latest/summary.md`](results/latest/summary.md).
+Measured in CI against **Neo4j 5.26 Enterprise** (APOC + GDS): 163 questions over two synthetic
+graphs (~8.8k entities, ~26.6k relationships, ~1.4k documents). Gold answers are the generators'
+injected ground truth. Full output: [`results/latest/summary.md`](results/latest/summary.md).
+
+| Strategy | F1 overall | Multi-hop F1 | Aggregation F1 | Comparison F1 | Single-hop F1 | p95 ms |
+|---|---|---|---|---|---|---|
+| R1 Vector RAG (baseline) | 0.308 | 0.169 | 0.425 | 0.450 | 0.418 | 13.6 |
+| R2 Hybrid RAG (vector + full-text) | 0.367 | 0.216 | 0.656 | 0.689 | 0.348 | 20.7 |
+| R3 GraphRAG local expansion | 0.684 | 0.471 | 1.000 | 0.411 | 1.000 | 50.7 |
+| R4 Text2Cypher (template catalogue)* | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 57.3 |
+| **R6 GraphRAG router** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 19.3 |
+
+\* Templates match the generated question phrasing, so R4/R6 are an **upper bound** for
+LLM-generated Cypher (see [limitations](#honest-limitations)). The structural finding holds either way:
+top-k context caps vector RAG on multi-hop questions (F1 0.17), and graph traversal removes that cap.
+
+**Query optimisation** ([`results/latest/profile.md`](results/latest/profile.md)): index-anchored
+lookups and typed, directed traversals cut db hits by **2,450× to 6,300×** in three case studies. Two
+attempted rewrites showed **no gain** and are reported as negative results.
+
+**Entity resolution**: precision 1.00 / recall 0.68 at threshold 0.85, and 0.67 / 0.90 at 0.75 over
+1,222 records with injected variants. Grey-zone pairs go to human review.
 <!-- RESULTS:END -->
 
 Reproduce it yourself: `make up && make install && make seed && make bench`.
