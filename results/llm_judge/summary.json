@@ -1,0 +1,117 @@
+{
+  "overall": {
+    "vector_rag": {
+      "faithfulness": 0.577,
+      "answer_relevancy": 0.539,
+      "correctness": 0.39,
+      "context_recall": 0.668,
+      "answer_recall": 0.452,
+      "answer_precision": 0.593,
+      "answer_f1": 0.471,
+      "n": 24
+    },
+    "graphrag_router": {
+      "faithfulness": 0.615,
+      "answer_relevancy": 0.577,
+      "correctness": 0.554,
+      "context_recall": 1.0,
+      "answer_recall": 0.501,
+      "answer_precision": 0.562,
+      "answer_f1": 0.511,
+      "n": 24
+    }
+  },
+  "by_category": {
+    "vector_rag|aggregation": {
+      "faithfulness": 0.463,
+      "answer_relevancy": 0.237,
+      "correctness": 0.05,
+      "context_recall": 0.5,
+      "answer_recall": 0.371,
+      "answer_precision": 0.938,
+      "answer_f1": 0.509,
+      "n": 4
+    },
+    "graphrag_router|aggregation": {
+      "faithfulness": 0.42,
+      "answer_relevancy": 0.384,
+      "correctness": 0.259,
+      "context_recall": 1.0,
+      "answer_recall": 0.509,
+      "answer_precision": 1.0,
+      "answer_f1": 0.647,
+      "n": 4
+    },
+    "vector_rag|comparison": {
+      "faithfulness": 0.613,
+      "answer_relevancy": 0.713,
+      "correctness": 0.537,
+      "context_recall": 0.839,
+      "answer_recall": 0.464,
+      "answer_precision": 0.438,
+      "answer_f1": 0.45,
+      "n": 4
+    },
+    "graphrag_router|comparison": {
+      "faithfulness": 0.646,
+      "answer_relevancy": 0.562,
+      "correctness": 0.562,
+      "context_recall": 1.0,
+      "answer_recall": 0.75,
+      "answer_precision": 0.75,
+      "answer_f1": 0.75,
+      "n": 4
+    },
+    "vector_rag|multi_hop": {
+      "faithfulness": 0.462,
+      "answer_relevancy": 0.391,
+      "correctness": 0.125,
+      "context_recall": 0.375,
+      "answer_recall": 0.188,
+      "answer_precision": 0.092,
+      "answer_f1": 0.121,
+      "n": 8
+    },
+    "graphrag_router|multi_hop": {
+      "faithfulness": 0.593,
+      "answer_relevancy": 0.571,
+      "correctness": 0.5,
+      "context_recall": 1.0,
+      "answer_recall": 0.375,
+      "answer_precision": 0.312,
+      "answer_f1": 0.333,
+      "n": 8
+    },
+    "vector_rag|single_hop": {
+      "faithfulness": 0.731,
+      "answer_relevancy": 0.752,
+      "correctness": 0.752,
+      "context_recall": 0.958,
+      "answer_recall": 0.75,
+      "answer_precision": 1.0,
+      "answer_f1": 0.812,
+      "n": 8
+    },
+    "graphrag_router|single_hop": {
+      "faithfulness": 0.719,
+      "answer_relevancy": 0.688,
+      "correctness": 0.75,
+      "context_recall": 1.0,
+      "answer_recall": 0.5,
+      "answer_precision": 0.5,
+      "answer_f1": 0.5,
+      "n": 8
+    }
+  },
+  "judge_calibration": {
+    "agreement": 0.75,
+    "cohen_kappa": 0.492,
+    "parse_rate": 1.0
+  },
+  "meta": {
+    "generator": "ollama:qwen2.5:1.5b",
+    "judge": "ollama:qwen2.5:3b",
+    "embedder": "hashing-256",
+    "neo4j_version": "5.26.35 enterprise"
+  }
+}

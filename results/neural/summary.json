@@ -1,0 +1,491 @@
+{
+  "overall": {
+    "vector_rag": {
+      "precision": 0.2635,
+      "recall": 0.7201,
+      "f1": 0.3468,
+      "exact": 0.0123,
+      "recall@10": 0.7201,
+      "mrr": 0.7034,
+      "ndcg@10": 0.6743,
+      "p50_ms": 18.1,
+      "p95_ms": 30.3,
+      "n": 163
+    },
+    "hybrid_rag": {
+      "precision": 0.254,
+      "recall": 0.7378,
+      "f1": 0.3387,
+      "exact": 0.0123,
+      "recall@10": 0.7378,
+      "mrr": 0.7276,
+      "ndcg@10": 0.7092,
+      "p50_ms": 27.1,
+      "p95_ms": 35.3,
+      "n": 163
+    },
+    "graph_expand": {
+      "precision": 0.782,
+      "recall": 0.8351,
+      "f1": 0.6844,
+      "exact": 0.5337,
+      "recall@10": 0.8075,
+      "mrr": 0.8933,
+      "ndcg@10": 0.7933,
+      "p50_ms": 21.8,
+      "p95_ms": 44.2,
+      "n": 163
+    },
+    "text2cypher": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.9143,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 14.5,
+      "p95_ms": 65.3,
+      "n": 163
+    },
+    "graphrag_router": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.9143,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 13.1,
+      "p95_ms": 18.4,
+      "n": 163
+    }
+  },
+  "by_category": {
+    "vector_rag|single_hop": {
+      "precision": 0.2568,
+      "recall": 0.9831,
+      "f1": 0.3777,
+      "exact": 0.0208,
+      "recall@10": 0.9831,
+      "mrr": 0.9792,
+      "ndcg@10": 0.969,
+      "p50_ms": 14.6,
+      "p95_ms": 40.2,
+      "n": 48
+    },
+    "vector_rag|multi_hop": {
+      "precision": 0.1466,
+      "recall": 0.4435,
+      "f1": 0.1979,
+      "exact": 0.0,
+      "recall@10": 0.4435,
+      "mrr": 0.4247,
+      "ndcg@10": 0.3859,
+      "p50_ms": 18.1,
+      "p95_ms": 25.1,
+      "n": 75
+    },
+    "vector_rag|aggregation": {
+      "precision": 0.6047,
+      "recall": 0.8462,
+      "f1": 0.6446,
+      "exact": 0.05,
+      "recall@10": 0.8462,
+      "mrr": 0.8405,
+      "ndcg@10": 0.7856,
+      "p50_ms": 19.8,
+      "p95_ms": 25.2,
+      "n": 20
+    },
+    "vector_rag|comparison": {
+      "precision": 0.3767,
+      "recall": 1.0,
+      "f1": 0.5331,
+      "exact": 0.0,
+      "recall@10": 1.0,
+      "mrr": 0.95,
+      "ndcg@10": 0.9375,
+      "p50_ms": 18.1,
+      "p95_ms": 23.0,
+      "n": 20
+    },
+    "hybrid_rag|single_hop": {
+      "precision": 0.2161,
+      "recall": 1.0,
+      "f1": 0.336,
+      "exact": 0.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.996,
+      "p50_ms": 24.2,
+      "p95_ms": 40.4,
+      "n": 48
+    },
+    "hybrid_rag|multi_hop": {
+      "precision": 0.1458,
+      "recall": 0.4434,
+      "f1": 0.1948,
+      "exact": 0.0,
+      "recall@10": 0.4434,
+      "mrr": 0.4345,
+      "ndcg@10": 0.395,
+      "p50_ms": 27.3,
+      "p95_ms": 34.7,
+      "n": 75
+    },
+    "hybrid_rag|aggregation": {
+      "precision": 0.6264,
+      "recall": 0.9506,
+      "f1": 0.6884,
+      "exact": 0.1,
+      "recall@10": 0.9506,
+      "mrr": 0.975,
+      "ndcg@10": 0.9619,
+      "p50_ms": 28.5,
+      "p95_ms": 31.6,
+      "n": 20
+    },
+    "hybrid_rag|comparison": {
+      "precision": 0.3789,
+      "recall": 1.0,
+      "f1": 0.5353,
+      "exact": 0.0,
+      "recall@10": 1.0,
+      "mrr": 0.925,
+      "ndcg@10": 0.9461,
+      "p50_ms": 28.6,
+      "p95_ms": 35.0,
+      "n": 20
+    },
+    "graph_expand|single_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 16.3,
+      "p95_ms": 104.5,
+      "n": 48
+    },
+    "graph_expand|multi_hop": {
+      "precision": 0.7197,
+      "recall": 0.6416,
+      "f1": 0.4711,
+      "exact": 0.2533,
+      "recall@10": 0.6043,
+      "mrr": 0.8314,
+      "ndcg@10": 0.6199,
+      "p50_ms": 19.2,
+      "p95_ms": 63.0,
+      "n": 75
+    },
+    "graph_expand|aggregation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.9812,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 26.0,
+      "p95_ms": 36.8,
+      "n": 20
+    },
+    "graph_expand|comparison": {
+      "precision": 0.2745,
+      "recall": 1.0,
+      "f1": 0.411,
+      "exact": 0.0,
+      "recall@10": 0.9333,
+      "mrr": 0.7625,
+      "ndcg@10": 0.7408,
+      "p50_ms": 25.5,
+      "p95_ms": 31.1,
+      "n": 20
+    },
+    "text2cypher|single_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 13.4,
+      "p95_ms": 65.3,
+      "n": 48
+    },
+    "text2cypher|multi_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.8189,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 14.5,
+      "p95_ms": 87.1,
+      "n": 75
+    },
+    "text2cypher|aggregation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.9812,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 14.5,
+      "p95_ms": 34.6,
+      "n": 20
+    },
+    "text2cypher|comparison": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 16.2,
+      "p95_ms": 64.1,
+      "n": 20
+    },
+    "graphrag_router|single_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 11.6,
+      "p95_ms": 16.1,
+      "n": 48
+    },
+    "graphrag_router|multi_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.8189,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 13.0,
+      "p95_ms": 19.8,
+      "n": 75
+    },
+    "graphrag_router|aggregation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.9812,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 13.7,
+      "p95_ms": 18.0,
+      "n": 20
+    },
+    "graphrag_router|comparison": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 14.2,
+      "p95_ms": 18.4,
+      "n": 20
+    }
+  },
+  "by_domain": {
+    "vector_rag|healthcare": {
+      "precision": 0.3486,
+      "recall": 0.921,
+      "f1": 0.4558,
+      "exact": 0.0211,
+      "recall@10": 0.921,
+      "mrr": 0.8337,
+      "ndcg@10": 0.833,
+      "p50_ms": 21.9,
+      "p95_ms": 36.3,
+      "n": 95
+    },
+    "hybrid_rag|healthcare": {
+      "precision": 0.3306,
+      "recall": 0.9324,
+      "f1": 0.4396,
+      "exact": 0.0211,
+      "recall@10": 0.9324,
+      "mrr": 0.8608,
+      "ndcg@10": 0.8748,
+      "p50_ms": 28.7,
+      "p95_ms": 36.4,
+      "n": 95
+    },
+    "graph_expand|healthcare": {
+      "precision": 0.6882,
+      "recall": 1.0,
+      "f1": 0.7437,
+      "exact": 0.5789,
+      "recall@10": 0.9789,
+      "mrr": 0.8774,
+      "ndcg@10": 0.8865,
+      "p50_ms": 25.9,
+      "p95_ms": 63.0,
+      "n": 95
+    },
+    "text2cypher|healthcare": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.996,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 14.2,
+      "p95_ms": 87.1,
+      "n": 95
+    },
+    "graphrag_router|healthcare": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.996,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 13.6,
+      "p95_ms": 18.0,
+      "n": 95
+    },
+    "vector_rag|finance": {
+      "precision": 0.1447,
+      "recall": 0.4395,
+      "f1": 0.1945,
+      "exact": 0.0,
+      "recall@10": 0.4395,
+      "mrr": 0.5214,
+      "ndcg@10": 0.4526,
+      "p50_ms": 14.2,
+      "p95_ms": 20.4,
+      "n": 68
+    },
+    "hybrid_rag|finance": {
+      "precision": 0.147,
+      "recall": 0.466,
+      "f1": 0.1978,
+      "exact": 0.0,
+      "recall@10": 0.466,
+      "mrr": 0.5415,
+      "ndcg@10": 0.4778,
+      "p50_ms": 24.2,
+      "p95_ms": 29.6,
+      "n": 68
+    },
+    "graph_expand|finance": {
+      "precision": 0.913,
+      "recall": 0.6047,
+      "f1": 0.6015,
+      "exact": 0.4706,
+      "recall@10": 0.5679,
+      "mrr": 0.9155,
+      "ndcg@10": 0.6631,
+      "p50_ms": 15.9,
+      "p95_ms": 24.4,
+      "n": 68
+    },
+    "text2cypher|finance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.8002,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 15.5,
+      "p95_ms": 65.3,
+      "n": 68
+    },
+    "graphrag_router|finance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.8002,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 11.7,
+      "p95_ms": 20.1,
+      "n": 68
+    }
+  },
+  "errors": 0,
+  "entity_resolution": {
+    "records": 1222,
+    "entities": 771,
+    "by_threshold": {
+      "0.75": {
+        "precision": 0.6663,
+        "recall": 0.8958,
+        "f1": 0.7642,
+        "pred_pairs": 800,
+        "gold_pairs": 595
+      },
+      "0.8": {
+        "precision": 0.9571,
+        "recall": 0.6756,
+        "f1": 0.7921,
+        "pred_pairs": 420,
+        "gold_pairs": 595
+      },
+      "0.85": {
+        "precision": 1.0,
+        "recall": 0.6756,
+        "f1": 0.8064,
+        "pred_pairs": 402,
+        "gold_pairs": 595
+      },
+      "0.9": {
+        "precision": 1.0,
+        "recall": 0.6706,
+        "f1": 0.8028,
+        "pred_pairs": 399,
+        "gold_pairs": 595
+      },
+      "0.95": {
+        "precision": 1.0,
+        "recall": 0.6706,
+        "f1": 0.8028,
+        "pred_pairs": 399,
+        "gold_pairs": 595
+      }
+    }
+  },
+  "datasets": {
+    "healthcare": {
+      "entities": 1165,
+      "relationships": 2553,
+      "documents": 335,
+      "questions": 95
+    },
+    "finance": {
+      "entities": 7669,
+      "relationships": 24056,
+      "documents": 1042,
+      "questions": 68
+    }
+  },
+  "meta": {
+    "neo4j_version": "5.26.35 enterprise",
+    "embedder": "sentence-transformers-384",
+    "scale": 1.0,
+    "generated_at": "2026-12-11T07:04:34.108674+00:00",
+    "python": "3.12.16"
+  }
+}
