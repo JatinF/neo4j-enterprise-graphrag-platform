@@ -44,14 +44,17 @@ class OpenAILLM:
 
 
 class OllamaLLM:
-    def __init__(self, model: str, host: str | None = None):
-        self.model = model
+    def __init__(self, model: str, host: str | None = None, json_mode: bool = False):
+        self.model, self.json_mode = model, json_mode
         self.host = host or os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 
     def complete(self, system: str, prompt: str, max_tokens: int = 800) -> str:
-        r = httpx.post(f"{self.host}/api/chat", timeout=120, json={
-            "model": self.model, "stream": False, "options": {"num_predict": max_tokens},
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]})
+        body = {"model": self.model, "stream": False,
+                "options": {"num_predict": max_tokens, "temperature": 0, "seed": 7},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}
+        if self.json_mode:
+            body["format"] = "json"
+        r = httpx.post(f"{self.host}/api/chat", timeout=300, json=body)
         r.raise_for_status()
         return r.json()["message"]["content"]
 

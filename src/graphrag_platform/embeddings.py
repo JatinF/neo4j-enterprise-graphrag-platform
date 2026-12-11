@@ -48,14 +48,19 @@ class SentenceTransformerEmbedder:
         self.dim = self._m.get_sentence_embedding_dimension()
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        return self._m.encode(texts, normalize_embeddings=True).tolist()
+        return self._m.encode(texts, normalize_embeddings=True, batch_size=64).tolist()
 
 
 def get_embedder(provider: str = "hashing", dim: int = 256) -> Embedder:
     if provider == "hashing":
         return HashingEmbedder(dim)
     if provider == "sentence-transformers":
-        return SentenceTransformerEmbedder()
+        import os
+
+        e = SentenceTransformerEmbedder(os.environ.get("EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"))
+        if e.dim != dim:
+            raise ValueError(f"EMBED_DIM={dim} but model produces {e.dim}; vector indexes must match")
+        return e
     raise ValueError(f"unknown embed provider {provider!r}")
 
 

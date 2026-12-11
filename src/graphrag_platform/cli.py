@@ -45,6 +45,10 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("question")
     pr = sub.add_parser("profile")
     pr.add_argument("--out", default="docs/performance/profile_results.md")
+    le = sub.add_parser("llm-eval")
+    le.add_argument("--per-category", type=int, default=4)
+    le.add_argument("--scale", type=float, default=1.0)
+    le.add_argument("--out", default="results/llm_judge")
     t = sub.add_parser("token")
     t.add_argument("--role", default="analyst")
     t.add_argument("--sub", default="demo-user")
@@ -104,6 +108,33 @@ def main(argv: list[str] | None = None) -> int:
             res = r.retrieve(args.question, TENANTS[args.domain])
             print(json.dumps(build_answer(graph, TENANTS[args.domain], args.question, res, llm), indent=2,
                              default=str))
+        elif args.cmd == "llm-eval":
+            import os
+
+            from .eval.llm_eval import render_llm_markdown, run_llm_eval
+            from .llm import OllamaLLM, get_llm
+
+            gp, gm = settings.llm_provider, settings.llm_model
+            jp = os.environ.get("JUDGE_PROVIDER", gp)
+            jm = os.environ.get("JUDGE_MODEL", gm)
+            generator = get_llm(gp, gm)
+            judge = OllamaLLM(jm, json_mode=True) if jp == "ollama" else get_llm(jp, jm)
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            summary = run_llm_eval(graph, _embedder(settings), _datasets(args.scale), generator, judge,
+                                   args.per_category)
+            version = graph.read("CALL dbms.components() YIELD versions, edition "
+                                 "RETURN versions[0] AS v, edition AS e")[0]
+            meta = {"generator": f"{gp}:{gm}", "judge": f"{jp}:{jm}", "embedder":
+                    f"{settings.embed_provider}-{settings.embed_dim}",
+                    "neo4j_version": f"{version['v']} {version['e']}"}
+            rows = summary.pop("rows")
+            with (out / "answers.jsonl").open("w", encoding="utf-8") as f:
+                for r in rows:
+                    f.write(json.dumps(r) + "\n")
+            (out / "summary.json").write_text(json.dumps({**summary, "meta": meta}, indent=2), encoding="utf-8")
+            (out / "summary.md").write_text(render_llm_markdown(summary, meta), encoding="utf-8")
+            print((out / "summary.md").read_text(encoding="utf-8"))
         elif args.cmd == "profile":
             from .perf import run_profiles
 
