@@ -30,12 +30,25 @@ from ..retrieval import (
 from ..retrieval.linking import link_entities
 from ..retrieval.templates import bind_params, match_template
 from ..security import TENANTS, AuditLog, AuthError, Principal, redact, verify_token
+from ..telemetry import (
+    AUTH_DENIED,
+    GROUNDING_FAILURES,
+    GUARDRAIL_BLOCKS,
+    QUERIES,
+    QUERY_LATENCY,
+    init_tracing,
+    render_all,
+    span,
+)
 
-RESULTS = Path(__file__).resolve().parents[3] / "results" / "latest" / "summary.json"
+RESULTS = next((p for p in (Path(__file__).resolve().parents[3] / "results" / "latest" / "summary.json",
+                            Path.cwd() / "results" / "latest" / "summary.json") if p.exists()),
+               Path.cwd() / "results" / "latest" / "summary.json")
 METRICS: Counter = Counter()
 LATENCY: Counter = Counter()
 
 app = FastAPI(title="Neo4j Enterprise GraphRAG Platform", version="0.1.0")
+init_tracing(app)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"],
                    allow_headers=["*"])
 
@@ -86,6 +99,7 @@ def require_domain(p: Principal, domain: str) -> str:
         raise HTTPException(404, f"unknown domain {domain}")
     if not p.can_domain(domain):
         audit().record(p, "access_denied", domain=domain)
+        AUTH_DENIED.inc(role=p.role, domain=domain)
         raise HTTPException(403, f"role {p.role} may not access {domain}")
     return TENANTS[domain]
 
@@ -122,7 +136,8 @@ def readyz() -> dict:
 
 @app.get("/metrics", response_class=PlainTextResponse)
 def metrics() -> str:
-    lines = ["# TYPE graphrag_requests_total counter"]
+    lines = [render_all().rstrip("\n")]
+    lines += ["# TYPE graphrag_requests_total counter"]
     lines += [f'graphrag_requests_total{{key="{k}"}} {v}' for k, v in sorted(METRICS.items())]
     lines.append("# TYPE graphrag_latency_ms_sum counter")
     lines += [f'graphrag_latency_ms_sum{{key="{k}"}} {v:.1f}' for k, v in sorted(LATENCY.items())]
@@ -153,12 +168,21 @@ def query(req: QueryRequest, p: Principal = Depends(principal)) -> dict:
         tpl = match_template(req.question, req.domain)
         target = tpl.target_label if tpl else None
     try:
-        res = _retriever(req.strategy, req.domain).retrieve(req.question, tenant, target)
+        with span("graphrag.retrieve", strategy=req.strategy, domain=req.domain, role=p.role):
+            res = _retriever(req.strategy, req.domain).retrieve(req.question, tenant, target)
     except GuardrailViolation as e:
+        GUARDRAIL_BLOCKS.inc(code=e.code)
         audit().record(p, "query_blocked", domain=req.domain, question=req.question, code=e.code)
         raise HTTPException(400, str(e)) from e
-    answer = build_answer(graph(), tenant, req.question, res, llm())
+    with span("graphrag.explain", results=len(res.items)):
+        answer = build_answer(graph(), tenant, req.question, res, llm())
     ms = (time.perf_counter() - t0) * 1000
+    QUERY_LATENCY.observe(ms, strategy=res.strategy, domain=req.domain)
+    QUERIES.inc(strategy=res.strategy, domain=req.domain, outcome="answered" if res.items else "empty")
+    for code in res.guardrail_codes:
+        GUARDRAIL_BLOCKS.inc(code=code)
+    if answer["claims"] and answer["groundedness"] < 1:
+        GROUNDING_FAILURES.inc(domain=req.domain)
     METRICS[f"query:{res.strategy}"] += 1
     LATENCY[f"query:{res.strategy}"] += ms
     answer["audit_id"] = audit().record(p, "query", domain=req.domain, question=req.question,

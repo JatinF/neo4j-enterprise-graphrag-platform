@@ -39,6 +39,8 @@ class RetrievalResult:
     linked_entities: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     latency_ms: float = 0.0
+    attempts: int = 0
+    guardrail_codes: list[str] = field(default_factory=list)
 
     def ids(self, label: str | None = None) -> list[str]:
         return [i.id for i in self.items if label is None or i.label == label]

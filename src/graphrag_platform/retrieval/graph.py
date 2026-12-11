@@ -68,15 +68,19 @@ LIMIT 200
 class Text2CypherRetriever:
     name = "text2cypher"
 
-    def __init__(self, graph: Graph, domain: str, llm: LLM | None = None, max_rows: int = 200):
+    def __init__(self, graph: Graph, domain: str, llm: LLM | None = None, max_rows: int = 200,
+                 use_templates: bool = True, exclude_intents: tuple[str, ...] = ()):
         self.graph, self.domain, self.llm, self.max_rows = graph, domain, llm or NoLLM(), max_rows
+        # use_templates=False forces LLM generation; exclude_intents removes few-shot examples
+        # (leave-one-intent-out evaluation, so the model cannot copy the answer pattern).
+        self.use_templates, self.exclude_intents = use_templates, set(exclude_intents)
 
     def retrieve(self, question: str, tenant: str, target_label: str | None = None) -> RetrievalResult:
         t0 = time.perf_counter()
         res = RetrievalResult(self.name)
         linked = link_entities(self.graph, tenant, question)
         res.linked_entities = linked
-        tpl = match_template(question, self.domain)
+        tpl = match_template(question, self.domain) if self.use_templates else None
         params = bind_params(tpl, linked) if tpl else None
         if tpl and params is not None:
             res.intent = tpl.intent
@@ -99,7 +103,8 @@ class Text2CypherRetriever:
 
     def build_prompt(self, question: str, linked: list[dict]) -> str:
         examples = "\n\n".join(f"Question: {t.example}\nCypher:\n{t.cypher}"
-                               for t in TEMPLATES if t.domain == self.domain)
+                               for t in TEMPLATES
+                               if t.domain == self.domain and t.intent not in self.exclude_intents)
         ents = "\n".join(f"- {e['name']} ({e['label']}) id={e['id']}" for e in linked) or "- none"
         return (f"{schema_text(self.domain)}\n\nRules: read-only; filter every anchored node with "
                 f"tenant_id = $tenant; return columns id, name, label, evidence; bounded paths only.\n\n"
@@ -109,7 +114,8 @@ class Text2CypherRetriever:
         system = "You translate questions into a single read-only Neo4j Cypher query. Output only Cypher."
         prompt = self.build_prompt(question, linked)
         last_error = ""
-        for _attempt in range(3):
+        for attempt in range(3):
+            res.attempts = attempt + 1
             text = strip_code_fence(self.llm.complete(system, prompt + (f"\n\nPrevious error: {last_error}"
                                                                          if last_error else "")))
             try:
@@ -119,6 +125,7 @@ class Text2CypherRetriever:
                 return self.graph.read(guarded.cypher, tenant=tenant)
             except GuardrailViolation as e:
                 res.warnings.append(f"guardrail: {e}")
+                res.guardrail_codes.append(e.code)
                 if e.code in ("WRITE_CLAUSE", "PROCEDURE", "MULTI_STATEMENT", "SUBQUERY"):
                     return []  # never retry around a security violation
                 last_error = str(e)

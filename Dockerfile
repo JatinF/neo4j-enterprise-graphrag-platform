@@ -3,8 +3,9 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY cypher ./cypher
-RUN pip install --no-cache-dir . && useradd -m app
+RUN pip install --no-cache-dir . && useradd -m -u 10001 app
 COPY results ./results
-USER app
+ENV AUDIT_LOG_PATH=/tmp/audit.log.jsonl
+USER 10001
 EXPOSE 8000
 CMD ["uvicorn", "graphrag_platform.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

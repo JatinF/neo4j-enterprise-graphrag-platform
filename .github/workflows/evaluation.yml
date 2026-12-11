@@ -3,7 +3,7 @@ name: evaluation
 on:
   push:
     branches: [main]
-    paths: ["src/**", ".github/workflows/evaluation.yml"]
+    paths: ["src/**", ".github/workflows/evaluation.yml", "business-value/**"]
   workflow_dispatch:
 
 env:
@@ -45,7 +45,7 @@ jobs:
 
   llm-judge:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     services:
       neo4j:
         image: neo4j:5-enterprise
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,llm]"
       - name: Install Ollama and pull open models (no API key required)
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
@@ -76,7 +76,68 @@ jobs:
           for i in $(seq 1 30); do curl -s localhost:11434/api/tags && break; sleep 2; done
           ollama pull "$LLM_MODEL"
           ollama pull "$JUDGE_MODEL"
+          ollama pull qwen2.5-coder:3b
+          ollama pull llama3.2:3b
       - run: graphrag migrate && graphrag seed
-      - run: graphrag llm-eval --per-category 4 --out results/llm_judge
+      - name: LLM answer evaluation (larger set)
+        run: graphrag llm-eval --per-category 7 --out results/llm_judge
+      - name: LLM-generated Cypher (templates off, unseen phrasings)
+        env: { LLM_MODEL: "qwen2.5-coder:3b" }
+        run: graphrag cypher-eval --per-category 3 --out benchmarks/llm_generated_cypher/results
+      - name: Multi-provider comparison (hosted providers run when their secrets exist)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >-
+          graphrag provider-eval --per-category 2 --out results/llm-provider-comparison
+          --providers "ollama:qwen2.5-coder:3b,ollama:llama3.2:3b,ollama:qwen2.5:3b,openai:gpt-4.1-mini,anthropic:claude-sonnet-5-5,gemini:gemini-2.5-flash"
+      - name: Security evaluation with an LLM in the loop
+        env: { LLM_MODEL: "qwen2.5-coder:3b" }
+        run: graphrag security-eval --out results/security
       - uses: actions/upload-artifact@v4
-        with: { name: llm-judge-results, path: results/llm_judge }
+        with:
+          name: llm-results
+          path: |
+            results/llm_judge
+            results/llm-provider-comparison
+            results/security
+            benchmarks/llm_generated_cypher/results
+
+  unseen-scale-concurrency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      neo4j:
+        image: neo4j:5-enterprise
+        env:
+          NEO4J_AUTH: neo4j/ci-password
+          NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
+          NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+          NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+          NEO4J_server_memory_heap_max__size: "3G"
+          NEO4J_server_memory_pagecache_size: "1G"
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-password 'RETURN 1'"
+          --health-interval 10s --health-timeout 10s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: graphrag migrate && graphrag seed
+      - name: Unseen-question evaluation (no templates match)
+        run: graphrag benchmark --unseen --out results/unseen-question-evaluation
+      - name: Security evaluation (deterministic mode)
+        run: graphrag security-eval --out results/security-deterministic
+      - name: Scalability and concurrency
+        run: graphrag scale-eval --scales 0.5,1,2,4 --reps 5 --duration 15 --out results/scalability
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-results
+          path: |
+            results/unseen-question-evaluation
+            results/security-deterministic
+            results/scalability
+            results/concurrency

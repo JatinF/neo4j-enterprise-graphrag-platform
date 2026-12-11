@@ -16,6 +16,7 @@ jobs:
       - run: pip install -e ".[dev]" langchain-core langgraph llama-index-core
       - run: ruff check src tests scripts
       - run: pytest tests/unit -q --cov=graphrag_platform --cov-report=term
+      - run: ruff check business-value deploy
 
   integration-benchmark:
     runs-on: ubuntu-latest
@@ -84,3 +85,24 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate
+
+  observability-configs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: promtool check config and rules
+        run: |
+          docker run --rm -v "$PWD/observability/prometheus:/etc/prometheus" --entrypoint promtool \
+            prom/prometheus:v2.55.0 check rules /etc/prometheus/alerts.yml
+          docker run --rm -v "$PWD/observability/prometheus:/etc/prometheus" --entrypoint promtool \
+            prom/prometheus:v2.55.0 check config /etc/prometheus/prometheus.yml
+      - name: otel collector validate
+        run: |
+          docker run --rm -v "$PWD/observability/opentelemetry/collector.yaml:/c.yaml" \
+            otel/opentelemetry-collector-contrib:0.111.0 validate --config=/c.yaml
+      - name: Grafana dashboard JSON
+        run: python3 -c "import json; d=json.load(open('observability/grafana/dashboards/graphrag-overview.json')); assert d['panels']"
+      - name: Business-value calculators
+        run: |
+          python3 business-value/roi_calculator.py --use-case finance
+          python3 business-value/tco_calculator.py

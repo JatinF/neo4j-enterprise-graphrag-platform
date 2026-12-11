@@ -1,0 +1,36 @@
+groups:
+  - name: graphrag
+    rules:
+      - alert: GraphRAGHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(graphrag_query_latency_ms_bucket[5m]))) > 2000
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "p95 query latency above 2s"
+          runbook: "docs/playbooks/operational-troubleshooting.md"
+      - alert: GraphRAGGuardrailBlocksSpike
+        expr: sum(rate(graphrag_guardrail_blocks_total[15m])) > 0.1
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "Generated Cypher is being rejected frequently (possible prompt-injection attempts or model regression)"
+          runbook: "docs/playbooks/incident-response.md"
+      - alert: GraphRAGUngroundedAnswers
+        expr: sum(rate(graphrag_ungrounded_answers_total[30m])) / clamp_min(sum(rate(graphrag_queries_total[30m])), 1e-9) > 0.05
+        for: 30m
+        labels: { severity: warning }
+        annotations:
+          summary: "More than 5% of answers contain uncited claims"
+      - alert: GraphRAGAccessDeniedSpike
+        expr: sum(rate(graphrag_access_denied_total[10m])) > 0.5
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "Unusual volume of RBAC denials"
+          runbook: "docs/playbooks/incident-response.md"
+      - alert: GraphRAGApiDown
+        expr: up{job="graphrag-api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "GraphRAG API target is down"

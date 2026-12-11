@@ -39,6 +39,11 @@ class Graph:
         )
         return [r.data() for r in records]
 
+    def autocommit(self, cypher: str, **params: Any) -> None:
+        """Implicit transaction, required for CALL { ... } IN TRANSACTIONS."""
+        with self.driver.session(database=self.database) as s:
+            s.run(cypher, params).consume()
+
     def write_batches(self, cypher: str, rows: Iterable[dict], batch_size: int = 2000, **params: Any) -> int:
         batch: list[dict] = []
         total = 0

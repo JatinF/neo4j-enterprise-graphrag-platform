@@ -7,7 +7,19 @@ from pathlib import Path
 
 from .db import Graph
 
-DEFAULT_PATH = Path(__file__).resolve().parents[2] / "cypher" / "migrations"
+
+def _find_migrations() -> Path:
+    """MIGRATIONS_PATH, then the source checkout, then ./cypher/migrations (container WORKDIR)."""
+    import os
+
+    for p in (os.environ.get("MIGRATIONS_PATH"), Path(__file__).resolve().parents[2] / "cypher" / "migrations",
+              Path.cwd() / "cypher" / "migrations"):
+        if p and Path(p).is_dir() and any(Path(p).glob("V*.cypher")):
+            return Path(p)
+    return Path(__file__).resolve().parents[2] / "cypher" / "migrations"
+
+
+DEFAULT_PATH = _find_migrations()
 _COMMENT = re.compile(r"^\s*//.*$", re.MULTILINE)
 
 
@@ -33,9 +45,12 @@ def pending(files: list[Path], applied: set[str], edition: str) -> list[Path]:
 
 
 def migrate(graph: Graph, path: Path = DEFAULT_PATH) -> list[str]:
+    files = list(path.glob("V*.cypher"))
+    if not files:
+        raise FileNotFoundError(f"no migrations found in {path}; set MIGRATIONS_PATH")
     applied = {r["v"] for r in graph.read("MATCH (m:__Migration) RETURN m.version AS v")}
     done = []
-    for f in pending(list(path.glob("V*.cypher")), applied, graph.settings.neo4j_edition):
+    for f in pending(files, applied, graph.settings.neo4j_edition):
         for stmt in split_statements(render(f.read_text(encoding="utf-8"), graph.settings.embed_dim)):
             graph.write(stmt)
         version = f.stem.split("__")[0]

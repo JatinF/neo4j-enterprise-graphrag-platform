@@ -6,6 +6,8 @@ services:
       NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"   # evaluation licence; use neo4j:5-community + NEO4J_EDITION=community otherwise
       NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
       NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+      NEO4J_server_metrics_prometheus_enabled: "true"
+      NEO4J_server_metrics_prometheus_endpoint: "0.0.0.0:2004"
     ports: ["7474:7474", "7687:7687"]
     volumes: ["neo4j-data:/data"]
     healthcheck:
@@ -23,6 +25,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-none}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       AUDIT_LOG_PATH: /tmp/audit.log.jsonl
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     ports: ["8000:8000"]
     depends_on:
       neo4j: { condition: service_healthy }
@@ -35,6 +38,36 @@ services:
       VITE_API_URL: http://localhost:8000
     volumes: ["./ui:/ui"]
     ports: ["5173:5173"]
+
+  otel-collector:
+    profiles: [observability]
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: ["./observability/opentelemetry/collector.yaml:/etc/otelcol/config.yaml:ro"]
+    ports: ["4318:4318"]
+
+  jaeger:
+    profiles: [observability]
+    image: jaegertracing/all-in-one:1.62.0
+    ports: ["16686:16686"]
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v2.55.0
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
 
 volumes:
   neo4j-data:

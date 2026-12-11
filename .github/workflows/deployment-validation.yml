@@ -1,0 +1,87 @@
+name: deployment-validation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  kubernetes-helm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - uses: helm/kind-action@v1
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install httpx
+      - name: Deploy chart to kind and run smoke tests
+        run: deploy/kind/validate.sh
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl -n graphrag get all || true
+          kubectl -n graphrag describe pods | tail -80 || true
+          kubectl -n graphrag logs deploy/graphrag-api --tail=100 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kubernetes-validation, path: results/deployment-validation }
+
+  neo4j-enterprise-validation:
+    runs-on: ubuntu-latest
+    services:
+      neo4j:
+        image: neo4j:5-enterprise
+        env:
+          NEO4J_AUTH: neo4j/ci-password
+          NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
+          NEO4J_PLUGINS: '["apoc"]'
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-password 'RETURN 1'"
+          --health-interval 10s --health-timeout 10s --health-retries 30
+    env:
+      NEO4J_URI: neo4j://localhost:7687
+      NEO4J_PASSWORD: ci-password
+      NEO4J_EDITION: enterprise
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: python deploy/auradb/connection-validation.py --out results/deployment-validation --seed-scale 0.2
+      - uses: actions/upload-artifact@v4
+        with: { name: neo4j-validation, path: results/deployment-validation }
+
+  auradb-live:
+    runs-on: ubuntu-latest
+    env:
+      AURA_URI: ${{ secrets.AURA_URI }}
+      AURA_USERNAME: ${{ secrets.AURA_USERNAME }}
+      AURA_PASSWORD: ${{ secrets.AURA_PASSWORD }}
+    steps:
+      - name: Check for AuraDB secrets
+        id: gate
+        run: echo "enabled=${{ env.AURA_URI != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.enabled != 'true'
+        run: echo "::notice::AuraDB secrets not configured; live Aura validation skipped"
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.gate.outputs.enabled == 'true'
+        run: pip install -e ".[dev]"
+      - if: steps.gate.outputs.enabled == 'true'
+        env:
+          NEO4J_URI: ${{ secrets.AURA_URI }}
+          NEO4J_USERNAME: ${{ secrets.AURA_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.AURA_PASSWORD }}
+          NEO4J_EDITION: aura
+        run: |
+          python deploy/auradb/connection-validation.py --out results/deployment-validation
+          pytest deploy/auradb/integration-tests -q
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: auradb-validation, path: results/deployment-validation }

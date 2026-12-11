@@ -59,9 +59,36 @@ class OllamaLLM:
         return r.json()["message"]["content"]
 
 
+class GeminiLLM:
+    """Google Gemini via the REST API (GEMINI_API_KEY); no SDK dependency."""
+
+    def __init__(self, model: str):
+        self.model, self.key = model, os.environ["GEMINI_API_KEY"]
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 800) -> str:
+        r = httpx.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
+            headers={"x-goog-api-key": self.key}, timeout=120,
+            json={"systemInstruction": {"parts": [{"text": system}]},
+                  "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                  "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0}})
+        r.raise_for_status()
+        parts = r.json()["candidates"][0]["content"].get("parts", [])
+        return "".join(p.get("text", "") for p in parts)
+
+
+PROVIDER_KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY"}
+
+
+def provider_available(provider: str) -> bool:
+    key = PROVIDER_KEYS.get(provider)
+    return key is None or bool(os.environ.get(key))
+
+
 def get_llm(provider: str, model: str) -> LLM:
     return {"none": lambda: NoLLM(), "anthropic": lambda: AnthropicLLM(model),
-            "openai": lambda: OpenAILLM(model), "ollama": lambda: OllamaLLM(model)}[provider]()
+            "openai": lambda: OpenAILLM(model), "gemini": lambda: GeminiLLM(model),
+            "ollama": lambda: OllamaLLM(model)}[provider]()
 
 
 def strip_code_fence(text: str) -> str:

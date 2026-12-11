@@ -40,6 +40,10 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("benchmark")
     b.add_argument("--scale", type=float, default=1.0)
     b.add_argument("--out", default="results/latest")
+    b.add_argument("--unseen", action="store_true", help="evaluate held-out paraphrased questions")
+    ce = sub.add_parser("cypher-eval")
+    ce.add_argument("--per-category", type=int, default=3)
+    ce.add_argument("--out", default="benchmarks/llm-generated-cypher/results")
     a = sub.add_parser("ask")
     a.add_argument("domain", choices=["healthcare", "finance"])
     a.add_argument("question")
@@ -49,6 +53,17 @@ def main(argv: list[str] | None = None) -> int:
     le.add_argument("--per-category", type=int, default=4)
     le.add_argument("--scale", type=float, default=1.0)
     le.add_argument("--out", default="results/llm_judge")
+    pe = sub.add_parser("provider-eval")
+    pe.add_argument("--providers", required=True, help="comma list of provider:model")
+    pe.add_argument("--per-category", type=int, default=2)
+    pe.add_argument("--out", default="results/llm-provider-comparison")
+    se = sub.add_parser("scale-eval")
+    se.add_argument("--scales", default="0.5,1,2,4")
+    se.add_argument("--reps", type=int, default=5)
+    se.add_argument("--duration", type=float, default=15.0)
+    se.add_argument("--out", default="results/scalability")
+    sec = sub.add_parser("security-eval")
+    sec.add_argument("--out", default="results/security")
     t = sub.add_parser("token")
     t.add_argument("--role", default="analyst")
     t.add_argument("--sub", default="demo-user")
@@ -87,6 +102,10 @@ def main(argv: list[str] | None = None) -> int:
             from .eval.benchmark import run_benchmark, run_entity_resolution_eval, write_results
 
             datasets = _datasets(args.scale)
+            if args.unseen:
+                from .datagen.paraphrase import paraphrase_dataset
+
+                datasets = [paraphrase_dataset(d) for d in datasets]
             result = run_benchmark(graph, _embedder(settings), datasets)
             names = [e["name"] for d in datasets for e in d.entities
                      if e["label"] in ("Organization", "Medication", "Counterparty", "Customer")]
@@ -135,6 +154,77 @@ def main(argv: list[str] | None = None) -> int:
             (out / "summary.json").write_text(json.dumps({**summary, "meta": meta}, indent=2), encoding="utf-8")
             (out / "summary.md").write_text(render_llm_markdown(summary, meta), encoding="utf-8")
             print((out / "summary.md").read_text(encoding="utf-8"))
+        elif args.cmd == "cypher-eval":
+            from .eval.cypher_eval import render_cypher_markdown, run_cypher_eval
+            from .llm import get_llm
+
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            s = run_cypher_eval(graph, _datasets(1.0), get_llm(settings.llm_provider, settings.llm_model),
+                                args.per_category)
+            version = graph.read("CALL dbms.components() YIELD versions, edition "
+                                 "RETURN versions[0] AS v, edition AS e")[0]
+            meta = {"model": f"{settings.llm_provider}:{settings.llm_model}",
+                    "neo4j_version": f"{version['v']} {version['e']}"}
+            rows = s.pop("rows")
+            with (out / "per_question.jsonl").open("w", encoding="utf-8") as f:
+                for r in rows:
+                    f.write(json.dumps(r) + "\n")
+            (out / "summary.json").write_text(json.dumps({**s, "meta": meta}, indent=2), encoding="utf-8")
+            (out / "summary.md").write_text(render_cypher_markdown(s, meta), encoding="utf-8")
+            print((out / "summary.md").read_text(encoding="utf-8"))
+        elif args.cmd in ("provider-eval", "scale-eval", "security-eval"):
+            version = graph.read("CALL dbms.components() YIELD versions, edition "
+                                 "RETURN versions[0] AS v, edition AS e")[0]
+            nv = f"{version['v']} {version['e']}"
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            if args.cmd == "provider-eval":
+                from .eval.provider_eval import parse_providers, render_provider_markdown, run_provider_eval
+
+                r = run_provider_eval(graph, _datasets(1.0), parse_providers(args.providers), args.per_category)
+                md = render_provider_markdown(r, {"neo4j_version": nv})
+                for name, res in r["results"].items():
+                    safe = name.replace(":", "_").replace("/", "_")
+                    with (out / f"{safe}.jsonl").open("w", encoding="utf-8") as f:
+                        for row in res.pop("rows"):
+                            f.write(json.dumps(row) + "\n")
+                (out / "summary.json").write_text(json.dumps(r, indent=2), encoding="utf-8")
+                (out / "summary.md").write_text(md, encoding="utf-8")
+            elif args.cmd == "scale-eval":
+                import os
+                import platform
+
+                from .eval.scale_eval import (
+                    render_concurrency_markdown,
+                    render_scale_markdown,
+                    run_scale_eval,
+                )
+
+                scales = [float(x) for x in args.scales.split(",")]
+                r = run_scale_eval(graph, _embedder(settings), scales, args.reps, duration_s=args.duration)
+                meta = {"neo4j_version": nv, "reps": args.reps, "duration_s": args.duration,
+                        "runner": f"{platform.system()} {os.cpu_count()} CPU"}
+                (out / "summary.json").write_text(json.dumps({**r, "meta": meta}, indent=2), encoding="utf-8")
+                md = render_scale_markdown(r, meta)
+                (out / "summary.md").write_text(md, encoding="utf-8")
+                cdir = Path(str(out).replace("scalability", "concurrency")) if "scalability" in str(out) \
+                    else out / "concurrency"
+                cdir.mkdir(parents=True, exist_ok=True)
+                cmd = render_concurrency_markdown(r, meta)
+                (cdir / "summary.md").write_text(cmd, encoding="utf-8")
+                md += "\n" + cmd
+            else:
+                from .eval.security_eval import render_security_markdown, run_security_eval
+                from .llm import get_llm
+
+                r = run_security_eval(graph, _embedder(settings), _datasets(1.0),
+                                      get_llm(settings.llm_provider, settings.llm_model), settings.jwt_secret)
+                md = render_security_markdown(r, {"neo4j_version": nv,
+                                                  "llm": f"{settings.llm_provider}:{settings.llm_model}"})
+                (out / "summary.json").write_text(json.dumps(r, indent=2, default=str), encoding="utf-8")
+                (out / "summary.md").write_text(md, encoding="utf-8")
+            print(md)
         elif args.cmd == "profile":
             from .perf import run_profiles
 
