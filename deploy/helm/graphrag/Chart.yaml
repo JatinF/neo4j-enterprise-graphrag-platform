@@ -1,0 +1,10 @@
+apiVersion: v2
+name: graphrag
+description: Neo4j Enterprise GraphRAG platform (API + Neo4j via the official chart)
+version: 0.1.0
+appVersion: "0.1.0"
+dependencies:
+  - name: neo4j
+    version: ">=5.20.0"
+    repository: https://helm.neo4j.com/neo4j
+    condition: neo4j.enabled

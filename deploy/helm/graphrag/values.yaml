@@ -1,0 +1,16 @@
+image: { repository: ghcr.io/jatinf/neo4j-enterprise-graphrag-platform, tag: latest }
+replicas: 2
+autoscaling: { minReplicas: 2, maxReplicas: 8, targetCPU: 70 }
+env:
+  NEO4J_URI: neo4j://graphrag-neo4j:7687
+  NEO4J_EDITION: enterprise
+  LLM_PROVIDER: none
+existingSecret: graphrag-secrets   # NEO4J_PASSWORD, JWT_SECRET, ANTHROPIC_API_KEY (External Secrets recommended)
+neo4j:
+  enabled: true
+  neo4j: { name: graphrag-neo4j, edition: enterprise, acceptLicenseAgreement: "yes", resources: { cpu: "2", memory: 8Gi } }
+  volumes: { data: { mode: defaultStorageClass } }
+  config:
+    dbms.security.procedures.unrestricted: "apoc.*,gds.*"
+  env:
+    NEO4J_PLUGINS: '["apoc", "graph-data-science"]'

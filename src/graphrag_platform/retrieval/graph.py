@@ -1,0 +1,154 @@
+"""R3 graph expansion, R4 Text2Cypher (templates + guarded LLM), R6 router."""
+
+from __future__ import annotations
+
+import time
+
+from ..db import Graph
+from ..embeddings import Embedder
+from ..guardrails import GuardrailViolation, check_cypher, check_plan
+from ..llm import LLM, NoLLM, strip_code_fence
+from ..ontology import DOMAINS, schema_text
+from .base import Item, RetrievalResult, items_from_chunks
+from .linking import link_entities
+from .search import HybridRetriever
+from .templates import TEMPLATES, bind_params, match_template
+
+
+def _rel_filter(domain: str) -> str:
+    # relationship names come from the ontology allow-list, never from user input
+    return "|".join(sorted({r.name for r in DOMAINS[domain].relationships}))
+
+
+class GraphExpandRetriever:
+    """Local search: link entities in the question (falling back to entities mentioned in
+    hybrid-retrieved chunks), then traverse the domain graph to the nearest target nodes."""
+
+    name = "graph_expand"
+
+    def __init__(self, graph: Graph, embedder: Embedder, domain: str, max_hops: int = 3):
+        self.graph, self.embedder, self.domain, self.max_hops = graph, embedder, domain, max_hops
+        self.hybrid = HybridRetriever(graph, embedder, k=5)
+
+    def cypher(self) -> str:
+        return f"""
+UNWIND $seeds AS sid
+MATCH (s:Entity {{tenant_id: $tenant, id: sid}})
+MATCH p = (s)-[:{_rel_filter(self.domain)}*1..{int(self.max_hops)}]-(t:Entity)
+WHERE t.tenant_id = $tenant AND t.entity_type = $label AND t.id <> s.id
+WITH t, min(length(p)) AS hops, count(DISTINCT s) AS support, collect(DISTINCT s.id) AS seeds
+WITH collect({{t: t, hops: hops, support: support, seeds: seeds}}) AS rows, min(hops) AS best
+UNWIND rows AS r
+WITH r WHERE r.hops = best
+RETURN r.t.id AS id, r.t.name AS name, r.t.entity_type AS label,
+       toFloat(r.support) / r.hops AS score, r.seeds AS evidence
+ORDER BY score DESC
+LIMIT 200
+""".strip()
+
+    def retrieve(self, question: str, tenant: str, target_label: str | None = None) -> RetrievalResult:
+        t0 = time.perf_counter()
+        linked = link_entities(self.graph, tenant, question)
+        seeds = [e["id"] for e in linked]
+        res = RetrievalResult(self.name, linked_entities=linked)
+        if not seeds:
+            h = self.hybrid.retrieve(question, tenant, None)
+            seeds = [i.id for i in h.items[:5]]
+            res.chunks = h.chunks
+            res.warnings.append("no linked entities; seeded from hybrid retrieval")
+        if target_label and seeds:
+            q = self.cypher()
+            rows = self.graph.read(q, seeds=seeds, tenant=tenant, label=target_label)
+            res.items = [Item(r["id"], r["label"], r["name"], float(r["score"]), r["evidence"]) for r in rows]
+            res.cypher.append(q)
+        res.latency_ms = (time.perf_counter() - t0) * 1000
+        return res
+
+
+class Text2CypherRetriever:
+    name = "text2cypher"
+
+    def __init__(self, graph: Graph, domain: str, llm: LLM | None = None, max_rows: int = 200):
+        self.graph, self.domain, self.llm, self.max_rows = graph, domain, llm or NoLLM(), max_rows
+
+    def retrieve(self, question: str, tenant: str, target_label: str | None = None) -> RetrievalResult:
+        t0 = time.perf_counter()
+        res = RetrievalResult(self.name)
+        linked = link_entities(self.graph, tenant, question)
+        res.linked_entities = linked
+        tpl = match_template(question, self.domain)
+        params = bind_params(tpl, linked) if tpl else None
+        if tpl and params is not None:
+            res.intent = tpl.intent
+            guarded = check_cypher(tpl.cypher, max_rows=self.max_rows)
+            res.warnings += guarded.warnings
+            rows = self.graph.read(guarded.cypher, tenant=tenant, **params)
+            res.cypher.append(guarded.cypher)
+        elif not isinstance(self.llm, NoLLM):
+            res.intent = "llm_generated"
+            rows = self._llm_query(question, tenant, linked, res)
+        else:
+            res.warnings.append("no template matched and no LLM configured")
+            rows = []
+        res.items = [Item(r["id"], r.get("label", ""), r.get("name", ""), 1.0,
+                          [str(x) for x in (r.get("evidence") or [])]) for r in rows if r.get("id")]
+        if target_label:
+            res.items = [i for i in res.items if i.label == target_label] or res.items
+        res.latency_ms = (time.perf_counter() - t0) * 1000
+        return res
+
+    def build_prompt(self, question: str, linked: list[dict]) -> str:
+        examples = "\n\n".join(f"Question: {t.example}\nCypher:\n{t.cypher}"
+                               for t in TEMPLATES if t.domain == self.domain)
+        ents = "\n".join(f"- {e['name']} ({e['label']}) id={e['id']}" for e in linked) or "- none"
+        return (f"{schema_text(self.domain)}\n\nRules: read-only; filter every anchored node with "
+                f"tenant_id = $tenant; return columns id, name, label, evidence; bounded paths only.\n\n"
+                f"Examples:\n{examples}\n\nLinked entities:\n{ents}\n\nQuestion: {question}\nCypher:")
+
+    def _llm_query(self, question: str, tenant: str, linked: list[dict], res: RetrievalResult) -> list[dict]:
+        system = "You translate questions into a single read-only Neo4j Cypher query. Output only Cypher."
+        prompt = self.build_prompt(question, linked)
+        last_error = ""
+        for _attempt in range(3):
+            text = strip_code_fence(self.llm.complete(system, prompt + (f"\n\nPrevious error: {last_error}"
+                                                                         if last_error else "")))
+            try:
+                guarded = check_cypher(text, max_rows=self.max_rows)
+                check_plan(self.graph.explain(guarded.cypher, tenant=tenant))
+                res.cypher.append(guarded.cypher)
+                return self.graph.read(guarded.cypher, tenant=tenant)
+            except GuardrailViolation as e:
+                res.warnings.append(f"guardrail: {e}")
+                if e.code in ("WRITE_CLAUSE", "PROCEDURE", "MULTI_STATEMENT", "SUBQUERY"):
+                    return []  # never retry around a security violation
+                last_error = str(e)
+            except Exception as e:  # syntax / runtime error -> self-repair
+                last_error = str(e)[:500]
+                res.warnings.append(f"repair: {last_error[:120]}")
+        return []
+
+
+class RouterRetriever:
+    """R6: intent routing with fallback. Text2Cypher when a template/LLM applies, else
+    graph expansion, else hybrid RAG."""
+
+    name = "graphrag_router"
+
+    def __init__(self, graph: Graph, embedder: Embedder, domain: str, llm: LLM | None = None):
+        self.t2c = Text2CypherRetriever(graph, domain, llm)
+        self.expand = GraphExpandRetriever(graph, embedder, domain)
+        self.hybrid = HybridRetriever(graph, embedder)
+
+    def retrieve(self, question: str, tenant: str, target_label: str | None = None) -> RetrievalResult:
+        t0 = time.perf_counter()
+        for r in (self.t2c, self.expand):
+            res = r.retrieve(question, tenant, target_label)
+            if res.items:
+                break
+        else:
+            res = self.hybrid.retrieve(question, tenant, target_label)
+            res.items = items_from_chunks(res.chunks, target_label)
+        res.warnings.append(f"routed_to={res.strategy}")
+        res.strategy = self.name
+        res.latency_ms = (time.perf_counter() - t0) * 1000
+        return res

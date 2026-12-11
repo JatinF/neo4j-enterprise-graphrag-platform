@@ -1,0 +1,31 @@
+@prefix fin: <https://example.org/graphrag/finance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/graphrag/finance> a owl:Ontology ; owl:versionInfo "1.0" .
+
+fin:Customer a owl:Class ; rdfs:label "Customer" ; rdfs:comment "A (synthetic) bank customer." .
+fin:Account a owl:Class ; rdfs:label "Account" ; rdfs:comment "A bank account." .
+fin:Transaction a owl:Class ; rdfs:label "Transaction" ; rdfs:comment "A funds transfer between accounts." .
+fin:Counterparty a owl:Class ; rdfs:label "Counterparty" ; rdfs:comment "An external counterparty on a transaction." .
+fin:Organization a owl:Class ; rdfs:label "Organization" ; rdfs:comment "A legal entity that can own other entities." .
+fin:Product a owl:Class ; rdfs:label "Product" ; rdfs:comment "A financial product." .
+fin:RiskIndicator a owl:Class ; rdfs:label "RiskIndicator" ; rdfs:comment "A risk signal attached to transactions." .
+fin:RiskAlert a owl:Class ; rdfs:label "RiskAlert" ; rdfs:comment "An alert raised against an account or customer." .
+fin:Policy a owl:Class ; rdfs:label "Policy" ; rdfs:comment "An internal policy governing products." .
+fin:Regulation a owl:Class ; rdfs:label "Regulation" ; rdfs:comment "An external regulation defining requirements." .
+fin:Requirement a owl:Class ; rdfs:label "Requirement" ; rdfs:comment "A compliance requirement." .
+fin:EvidenceDocument a owl:Class ; rdfs:label "EvidenceDocument" ; rdfs:comment "A document supporting a risk assessment." .
+
+fin:OWNS a owl:ObjectProperty ; rdfs:domain [ owl:unionOf ( fin:Customer fin:Organization ) ] ; rdfs:range [ owl:unionOf ( fin:Account fin:Organization ) ] ; rdfs:comment "Ownership (pct property)." .
+fin:SENT a owl:ObjectProperty ; rdfs:domain fin:Account ; rdfs:range fin:Transaction ; rdfs:comment "Account sent a transaction." .
+fin:RECEIVED_BY a owl:ObjectProperty ; rdfs:domain fin:Transaction ; rdfs:range fin:Account ; rdfs:comment "Transaction received by an account." .
+fin:WITH_COUNTERPARTY a owl:ObjectProperty ; rdfs:domain fin:Transaction ; rdfs:range fin:Counterparty ; rdfs:comment "Transaction counterparty." .
+fin:TRANSACTS_WITH a owl:ObjectProperty ; rdfs:domain fin:Organization ; rdfs:range fin:Counterparty ; rdfs:comment "Organization trades with counterparty." .
+fin:FLAGGED_BY a owl:ObjectProperty ; rdfs:domain fin:Transaction ; rdfs:range fin:RiskIndicator ; rdfs:comment "Transaction raised a risk indicator." .
+fin:CONCERNS a owl:ObjectProperty ; rdfs:domain fin:RiskAlert ; rdfs:range [ owl:unionOf ( fin:Account fin:Customer ) ] ; rdfs:comment "Alert subject." .
+fin:SUPPORTS a owl:ObjectProperty ; rdfs:domain fin:EvidenceDocument ; rdfs:range fin:RiskAlert ; rdfs:comment "Evidence for an alert." .
+fin:OF_PRODUCT a owl:ObjectProperty ; rdfs:domain fin:Account ; rdfs:range fin:Product ; rdfs:comment "Account is of a product type." .
+fin:GOVERNS a owl:ObjectProperty ; rdfs:domain fin:Policy ; rdfs:range fin:Product ; rdfs:comment "Policy governs a product." .
+fin:IMPLEMENTS a owl:ObjectProperty ; rdfs:domain fin:Policy ; rdfs:range fin:Requirement ; rdfs:comment "Policy implements a requirement." .
+fin:DEFINES a owl:ObjectProperty ; rdfs:domain fin:Regulation ; rdfs:range fin:Requirement ; rdfs:comment "Regulation defines a requirement." .

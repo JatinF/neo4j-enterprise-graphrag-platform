@@ -1,0 +1,64 @@
+@prefix fin: <https://example.org/graphrag/finance#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fin:CustomerShape a sh:NodeShape ; sh:targetClass fin:Customer ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:AccountShape a sh:NodeShape ; sh:targetClass fin:Account ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:TransactionShape a sh:NodeShape ; sh:targetClass fin:Transaction ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:CounterpartyShape a sh:NodeShape ; sh:targetClass fin:Counterparty ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:OrganizationShape a sh:NodeShape ; sh:targetClass fin:Organization ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:ProductShape a sh:NodeShape ; sh:targetClass fin:Product ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:RiskIndicatorShape a sh:NodeShape ; sh:targetClass fin:RiskIndicator ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:RiskAlertShape a sh:NodeShape ; sh:targetClass fin:RiskAlert ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:PolicyShape a sh:NodeShape ; sh:targetClass fin:Policy ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:RegulationShape a sh:NodeShape ; sh:targetClass fin:Regulation ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:RequirementShape a sh:NodeShape ; sh:targetClass fin:Requirement ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+fin:EvidenceDocumentShape a sh:NodeShape ; sh:targetClass fin:EvidenceDocument ;
+  sh:property [ sh:path fin:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path fin:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path fin:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .

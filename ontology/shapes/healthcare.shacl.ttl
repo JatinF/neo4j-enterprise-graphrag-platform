@@ -1,0 +1,54 @@
+@prefix hc: <https://example.org/graphrag/healthcare#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hc:ConditionShape a sh:NodeShape ; sh:targetClass hc:Condition ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:SymptomShape a sh:NodeShape ; sh:targetClass hc:Symptom ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:MedicationShape a sh:NodeShape ; sh:targetClass hc:Medication ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:ResearchStudyShape a sh:NodeShape ; sh:targetClass hc:ResearchStudy ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:FindingShape a sh:NodeShape ; sh:targetClass hc:Finding ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:ResearchDocumentShape a sh:NodeShape ; sh:targetClass hc:ResearchDocument ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:ProviderShape a sh:NodeShape ; sh:targetClass hc:Provider ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:OrganizationShape a sh:NodeShape ; sh:targetClass hc:Organization ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:ClinicalGuidelineShape a sh:NodeShape ; sh:targetClass hc:ClinicalGuideline ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+hc:PolicyShape a sh:NodeShape ; sh:targetClass hc:Policy ;
+  sh:property [ sh:path hc:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:tenant_id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path hc:name ; sh:minCount 1 ] ;
+  sh:property [ sh:path hc:confidence ; sh:datatype xsd:double ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .

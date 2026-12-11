@@ -1,0 +1,40 @@
+services:
+  neo4j:
+    image: neo4j:5-enterprise
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-password}
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"   # evaluation licence; use neo4j:5-community + NEO4J_EDITION=community otherwise
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+    ports: ["7474:7474", "7687:7687"]
+    volumes: ["neo4j-data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p $${NEO4J_PASSWORD:-password} 'RETURN 1'"]
+      interval: 10s
+      retries: 30
+
+  api:
+    build: .
+    environment:
+      NEO4J_URI: neo4j://neo4j:7687
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-password}
+      NEO4J_EDITION: enterprise
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AUDIT_LOG_PATH: /tmp/audit.log.jsonl
+    ports: ["8000:8000"]
+    depends_on:
+      neo4j: { condition: service_healthy }
+
+  ui:
+    image: node:20-alpine
+    working_dir: /ui
+    command: sh -c "npm install && npm run dev -- --host"
+    environment:
+      VITE_API_URL: http://localhost:8000
+    volumes: ["./ui:/ui"]
+    ports: ["5173:5173"]
+
+volumes:
+  neo4j-data:

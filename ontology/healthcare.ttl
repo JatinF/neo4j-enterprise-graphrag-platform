@@ -1,0 +1,27 @@
+@prefix hc: <https://example.org/graphrag/healthcare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/graphrag/healthcare> a owl:Ontology ; owl:versionInfo "1.0" .
+
+hc:Condition a owl:Class ; rdfs:label "Condition" ; rdfs:comment "A medical condition (synthetic)." .
+hc:Symptom a owl:Class ; rdfs:label "Symptom" ; rdfs:comment "A symptom associated with a condition." .
+hc:Medication a owl:Class ; rdfs:label "Medication" ; rdfs:comment "A synthetic medication or compound." .
+hc:ResearchStudy a owl:Class ; rdfs:label "ResearchStudy" ; rdfs:comment "A research study investigating medications and conditions." .
+hc:Finding a owl:Class ; rdfs:label "Finding" ; rdfs:comment "A reported study outcome with a direction (positive|negative|null)." .
+hc:ResearchDocument a owl:Class ; rdfs:label "ResearchDocument" ; rdfs:comment "A document that supports or contradicts findings." .
+hc:Provider a owl:Class ; rdfs:label "Provider" ; rdfs:comment "A healthcare provider." .
+hc:Organization a owl:Class ; rdfs:label "Organization" ; rdfs:comment "An institution conducting research." .
+hc:ClinicalGuideline a owl:Class ; rdfs:label "ClinicalGuideline" ; rdfs:comment "A guideline that references research evidence." .
+hc:Policy a owl:Class ; rdfs:label "Policy" ; rdfs:comment "An institutional policy." .
+
+hc:HAS_SYMPTOM a owl:ObjectProperty ; rdfs:domain hc:Condition ; rdfs:range hc:Symptom ; rdfs:comment "Condition is associated with a symptom." .
+hc:INVESTIGATED_FOR a owl:ObjectProperty ; rdfs:domain hc:Medication ; rdfs:range hc:Condition ; rdfs:comment "Medication investigated for a condition." .
+hc:INVESTIGATES a owl:ObjectProperty ; rdfs:domain hc:ResearchStudy ; rdfs:range [ owl:unionOf ( hc:Medication hc:Condition ) ] ; rdfs:comment "Study investigates an entity." .
+hc:REPORTS a owl:ObjectProperty ; rdfs:domain hc:ResearchStudy ; rdfs:range hc:Finding ; rdfs:comment "Study reports a finding." .
+hc:ABOUT a owl:ObjectProperty ; rdfs:domain hc:Finding ; rdfs:range [ owl:unionOf ( hc:Medication hc:Condition ) ] ; rdfs:comment "Finding concerns an entity." .
+hc:SUPPORTS a owl:ObjectProperty ; rdfs:domain hc:ResearchDocument ; rdfs:range hc:Finding ; rdfs:comment "Document supports a finding." .
+hc:CONDUCTS a owl:ObjectProperty ; rdfs:domain hc:Organization ; rdfs:range hc:ResearchStudy ; rdfs:comment "Organization conducts a study." .
+hc:AFFILIATED_WITH a owl:ObjectProperty ; rdfs:domain hc:Provider ; rdfs:range hc:Organization ; rdfs:comment "Provider affiliation." .
+hc:REFERENCES a owl:ObjectProperty ; rdfs:domain [ owl:unionOf ( hc:ClinicalGuideline hc:Policy ) ] ; rdfs:range hc:ResearchDocument ; rdfs:comment "References evidence." .
+hc:GOVERNS a owl:ObjectProperty ; rdfs:domain hc:Policy ; rdfs:range hc:Organization ; rdfs:comment "Policy governs an organization's processes." .
