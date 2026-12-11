@@ -1,0 +1,3195 @@
+[
+ {
+  "id": "hc-q000",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Halkaiven-216?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0216"
+  },
+  "gold": [
+   "hc-org-012"
+  ]
+ },
+ {
+  "id": "hc-q001",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Genkeldor-176?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0176"
+  },
+  "gold": [
+   "hc-org-013"
+  ]
+ },
+ {
+  "id": "hc-q002",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Lutanion-275?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0275"
+  },
+  "gold": [
+   "hc-org-000"
+  ]
+ },
+ {
+  "id": "hc-q003",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Trodorsor-284?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0284"
+  },
+  "gold": [
+   "hc-org-001"
+  ]
+ },
+ {
+  "id": "hc-q004",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Dexrara-78?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0078"
+  },
+  "gold": [
+   "hc-org-001"
+  ]
+ },
+ {
+  "id": "hc-q005",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Quakaiven-294?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0294"
+  },
+  "gold": [
+   "hc-org-016"
+  ]
+ },
+ {
+  "id": "hc-q006",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Belionmar-169?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0169"
+  },
+  "gold": [
+   "hc-org-015"
+  ]
+ },
+ {
+  "id": "hc-q007",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Iondormar-117?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0117"
+  },
+  "gold": [
+   "hc-org-018"
+  ]
+ },
+ {
+  "id": "hc-q008",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Celkaiven-132?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0132"
+  },
+  "gold": [
+   "hc-org-009"
+  ]
+ },
+ {
+  "id": "hc-q009",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Sorphaqua-244?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0244"
+  },
+  "gold": [
+   "hc-org-008"
+  ]
+ },
+ {
+  "id": "hc-q010",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Trojorlu-16?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0016"
+  },
+  "gold": [
+   "hc-org-005"
+  ]
+ },
+ {
+  "id": "hc-q011",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Jormarny-158?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0158"
+  },
+  "gold": [
+   "hc-org-018"
+  ]
+ },
+ {
+  "id": "hc-q012",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Trolufin-281?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0281"
+  },
+  "gold": [
+   "hc-org-019"
+  ]
+ },
+ {
+  "id": "hc-q013",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Venbelkel-232?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0232"
+  },
+  "gold": [
+   "hc-org-017"
+  ]
+ },
+ {
+  "id": "hc-q014",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Ragenion-286?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0286"
+  },
+  "gold": [
+   "hc-org-011"
+  ]
+ },
+ {
+  "id": "hc-q015",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Tankellex-142?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0142"
+  },
+  "gold": [
+   "hc-org-000"
+  ]
+ },
+ {
+  "id": "hc-q016",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Vensortan-185?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0185"
+  },
+  "gold": [
+   "hc-org-016"
+  ]
+ },
+ {
+  "id": "hc-q017",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Dordorsta-267?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0267"
+  },
+  "gold": [
+   "hc-org-015"
+  ]
+ },
+ {
+  "id": "hc-q018",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Raphalu-271?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0271"
+  },
+  "gold": [
+   "hc-org-001"
+  ]
+ },
+ {
+  "id": "hc-q019",
+  "domain": "healthcare",
+  "category": "single_hop",
+  "intent": "study_org",
+  "question": "Which organization conducts Study Oxvensta-140?",
+  "target_label": "Organization",
+  "params": {
+   "study": "hc-study-0140"
+  },
+  "gold": [
+   "hc-org-013"
+  ]
+ },
+ {
+  "id": "hc-q020",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Genkelhal to Condition Sorkaijor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-015",
+   "condition": "hc-cond-001"
+  },
+  "gold": [
+   "hc-study-0017",
+   "hc-study-0229"
+  ]
+ },
+ {
+  "id": "hc-q021",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Stafinzo to Condition Kelluvi?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-014",
+   "condition": "hc-cond-038"
+  },
+  "gold": [
+   "hc-study-0035",
+   "hc-study-0152",
+   "hc-study-0167",
+   "hc-study-0180",
+   "hc-study-0233",
+   "hc-study-0272"
+  ]
+ },
+ {
+  "id": "hc-q022",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Oxionion to Condition Oxvilex?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-047",
+   "condition": "hc-cond-016"
+  },
+  "gold": [
+   "hc-study-0001",
+   "hc-study-0075",
+   "hc-study-0100",
+   "hc-study-0124",
+   "hc-study-0139",
+   "hc-study-0265",
+   "hc-study-0276",
+   "hc-study-0298"
+  ]
+ },
+ {
+  "id": "hc-q023",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Celquador to Condition Vivensor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-004",
+   "condition": "hc-cond-013"
+  },
+  "gold": [
+   "hc-study-0132",
+   "hc-study-0282"
+  ]
+ },
+ {
+  "id": "hc-q024",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Halkeltan to Condition Venvenpri?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-048",
+   "condition": "hc-cond-003"
+  },
+  "gold": [
+   "hc-study-0095",
+   "hc-study-0288"
+  ]
+ },
+ {
+  "id": "hc-q025",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Lupricel to Condition Stajorgen?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-019",
+   "condition": "hc-cond-030"
+  },
+  "gold": [
+   "hc-study-0013",
+   "hc-study-0060",
+   "hc-study-0068"
+  ]
+ },
+ {
+  "id": "hc-q026",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Ratanmar to Condition Sordexcel?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-037",
+   "condition": "hc-cond-031"
+  },
+  "gold": [
+   "hc-study-0203",
+   "hc-study-0207"
+  ]
+ },
+ {
+  "id": "hc-q027",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Halkeltan to Condition Zofindex?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-048",
+   "condition": "hc-cond-028"
+  },
+  "gold": [
+   "hc-study-0055",
+   "hc-study-0131"
+  ]
+ },
+ {
+  "id": "hc-q028",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Finnyfin to Condition Lutrozo?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-034",
+   "condition": "hc-cond-019"
+  },
+  "gold": [
+   "hc-study-0021",
+   "hc-study-0296"
+  ]
+ },
+ {
+  "id": "hc-q029",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Lexphaox to Condition Lutrozo?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-025",
+   "condition": "hc-cond-019"
+  },
+  "gold": [
+   "hc-study-0187",
+   "hc-study-0189"
+  ]
+ },
+ {
+  "id": "hc-q030",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Lulusor to Condition Sordexcel?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-032",
+   "condition": "hc-cond-031"
+  },
+  "gold": [
+   "hc-study-0032",
+   "hc-study-0213"
+  ]
+ },
+ {
+  "id": "hc-q031",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Dexmimar to Condition Dexphaox?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-036",
+   "condition": "hc-cond-023"
+  },
+  "gold": [
+   "hc-study-0073",
+   "hc-study-0082"
+  ]
+ },
+ {
+  "id": "hc-q032",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Genkelhal to Condition Zotanhal?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-015",
+   "condition": "hc-cond-035"
+  },
+  "gold": [
+   "hc-study-0012",
+   "hc-study-0047",
+   "hc-study-0063",
+   "hc-study-0157",
+   "hc-study-0185"
+  ]
+ },
+ {
+  "id": "hc-q033",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Quastaqua to Condition Tanphalex?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-006",
+   "condition": "hc-cond-004"
+  },
+  "gold": [
+   "hc-study-0003",
+   "hc-study-0155",
+   "hc-study-0183",
+   "hc-study-0224",
+   "hc-study-0251",
+   "hc-study-0279"
+  ]
+ },
+ {
+  "id": "hc-q034",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Ionquajor to Condition Dexphaox?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-049",
+   "condition": "hc-cond-023"
+  },
+  "gold": [
+   "hc-study-0170",
+   "hc-study-0195"
+  ]
+ },
+ {
+  "id": "hc-q035",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Dorpribel to Condition Fingensor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-028",
+   "condition": "hc-cond-015"
+  },
+  "gold": [
+   "hc-study-0018",
+   "hc-study-0108"
+  ]
+ },
+ {
+  "id": "hc-q036",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Oxionion to Condition Genphami?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-047",
+   "condition": "hc-cond-033"
+  },
+  "gold": [
+   "hc-study-0016",
+   "hc-study-0065",
+   "hc-study-0087",
+   "hc-study-0123",
+   "hc-study-0160",
+   "hc-study-0194",
+   "hc-study-0216",
+   "hc-study-0259"
+  ]
+ },
+ {
+  "id": "hc-q037",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Celquador to Condition Genvijor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-004",
+   "condition": "hc-cond-025"
+  },
+  "gold": [
+   "hc-study-0008",
+   "hc-study-0111",
+   "hc-study-0177",
+   "hc-study-0266"
+  ]
+ },
+ {
+  "id": "hc-q038",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Quatanmar to Condition Genvijor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-051",
+   "condition": "hc-cond-025"
+  },
+  "gold": [
+   "hc-study-0117",
+   "hc-study-0255"
+  ]
+ },
+ {
+  "id": "hc-q039",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "pair_studies",
+  "question": "Which research studies connect Medication Bellujor to Condition Genvijor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-035",
+   "condition": "hc-cond-025"
+  },
+  "gold": [
+   "hc-study-0106",
+   "hc-study-0147"
+  ]
+ },
+ {
+  "id": "hc-q040",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Kelstaion?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-016"
+  },
+  "gold": [
+   "hc-org-001",
+   "hc-org-004",
+   "hc-org-011",
+   "hc-org-017"
+  ]
+ },
+ {
+  "id": "hc-q041",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Phamipha?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-043"
+  },
+  "gold": [
+   "hc-org-015"
+  ]
+ },
+ {
+  "id": "hc-q042",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Stafinzo?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-014"
+  },
+  "gold": [
+   "hc-org-001",
+   "hc-org-003",
+   "hc-org-005",
+   "hc-org-008",
+   "hc-org-010",
+   "hc-org-011",
+   "hc-org-013",
+   "hc-org-016",
+   "hc-org-018",
+   "hc-org-019"
+  ]
+ },
+ {
+  "id": "hc-q043",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Zotanvi?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-020"
+  },
+  "gold": [
+   "hc-org-001",
+   "hc-org-003",
+   "hc-org-007",
+   "hc-org-009",
+   "hc-org-010",
+   "hc-org-016"
+  ]
+ },
+ {
+  "id": "hc-q044",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Nypriqua?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-046"
+  },
+  "gold": [
+   "hc-org-007",
+   "hc-org-012"
+  ]
+ },
+ {
+  "id": "hc-q045",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Dorpribel?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-028"
+  },
+  "gold": [
+   "hc-org-000",
+   "hc-org-003",
+   "hc-org-006",
+   "hc-org-014",
+   "hc-org-019"
+  ]
+ },
+ {
+  "id": "hc-q046",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Dordexkel?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-012"
+  },
+  "gold": [
+   "hc-org-001",
+   "hc-org-007"
+  ]
+ },
+ {
+  "id": "hc-q047",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Finphapha?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-057"
+  },
+  "gold": [
+   "hc-org-000",
+   "hc-org-003",
+   "hc-org-005",
+   "hc-org-008",
+   "hc-org-011",
+   "hc-org-014",
+   "hc-org-015",
+   "hc-org-016"
+  ]
+ },
+ {
+  "id": "hc-q048",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Maroxpri?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-013"
+  },
+  "gold": [
+   "hc-org-007",
+   "hc-org-012",
+   "hc-org-017"
+  ]
+ },
+ {
+  "id": "hc-q049",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Marsorpri?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-040"
+  },
+  "gold": [
+   "hc-org-001",
+   "hc-org-010",
+   "hc-org-014",
+   "hc-org-015",
+   "hc-org-016"
+  ]
+ },
+ {
+  "id": "hc-q050",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Trophasta?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-003"
+  },
+  "gold": [
+   "hc-org-003",
+   "hc-org-005",
+   "hc-org-012",
+   "hc-org-013",
+   "hc-org-015"
+  ]
+ },
+ {
+  "id": "hc-q051",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Tanoxcel?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-027"
+  },
+  "gold": [
+   "hc-org-000",
+   "hc-org-004",
+   "hc-org-005",
+   "hc-org-013",
+   "hc-org-014",
+   "hc-org-015"
+  ]
+ },
+ {
+  "id": "hc-q052",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Lupricel?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-019"
+  },
+  "gold": [
+   "hc-org-000",
+   "hc-org-001",
+   "hc-org-004",
+   "hc-org-005",
+   "hc-org-008",
+   "hc-org-012"
+  ]
+ },
+ {
+  "id": "hc-q053",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Vidorlex?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-033"
+  },
+  "gold": [
+   "hc-org-010",
+   "hc-org-014",
+   "hc-org-015",
+   "hc-org-016",
+   "hc-org-018"
+  ]
+ },
+ {
+  "id": "hc-q054",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Dexmimar?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-036"
+  },
+  "gold": [
+   "hc-org-000",
+   "hc-org-007"
+  ]
+ },
+ {
+  "id": "hc-q055",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Qualutan?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-059"
+  },
+  "gold": [
+   "hc-org-002",
+   "hc-org-012",
+   "hc-org-015"
+  ]
+ },
+ {
+  "id": "hc-q056",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Bellubel?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-054"
+  },
+  "gold": [
+   "hc-org-001",
+   "hc-org-005",
+   "hc-org-009",
+   "hc-org-010",
+   "hc-org-012",
+   "hc-org-013"
+  ]
+ },
+ {
+  "id": "hc-q057",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Phaoxpha?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-029"
+  },
+  "gold": [
+   "hc-org-019"
+  ]
+ },
+ {
+  "id": "hc-q058",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Finnyfin?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-034"
+  },
+  "gold": [
+   "hc-org-012",
+   "hc-org-019"
+  ]
+ },
+ {
+  "id": "hc-q059",
+  "domain": "healthcare",
+  "category": "aggregation",
+  "intent": "med_orgs",
+  "question": "Which organizations are conducting research on Medication Venmibel?",
+  "target_label": "Organization",
+  "params": {
+   "medication": "hc-med-008"
+  },
+  "gold": [
+   "hc-org-000",
+   "hc-org-001",
+   "hc-org-003",
+   "hc-org-004",
+   "hc-org-006",
+   "hc-org-009",
+   "hc-org-011",
+   "hc-org-012",
+   "hc-org-013",
+   "hc-org-015",
+   "hc-org-016",
+   "hc-org-017"
+  ]
+ },
+ {
+  "id": "hc-q060",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Kaicelcel in Condition Tanlusta?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-017",
+   "condition": "hc-cond-007"
+  },
+  "gold": [
+   "hc-study-0000",
+   "hc-study-0043",
+   "hc-study-0240",
+   "hc-study-0286"
+  ]
+ },
+ {
+  "id": "hc-q061",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Oxionion in Condition Oxvilex?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-047",
+   "condition": "hc-cond-016"
+  },
+  "gold": [
+   "hc-study-0001",
+   "hc-study-0100",
+   "hc-study-0124",
+   "hc-study-0139",
+   "hc-study-0265",
+   "hc-study-0276"
+  ]
+ },
+ {
+  "id": "hc-q062",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Marsorpri in Condition Nygenven?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-040",
+   "condition": "hc-cond-009"
+  },
+  "gold": [
+   "hc-study-0002",
+   "hc-study-0169",
+   "hc-study-0258",
+   "hc-study-0290"
+  ]
+ },
+ {
+  "id": "hc-q063",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Quastaqua in Condition Tanphalex?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-006",
+   "condition": "hc-cond-004"
+  },
+  "gold": [
+   "hc-study-0003",
+   "hc-study-0155",
+   "hc-study-0183",
+   "hc-study-0224",
+   "hc-study-0251",
+   "hc-study-0279"
+  ]
+ },
+ {
+  "id": "hc-q064",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Vendorkai in Condition Genvijor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-024",
+   "condition": "hc-cond-025"
+  },
+  "gold": [
+   "hc-study-0085",
+   "hc-study-0088",
+   "hc-study-0127"
+  ]
+ },
+ {
+  "id": "hc-q065",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Kaicelcel in Condition Kaivenion?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-017",
+   "condition": "hc-cond-021"
+  },
+  "gold": [
+   "hc-study-0006",
+   "hc-study-0045",
+   "hc-study-0174"
+  ]
+ },
+ {
+  "id": "hc-q066",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Trophasta in Condition Halnydor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-003",
+   "condition": "hc-cond-018"
+  },
+  "gold": [
+   "hc-study-0009",
+   "hc-study-0020",
+   "hc-study-0130",
+   "hc-study-0264"
+  ]
+ },
+ {
+  "id": "hc-q067",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Venmibel in Condition Genphasor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-008",
+   "condition": "hc-cond-010"
+  },
+  "gold": [
+   "hc-study-0011",
+   "hc-study-0044",
+   "hc-study-0144",
+   "hc-study-0178",
+   "hc-study-0200",
+   "hc-study-0215",
+   "hc-study-0269"
+  ]
+ },
+ {
+  "id": "hc-q068",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Lupricel in Condition Stajorgen?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-019",
+   "condition": "hc-cond-030"
+  },
+  "gold": [
+   "hc-study-0013",
+   "hc-study-0060",
+   "hc-study-0068"
+  ]
+ },
+ {
+  "id": "hc-q069",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Tanoxcel in Condition Stajorgen?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-027",
+   "condition": "hc-cond-030"
+  },
+  "gold": [
+   "hc-study-0062",
+   "hc-study-0140",
+   "hc-study-0142"
+  ]
+ },
+ {
+  "id": "hc-q070",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Oxionion in Condition Genphami?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-047",
+   "condition": "hc-cond-033"
+  },
+  "gold": [
+   "hc-study-0016",
+   "hc-study-0065",
+   "hc-study-0087",
+   "hc-study-0123",
+   "hc-study-0194",
+   "hc-study-0259"
+  ]
+ },
+ {
+  "id": "hc-q071",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Dorpribel in Condition Fingensor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-028",
+   "condition": "hc-cond-015"
+  },
+  "gold": [
+   "hc-study-0018",
+   "hc-study-0108"
+  ]
+ },
+ {
+  "id": "hc-q072",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Kelvidex in Condition Lutrozo?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-041",
+   "condition": "hc-cond-019"
+  },
+  "gold": [
+   "hc-study-0025",
+   "hc-study-0094",
+   "hc-study-0223"
+  ]
+ },
+ {
+  "id": "hc-q073",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Kaibeldor in Condition Kaitrohal?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-000",
+   "condition": "hc-cond-008"
+  },
+  "gold": [
+   "hc-study-0030",
+   "hc-study-0150",
+   "hc-study-0231"
+  ]
+ },
+ {
+  "id": "hc-q074",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Venmibel in Condition Staphara?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-008",
+   "condition": "hc-cond-032"
+  },
+  "gold": [
+   "hc-study-0034",
+   "hc-study-0211"
+  ]
+ },
+ {
+  "id": "hc-q075",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Stafinzo in Condition Kelluvi?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-014",
+   "condition": "hc-cond-038"
+  },
+  "gold": [
+   "hc-study-0035",
+   "hc-study-0233",
+   "hc-study-0272"
+  ]
+ },
+ {
+  "id": "hc-q076",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Kaibeldor in Condition Kailexven?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-000",
+   "condition": "hc-cond-000"
+  },
+  "gold": [
+   "hc-study-0036",
+   "hc-study-0249"
+  ]
+ },
+ {
+  "id": "hc-q077",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Vidorlex in Condition Dexstavi?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-033",
+   "condition": "hc-cond-027"
+  },
+  "gold": [
+   "hc-study-0038",
+   "hc-study-0074",
+   "hc-study-0212"
+  ]
+ },
+ {
+  "id": "hc-q078",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Finphapha in Condition Halnydor?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-057",
+   "condition": "hc-cond-018"
+  },
+  "gold": [
+   "hc-study-0040",
+   "hc-study-0214",
+   "hc-study-0234",
+   "hc-study-0243"
+  ]
+ },
+ {
+  "id": "hc-q079",
+  "domain": "healthcare",
+  "category": "comparison",
+  "intent": "conflicts",
+  "question": "What conflicting evidence exists for Medication Bellujor in Condition Kaidexvi?",
+  "target_label": "ResearchStudy",
+  "params": {
+   "medication": "hc-med-035",
+   "condition": "hc-cond-005"
+  },
+  "gold": [
+   "hc-study-0046",
+   "hc-study-0086",
+   "hc-study-0135",
+   "hc-study-0252"
+  ]
+ },
+ {
+  "id": "hc-q080",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Ionhalfin?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-001"
+  },
+  "gold": [
+   "hc-pol-008"
+  ]
+ },
+ {
+  "id": "hc-q081",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Joroxpha?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-003"
+  },
+  "gold": [
+   "hc-pol-000",
+   "hc-pol-010"
+  ]
+ },
+ {
+  "id": "hc-q082",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Ionoxlex?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-004"
+  },
+  "gold": [
+   "hc-pol-001",
+   "hc-pol-006"
+  ]
+ },
+ {
+  "id": "hc-q083",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Ionralu?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-006"
+  },
+  "gold": [
+   "hc-pol-002",
+   "hc-pol-014"
+  ]
+ },
+ {
+  "id": "hc-q084",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Dorkaisor?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-007"
+  },
+  "gold": [
+   "hc-pol-003"
+  ]
+ },
+ {
+  "id": "hc-q085",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Dexhalion?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-008"
+  },
+  "gold": [
+   "hc-pol-006"
+  ]
+ },
+ {
+  "id": "hc-q086",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Nydorlu?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-009"
+  },
+  "gold": [
+   "hc-pol-003",
+   "hc-pol-007"
+  ]
+ },
+ {
+  "id": "hc-q087",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Vimiox?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-010"
+  },
+  "gold": [
+   "hc-pol-001",
+   "hc-pol-009",
+   "hc-pol-010",
+   "hc-pol-012",
+   "hc-pol-013"
+  ]
+ },
+ {
+  "id": "hc-q088",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Celquakel?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-011"
+  },
+  "gold": [
+   "hc-pol-000",
+   "hc-pol-005",
+   "hc-pol-013"
+  ]
+ },
+ {
+  "id": "hc-q089",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Phanyra?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-014"
+  },
+  "gold": [
+   "hc-pol-003",
+   "hc-pol-007"
+  ]
+ },
+ {
+  "id": "hc-q090",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Quaraqua?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-015"
+  },
+  "gold": [
+   "hc-pol-003"
+  ]
+ },
+ {
+  "id": "hc-q091",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Belcelbel?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-016"
+  },
+  "gold": [
+   "hc-pol-007"
+  ]
+ },
+ {
+  "id": "hc-q092",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Venvenmar?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-017"
+  },
+  "gold": [
+   "hc-pol-006"
+  ]
+ },
+ {
+  "id": "hc-q093",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Hallexkel?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-018"
+  },
+  "gold": [
+   "hc-pol-004"
+  ]
+ },
+ {
+  "id": "hc-q094",
+  "domain": "healthcare",
+  "category": "multi_hop",
+  "intent": "guideline_policies",
+  "question": "Which institutional policies reference the same research evidence as Guideline Phaionsor?",
+  "target_label": "Policy",
+  "params": {
+   "guideline": "hc-guide-019"
+  },
+  "gold": [
+   "hc-pol-006",
+   "hc-pol-011"
+  ]
+ },
+ {
+  "id": "fin-q000",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00148?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00148"
+  },
+  "gold": [
+   "fin-acct-0019",
+   "fin-acct-0104",
+   "fin-acct-0116",
+   "fin-acct-0137",
+   "fin-acct-0161",
+   "fin-acct-0177",
+   "fin-acct-0199",
+   "fin-acct-0215",
+   "fin-acct-0254",
+   "fin-acct-0273",
+   "fin-acct-0289",
+   "fin-acct-0339",
+   "fin-acct-0375",
+   "fin-acct-0424",
+   "fin-acct-0425",
+   "fin-acct-0465",
+   "fin-acct-0486",
+   "fin-acct-0497",
+   "fin-acct-0547",
+   "fin-acct-0558",
+   "fin-acct-0600",
+   "fin-acct-0622",
+   "fin-acct-0640",
+   "fin-acct-0651",
+   "fin-acct-0701",
+   "fin-acct-0716",
+   "fin-acct-0728",
+   "fin-acct-0746",
+   "fin-acct-0768",
+   "fin-acct-0771",
+   "fin-acct-0793"
+  ]
+ },
+ {
+  "id": "fin-q001",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00174?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00174"
+  },
+  "gold": [
+   "fin-acct-0008",
+   "fin-acct-0009",
+   "fin-acct-0019",
+   "fin-acct-0060",
+   "fin-acct-0073",
+   "fin-acct-0093",
+   "fin-acct-0141",
+   "fin-acct-0144",
+   "fin-acct-0151",
+   "fin-acct-0175",
+   "fin-acct-0183",
+   "fin-acct-0195",
+   "fin-acct-0214",
+   "fin-acct-0225",
+   "fin-acct-0230",
+   "fin-acct-0279",
+   "fin-acct-0281",
+   "fin-acct-0304",
+   "fin-acct-0337",
+   "fin-acct-0346",
+   "fin-acct-0353",
+   "fin-acct-0372",
+   "fin-acct-0390",
+   "fin-acct-0400",
+   "fin-acct-0426",
+   "fin-acct-0445",
+   "fin-acct-0457",
+   "fin-acct-0474",
+   "fin-acct-0481",
+   "fin-acct-0489",
+   "fin-acct-0510",
+   "fin-acct-0555",
+   "fin-acct-0644",
+   "fin-acct-0649",
+   "fin-acct-0651",
+   "fin-acct-0655",
+   "fin-acct-0657",
+   "fin-acct-0674",
+   "fin-acct-0677",
+   "fin-acct-0710",
+   "fin-acct-0735",
+   "fin-acct-0736",
+   "fin-acct-0759",
+   "fin-acct-0797"
+  ]
+ },
+ {
+  "id": "fin-q002",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00244?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00244"
+  },
+  "gold": [
+   "fin-acct-0009",
+   "fin-acct-0026",
+   "fin-acct-0060",
+   "fin-acct-0074",
+   "fin-acct-0076",
+   "fin-acct-0082",
+   "fin-acct-0107",
+   "fin-acct-0132",
+   "fin-acct-0173",
+   "fin-acct-0177",
+   "fin-acct-0207",
+   "fin-acct-0232",
+   "fin-acct-0258",
+   "fin-acct-0321",
+   "fin-acct-0363",
+   "fin-acct-0432",
+   "fin-acct-0458",
+   "fin-acct-0479",
+   "fin-acct-0484",
+   "fin-acct-0513",
+   "fin-acct-0539",
+   "fin-acct-0673",
+   "fin-acct-0726",
+   "fin-acct-0747",
+   "fin-acct-0756",
+   "fin-acct-0760",
+   "fin-acct-0772",
+   "fin-acct-0774",
+   "fin-acct-0790"
+  ]
+ },
+ {
+  "id": "fin-q003",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00368?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00368"
+  },
+  "gold": [
+   "fin-acct-0010",
+   "fin-acct-0020",
+   "fin-acct-0038",
+   "fin-acct-0049",
+   "fin-acct-0080",
+   "fin-acct-0081",
+   "fin-acct-0151",
+   "fin-acct-0175",
+   "fin-acct-0287",
+   "fin-acct-0339",
+   "fin-acct-0346",
+   "fin-acct-0351",
+   "fin-acct-0362",
+   "fin-acct-0387",
+   "fin-acct-0397",
+   "fin-acct-0446",
+   "fin-acct-0474",
+   "fin-acct-0510",
+   "fin-acct-0515",
+   "fin-acct-0531",
+   "fin-acct-0533",
+   "fin-acct-0561",
+   "fin-acct-0562",
+   "fin-acct-0565",
+   "fin-acct-0598",
+   "fin-acct-0607",
+   "fin-acct-0706",
+   "fin-acct-0710",
+   "fin-acct-0755",
+   "fin-acct-0770",
+   "fin-acct-0776",
+   "fin-acct-0792"
+  ]
+ },
+ {
+  "id": "fin-q004",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00390?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00390"
+  },
+  "gold": [
+   "fin-acct-0041",
+   "fin-acct-0090",
+   "fin-acct-0122",
+   "fin-acct-0130",
+   "fin-acct-0139",
+   "fin-acct-0153",
+   "fin-acct-0227",
+   "fin-acct-0230",
+   "fin-acct-0248",
+   "fin-acct-0253",
+   "fin-acct-0260",
+   "fin-acct-0304",
+   "fin-acct-0319",
+   "fin-acct-0365",
+   "fin-acct-0374",
+   "fin-acct-0390",
+   "fin-acct-0415",
+   "fin-acct-0442",
+   "fin-acct-0453",
+   "fin-acct-0505",
+   "fin-acct-0511",
+   "fin-acct-0516",
+   "fin-acct-0622",
+   "fin-acct-0763",
+   "fin-acct-0777"
+  ]
+ },
+ {
+  "id": "fin-q005",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00408?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00408"
+  },
+  "gold": [
+   "fin-acct-0008",
+   "fin-acct-0010",
+   "fin-acct-0017",
+   "fin-acct-0027",
+   "fin-acct-0035",
+   "fin-acct-0067",
+   "fin-acct-0120",
+   "fin-acct-0173",
+   "fin-acct-0188",
+   "fin-acct-0236",
+   "fin-acct-0240",
+   "fin-acct-0270",
+   "fin-acct-0285",
+   "fin-acct-0314",
+   "fin-acct-0320",
+   "fin-acct-0345",
+   "fin-acct-0352",
+   "fin-acct-0414",
+   "fin-acct-0449",
+   "fin-acct-0467",
+   "fin-acct-0481",
+   "fin-acct-0485",
+   "fin-acct-0501",
+   "fin-acct-0516",
+   "fin-acct-0520",
+   "fin-acct-0528",
+   "fin-acct-0561",
+   "fin-acct-0565",
+   "fin-acct-0585",
+   "fin-acct-0589",
+   "fin-acct-0596",
+   "fin-acct-0617",
+   "fin-acct-0622",
+   "fin-acct-0649",
+   "fin-acct-0652",
+   "fin-acct-0761"
+  ]
+ },
+ {
+  "id": "fin-q006",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00477?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00477"
+  },
+  "gold": [
+   "fin-acct-0104",
+   "fin-acct-0146",
+   "fin-acct-0161",
+   "fin-acct-0171",
+   "fin-acct-0235",
+   "fin-acct-0352",
+   "fin-acct-0373",
+   "fin-acct-0378",
+   "fin-acct-0384",
+   "fin-acct-0386",
+   "fin-acct-0394",
+   "fin-acct-0401",
+   "fin-acct-0406",
+   "fin-acct-0449",
+   "fin-acct-0507",
+   "fin-acct-0508",
+   "fin-acct-0512",
+   "fin-acct-0567",
+   "fin-acct-0571",
+   "fin-acct-0594",
+   "fin-acct-0622",
+   "fin-acct-0625",
+   "fin-acct-0632",
+   "fin-acct-0647",
+   "fin-acct-0672",
+   "fin-acct-0698",
+   "fin-acct-0717",
+   "fin-acct-0750",
+   "fin-acct-0795"
+  ]
+ },
+ {
+  "id": "fin-q007",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00478?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00478"
+  },
+  "gold": [
+   "fin-acct-0022",
+   "fin-acct-0026",
+   "fin-acct-0037",
+   "fin-acct-0105",
+   "fin-acct-0179",
+   "fin-acct-0211",
+   "fin-acct-0225",
+   "fin-acct-0226",
+   "fin-acct-0246",
+   "fin-acct-0323",
+   "fin-acct-0368",
+   "fin-acct-0420",
+   "fin-acct-0439",
+   "fin-acct-0457",
+   "fin-acct-0460",
+   "fin-acct-0488",
+   "fin-acct-0521",
+   "fin-acct-0544",
+   "fin-acct-0611",
+   "fin-acct-0731",
+   "fin-acct-0775"
+  ]
+ },
+ {
+  "id": "fin-q008",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00496?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00496"
+  },
+  "gold": [
+   "fin-acct-0049",
+   "fin-acct-0066",
+   "fin-acct-0070",
+   "fin-acct-0078",
+   "fin-acct-0098",
+   "fin-acct-0101",
+   "fin-acct-0103",
+   "fin-acct-0105",
+   "fin-acct-0112",
+   "fin-acct-0234",
+   "fin-acct-0333",
+   "fin-acct-0369",
+   "fin-acct-0389",
+   "fin-acct-0397",
+   "fin-acct-0409",
+   "fin-acct-0412",
+   "fin-acct-0422",
+   "fin-acct-0426",
+   "fin-acct-0451",
+   "fin-acct-0494",
+   "fin-acct-0497",
+   "fin-acct-0512",
+   "fin-acct-0519",
+   "fin-acct-0526",
+   "fin-acct-0550",
+   "fin-acct-0566",
+   "fin-acct-0596",
+   "fin-acct-0618",
+   "fin-acct-0633",
+   "fin-acct-0675",
+   "fin-acct-0702",
+   "fin-acct-0775",
+   "fin-acct-0784"
+  ]
+ },
+ {
+  "id": "fin-q009",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00609?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00609"
+  },
+  "gold": [
+   "fin-acct-0024",
+   "fin-acct-0080",
+   "fin-acct-0144",
+   "fin-acct-0155",
+   "fin-acct-0166",
+   "fin-acct-0175",
+   "fin-acct-0192",
+   "fin-acct-0196",
+   "fin-acct-0231",
+   "fin-acct-0234",
+   "fin-acct-0238",
+   "fin-acct-0246",
+   "fin-acct-0312",
+   "fin-acct-0323",
+   "fin-acct-0351",
+   "fin-acct-0367",
+   "fin-acct-0409",
+   "fin-acct-0448",
+   "fin-acct-0456",
+   "fin-acct-0459",
+   "fin-acct-0462",
+   "fin-acct-0474",
+   "fin-acct-0510",
+   "fin-acct-0544",
+   "fin-acct-0573",
+   "fin-acct-0597",
+   "fin-acct-0632",
+   "fin-acct-0642",
+   "fin-acct-0754",
+   "fin-acct-0762"
+  ]
+ },
+ {
+  "id": "fin-q010",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00618?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00618"
+  },
+  "gold": [
+   "fin-acct-0005",
+   "fin-acct-0009",
+   "fin-acct-0022",
+   "fin-acct-0025",
+   "fin-acct-0026",
+   "fin-acct-0081",
+   "fin-acct-0136",
+   "fin-acct-0165",
+   "fin-acct-0174",
+   "fin-acct-0228",
+   "fin-acct-0232",
+   "fin-acct-0327",
+   "fin-acct-0376",
+   "fin-acct-0408",
+   "fin-acct-0429",
+   "fin-acct-0476",
+   "fin-acct-0498",
+   "fin-acct-0503",
+   "fin-acct-0504",
+   "fin-acct-0531",
+   "fin-acct-0532",
+   "fin-acct-0538",
+   "fin-acct-0615",
+   "fin-acct-0636",
+   "fin-acct-0681",
+   "fin-acct-0705",
+   "fin-acct-0718",
+   "fin-acct-0728",
+   "fin-acct-0742",
+   "fin-acct-0749"
+  ]
+ },
+ {
+  "id": "fin-q011",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00641?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00641"
+  },
+  "gold": [
+   "fin-acct-0027",
+   "fin-acct-0046",
+   "fin-acct-0054",
+   "fin-acct-0062",
+   "fin-acct-0065",
+   "fin-acct-0101",
+   "fin-acct-0112",
+   "fin-acct-0137",
+   "fin-acct-0173",
+   "fin-acct-0215",
+   "fin-acct-0221",
+   "fin-acct-0252",
+   "fin-acct-0259",
+   "fin-acct-0260",
+   "fin-acct-0273",
+   "fin-acct-0276",
+   "fin-acct-0281",
+   "fin-acct-0284",
+   "fin-acct-0303",
+   "fin-acct-0315",
+   "fin-acct-0335",
+   "fin-acct-0427",
+   "fin-acct-0518",
+   "fin-acct-0571",
+   "fin-acct-0602",
+   "fin-acct-0618",
+   "fin-acct-0678",
+   "fin-acct-0685",
+   "fin-acct-0691",
+   "fin-acct-0737",
+   "fin-acct-0772",
+   "fin-acct-0784",
+   "fin-acct-0792",
+   "fin-acct-0794"
+  ]
+ },
+ {
+  "id": "fin-q012",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00700?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00700"
+  },
+  "gold": [
+   "fin-acct-0022",
+   "fin-acct-0041",
+   "fin-acct-0060",
+   "fin-acct-0067",
+   "fin-acct-0101",
+   "fin-acct-0283",
+   "fin-acct-0284",
+   "fin-acct-0319",
+   "fin-acct-0330",
+   "fin-acct-0345",
+   "fin-acct-0394",
+   "fin-acct-0407",
+   "fin-acct-0408",
+   "fin-acct-0417",
+   "fin-acct-0431",
+   "fin-acct-0485",
+   "fin-acct-0517",
+   "fin-acct-0548",
+   "fin-acct-0563",
+   "fin-acct-0572",
+   "fin-acct-0575",
+   "fin-acct-0611",
+   "fin-acct-0639",
+   "fin-acct-0642",
+   "fin-acct-0660",
+   "fin-acct-0668",
+   "fin-acct-0738",
+   "fin-acct-0745",
+   "fin-acct-0784"
+  ]
+ },
+ {
+  "id": "fin-q013",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00702?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00702"
+  },
+  "gold": [
+   "fin-acct-0015",
+   "fin-acct-0026",
+   "fin-acct-0057",
+   "fin-acct-0064",
+   "fin-acct-0107",
+   "fin-acct-0109",
+   "fin-acct-0162",
+   "fin-acct-0181",
+   "fin-acct-0236",
+   "fin-acct-0270",
+   "fin-acct-0290",
+   "fin-acct-0350",
+   "fin-acct-0387",
+   "fin-acct-0396",
+   "fin-acct-0401",
+   "fin-acct-0415",
+   "fin-acct-0492",
+   "fin-acct-0599",
+   "fin-acct-0662",
+   "fin-acct-0693",
+   "fin-acct-0694",
+   "fin-acct-0700",
+   "fin-acct-0705",
+   "fin-acct-0721",
+   "fin-acct-0764",
+   "fin-acct-0787"
+  ]
+ },
+ {
+  "id": "fin-q014",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00704?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00704"
+  },
+  "gold": [
+   "fin-acct-0000",
+   "fin-acct-0010",
+   "fin-acct-0020",
+   "fin-acct-0050",
+   "fin-acct-0062",
+   "fin-acct-0125",
+   "fin-acct-0127",
+   "fin-acct-0132",
+   "fin-acct-0142",
+   "fin-acct-0153",
+   "fin-acct-0177",
+   "fin-acct-0181",
+   "fin-acct-0205",
+   "fin-acct-0214",
+   "fin-acct-0227",
+   "fin-acct-0303",
+   "fin-acct-0351",
+   "fin-acct-0398",
+   "fin-acct-0424",
+   "fin-acct-0443",
+   "fin-acct-0508",
+   "fin-acct-0521",
+   "fin-acct-0569",
+   "fin-acct-0609",
+   "fin-acct-0617",
+   "fin-acct-0618",
+   "fin-acct-0628",
+   "fin-acct-0630",
+   "fin-acct-0640",
+   "fin-acct-0643",
+   "fin-acct-0658",
+   "fin-acct-0671",
+   "fin-acct-0718",
+   "fin-acct-0750",
+   "fin-acct-0756",
+   "fin-acct-0778",
+   "fin-acct-0790",
+   "fin-acct-0797"
+  ]
+ },
+ {
+  "id": "fin-q015",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00745?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00745"
+  },
+  "gold": [
+   "fin-acct-0019",
+   "fin-acct-0066",
+   "fin-acct-0093",
+   "fin-acct-0137",
+   "fin-acct-0153",
+   "fin-acct-0173",
+   "fin-acct-0181",
+   "fin-acct-0182",
+   "fin-acct-0261",
+   "fin-acct-0267",
+   "fin-acct-0310",
+   "fin-acct-0313",
+   "fin-acct-0318",
+   "fin-acct-0319",
+   "fin-acct-0354",
+   "fin-acct-0410",
+   "fin-acct-0432",
+   "fin-acct-0441",
+   "fin-acct-0478",
+   "fin-acct-0482",
+   "fin-acct-0500",
+   "fin-acct-0508",
+   "fin-acct-0511",
+   "fin-acct-0579",
+   "fin-acct-0677",
+   "fin-acct-0731",
+   "fin-acct-0734",
+   "fin-acct-0768",
+   "fin-acct-0788",
+   "fin-acct-0798"
+  ]
+ },
+ {
+  "id": "fin-q016",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00747?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00747"
+  },
+  "gold": [
+   "fin-acct-0015",
+   "fin-acct-0026",
+   "fin-acct-0047",
+   "fin-acct-0057",
+   "fin-acct-0064",
+   "fin-acct-0093",
+   "fin-acct-0107",
+   "fin-acct-0109",
+   "fin-acct-0162",
+   "fin-acct-0181",
+   "fin-acct-0211",
+   "fin-acct-0236",
+   "fin-acct-0270",
+   "fin-acct-0275",
+   "fin-acct-0276",
+   "fin-acct-0290",
+   "fin-acct-0350",
+   "fin-acct-0387",
+   "fin-acct-0396",
+   "fin-acct-0413",
+   "fin-acct-0466",
+   "fin-acct-0468",
+   "fin-acct-0492",
+   "fin-acct-0599",
+   "fin-acct-0662",
+   "fin-acct-0690",
+   "fin-acct-0693",
+   "fin-acct-0694",
+   "fin-acct-0700",
+   "fin-acct-0712",
+   "fin-acct-0716",
+   "fin-acct-0721",
+   "fin-acct-0740",
+   "fin-acct-0787"
+  ]
+ },
+ {
+  "id": "fin-q017",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00753?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00753"
+  },
+  "gold": [
+   "fin-acct-0004",
+   "fin-acct-0020",
+   "fin-acct-0088",
+   "fin-acct-0103",
+   "fin-acct-0108",
+   "fin-acct-0122",
+   "fin-acct-0133",
+   "fin-acct-0153",
+   "fin-acct-0181",
+   "fin-acct-0218",
+   "fin-acct-0261",
+   "fin-acct-0288",
+   "fin-acct-0313",
+   "fin-acct-0340",
+   "fin-acct-0348",
+   "fin-acct-0353",
+   "fin-acct-0418",
+   "fin-acct-0469",
+   "fin-acct-0475",
+   "fin-acct-0493",
+   "fin-acct-0503",
+   "fin-acct-0541",
+   "fin-acct-0542",
+   "fin-acct-0544",
+   "fin-acct-0620",
+   "fin-acct-0631",
+   "fin-acct-0641",
+   "fin-acct-0684",
+   "fin-acct-0693",
+   "fin-acct-0700",
+   "fin-acct-0703",
+   "fin-acct-0760",
+   "fin-acct-0761",
+   "fin-acct-0770",
+   "fin-acct-0786"
+  ]
+ },
+ {
+  "id": "fin-q018",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00759?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00759"
+  },
+  "gold": [
+   "fin-acct-0000",
+   "fin-acct-0008",
+   "fin-acct-0009",
+   "fin-acct-0012",
+   "fin-acct-0019",
+   "fin-acct-0030",
+   "fin-acct-0060",
+   "fin-acct-0130",
+   "fin-acct-0144",
+   "fin-acct-0151",
+   "fin-acct-0171",
+   "fin-acct-0183",
+   "fin-acct-0195",
+   "fin-acct-0225",
+   "fin-acct-0230",
+   "fin-acct-0237",
+   "fin-acct-0279",
+   "fin-acct-0281",
+   "fin-acct-0308",
+   "fin-acct-0316",
+   "fin-acct-0323",
+   "fin-acct-0334",
+   "fin-acct-0353",
+   "fin-acct-0372",
+   "fin-acct-0390",
+   "fin-acct-0400",
+   "fin-acct-0425",
+   "fin-acct-0426",
+   "fin-acct-0474",
+   "fin-acct-0481",
+   "fin-acct-0489",
+   "fin-acct-0492",
+   "fin-acct-0547",
+   "fin-acct-0581",
+   "fin-acct-0644",
+   "fin-acct-0649",
+   "fin-acct-0651",
+   "fin-acct-0655",
+   "fin-acct-0657",
+   "fin-acct-0677",
+   "fin-acct-0725",
+   "fin-acct-0735",
+   "fin-acct-0759",
+   "fin-acct-0797"
+  ]
+ },
+ {
+  "id": "fin-q019",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "flagged_neighbourhood",
+  "question": "Which accounts have direct or indirect relationships with flagged Transaction 00792?",
+  "target_label": "Account",
+  "params": {
+   "transaction": "fin-tx-00792"
+  },
+  "gold": [
+   "fin-acct-0029",
+   "fin-acct-0036",
+   "fin-acct-0060",
+   "fin-acct-0119",
+   "fin-acct-0139",
+   "fin-acct-0163",
+   "fin-acct-0165",
+   "fin-acct-0188",
+   "fin-acct-0200",
+   "fin-acct-0207",
+   "fin-acct-0226",
+   "fin-acct-0247",
+   "fin-acct-0282",
+   "fin-acct-0283",
+   "fin-acct-0294",
+   "fin-acct-0314",
+   "fin-acct-0320",
+   "fin-acct-0334",
+   "fin-acct-0347",
+   "fin-acct-0405",
+   "fin-acct-0440",
+   "fin-acct-0441",
+   "fin-acct-0471",
+   "fin-acct-0524",
+   "fin-acct-0540",
+   "fin-acct-0632",
+   "fin-acct-0640",
+   "fin-acct-0643",
+   "fin-acct-0645",
+   "fin-acct-0660",
+   "fin-acct-0693",
+   "fin-acct-0746"
+  ]
+ },
+ {
+  "id": "fin-q020",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Zodor Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0061"
+  },
+  "gold": [
+   "fin-cust-0272"
+  ]
+ },
+ {
+  "id": "fin-q021",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Oxzo Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0042"
+  },
+  "gold": [
+   "fin-cust-0062",
+   "fin-cust-0239"
+  ]
+ },
+ {
+  "id": "fin-q022",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Lexsta Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0099"
+  },
+  "gold": [
+   "fin-cust-0053",
+   "fin-cust-0056",
+   "fin-cust-0150"
+  ]
+ },
+ {
+  "id": "fin-q023",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Phara Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0018"
+  },
+  "gold": [
+   "fin-cust-0060",
+   "fin-cust-0127"
+  ]
+ },
+ {
+  "id": "fin-q024",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Belmar Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0048"
+  },
+  "gold": [
+   "fin-cust-0131",
+   "fin-cust-0332"
+  ]
+ },
+ {
+  "id": "fin-q025",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Privi Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0071"
+  },
+  "gold": [
+   "fin-cust-0198"
+  ]
+ },
+ {
+  "id": "fin-q026",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Finkel Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0130"
+  },
+  "gold": [
+   "fin-cust-0063"
+  ]
+ },
+ {
+  "id": "fin-q027",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Nysta Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0120"
+  },
+  "gold": [
+   "fin-cust-0174"
+  ]
+ },
+ {
+  "id": "fin-q028",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Zosor Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0104"
+  },
+  "gold": [
+   "fin-cust-0250",
+   "fin-cust-0270",
+   "fin-cust-0320"
+  ]
+ },
+ {
+  "id": "fin-q029",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Ionpha Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0025"
+  },
+  "gold": [
+   "fin-cust-0319"
+  ]
+ },
+ {
+  "id": "fin-q030",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Vimi Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0047"
+  },
+  "gold": [
+   "fin-cust-0131",
+   "fin-cust-0332"
+  ]
+ },
+ {
+  "id": "fin-q031",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Hallu Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0045"
+  },
+  "gold": [
+   "fin-cust-0131",
+   "fin-cust-0332"
+  ]
+ },
+ {
+  "id": "fin-q032",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Quapha Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0102"
+  },
+  "gold": [
+   "fin-cust-0250",
+   "fin-cust-0320"
+  ]
+ },
+ {
+  "id": "fin-q033",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Kaikai Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0088"
+  },
+  "gold": [
+   "fin-cust-0129"
+  ]
+ },
+ {
+  "id": "fin-q034",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Troox Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0137"
+  },
+  "gold": [
+   "fin-cust-0103",
+   "fin-cust-0211"
+  ]
+ },
+ {
+  "id": "fin-q035",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Lexkai Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0050"
+  },
+  "gold": [
+   "fin-cust-0131",
+   "fin-cust-0332"
+  ]
+ },
+ {
+  "id": "fin-q036",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Rabel Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0009"
+  },
+  "gold": [
+   "fin-cust-0137",
+   "fin-cust-0320",
+   "fin-cust-0369"
+  ]
+ },
+ {
+  "id": "fin-q037",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Trosor Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0098"
+  },
+  "gold": [
+   "fin-cust-0053",
+   "fin-cust-0056",
+   "fin-cust-0150"
+  ]
+ },
+ {
+  "id": "fin-q038",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Radex Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0108"
+  },
+  "gold": [
+   "fin-cust-0269"
+  ]
+ },
+ {
+  "id": "fin-q039",
+  "domain": "finance",
+  "category": "multi_hop",
+  "intent": "ownership_customers",
+  "question": "Which customers are connected to Dorsta Trading through multiple levels of ownership?",
+  "target_label": "Customer",
+  "params": {
+   "organization": "fin-org-0090"
+  },
+  "gold": [
+   "fin-cust-0048"
+  ]
+ },
+ {
+  "id": "fin-q040",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Trade Finance Facility product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-3"
+  },
+  "gold": [
+   "fin-pol-00",
+   "fin-pol-06",
+   "fin-pol-13",
+   "fin-pol-15"
+  ]
+ },
+ {
+  "id": "fin-q041",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Private Banking Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-4"
+  },
+  "gold": [
+   "fin-pol-00",
+   "fin-pol-02",
+   "fin-pol-05",
+   "fin-pol-10",
+   "fin-pol-13",
+   "fin-pol-14"
+  ]
+ },
+ {
+  "id": "fin-q042",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Escrow Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-7"
+  },
+  "gold": [
+   "fin-pol-01",
+   "fin-pol-08",
+   "fin-pol-11",
+   "fin-pol-14"
+  ]
+ },
+ {
+  "id": "fin-q043",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Business Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-2"
+  },
+  "gold": [
+   "fin-pol-02",
+   "fin-pol-12"
+  ]
+ },
+ {
+  "id": "fin-q044",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Savings Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-1"
+  },
+  "gold": [
+   "fin-pol-02",
+   "fin-pol-04",
+   "fin-pol-05",
+   "fin-pol-10",
+   "fin-pol-11"
+  ]
+ },
+ {
+  "id": "fin-q045",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Payroll Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-6"
+  },
+  "gold": [
+   "fin-pol-03",
+   "fin-pol-04",
+   "fin-pol-09",
+   "fin-pol-12",
+   "fin-pol-14",
+   "fin-pol-15"
+  ]
+ },
+ {
+  "id": "fin-q046",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Current Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-0"
+  },
+  "gold": [
+   "fin-pol-04",
+   "fin-pol-06",
+   "fin-pol-07",
+   "fin-pol-09",
+   "fin-pol-10",
+   "fin-pol-11",
+   "fin-pol-13"
+  ]
+ },
+ {
+  "id": "fin-q047",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "product_policies",
+  "question": "Which policies govern the Crypto Custody Account product?",
+  "target_label": "Policy",
+  "params": {
+   "product": "fin-prod-5"
+  },
+  "gold": [
+   "fin-pol-12"
+  ]
+ },
+ {
+  "id": "fin-q048",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Lexra-0?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-000"
+  },
+  "gold": [
+   "fin-ev-000-0",
+   "fin-ev-000-1",
+   "fin-ev-000-2"
+  ]
+ },
+ {
+  "id": "fin-q049",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Trokai-1?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-001"
+  },
+  "gold": [
+   "fin-ev-001-0",
+   "fin-ev-001-1",
+   "fin-ev-001-2"
+  ]
+ },
+ {
+  "id": "fin-q050",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Mibel-2?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-002"
+  },
+  "gold": [
+   "fin-ev-002-0"
+  ]
+ },
+ {
+  "id": "fin-q051",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Finion-3?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-003"
+  },
+  "gold": [
+   "fin-ev-003-0",
+   "fin-ev-003-1"
+  ]
+ },
+ {
+  "id": "fin-q052",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Nysor-4?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-004"
+  },
+  "gold": [
+   "fin-ev-004-0",
+   "fin-ev-004-1",
+   "fin-ev-004-2"
+  ]
+ },
+ {
+  "id": "fin-q053",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Troqua-5?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-005"
+  },
+  "gold": [
+   "fin-ev-005-0",
+   "fin-ev-005-1",
+   "fin-ev-005-2"
+  ]
+ },
+ {
+  "id": "fin-q054",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Gensta-6?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-006"
+  },
+  "gold": [
+   "fin-ev-006-0",
+   "fin-ev-006-1",
+   "fin-ev-006-2"
+  ]
+ },
+ {
+  "id": "fin-q055",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Nyra-7?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-007"
+  },
+  "gold": [
+   "fin-ev-007-0"
+  ]
+ },
+ {
+  "id": "fin-q056",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Celbel-8?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-008"
+  },
+  "gold": [
+   "fin-ev-008-0"
+  ]
+ },
+ {
+  "id": "fin-q057",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Dordor-9?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-009"
+  },
+  "gold": [
+   "fin-ev-009-0",
+   "fin-ev-009-1",
+   "fin-ev-009-2"
+  ]
+ },
+ {
+  "id": "fin-q058",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Vitan-10?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-010"
+  },
+  "gold": [
+   "fin-ev-010-0",
+   "fin-ev-010-1",
+   "fin-ev-010-2"
+  ]
+ },
+ {
+  "id": "fin-q059",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Jorbel-11?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-011"
+  },
+  "gold": [
+   "fin-ev-011-0",
+   "fin-ev-011-1"
+  ]
+ },
+ {
+  "id": "fin-q060",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Tansor-12?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-012"
+  },
+  "gold": [
+   "fin-ev-012-0"
+  ]
+ },
+ {
+  "id": "fin-q061",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Belgen-13?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-013"
+  },
+  "gold": [
+   "fin-ev-013-0",
+   "fin-ev-013-1"
+  ]
+ },
+ {
+  "id": "fin-q062",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Nymar-14?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-014"
+  },
+  "gold": [
+   "fin-ev-014-0"
+  ]
+ },
+ {
+  "id": "fin-q063",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Lexvi-15?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-015"
+  },
+  "gold": [
+   "fin-ev-015-0",
+   "fin-ev-015-1"
+  ]
+ },
+ {
+  "id": "fin-q064",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Sorsta-16?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-016"
+  },
+  "gold": [
+   "fin-ev-016-0"
+  ]
+ },
+ {
+  "id": "fin-q065",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Quagen-17?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-017"
+  },
+  "gold": [
+   "fin-ev-017-0",
+   "fin-ev-017-1"
+  ]
+ },
+ {
+  "id": "fin-q066",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Lexlex-18?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-018"
+  },
+  "gold": [
+   "fin-ev-018-0"
+  ]
+ },
+ {
+  "id": "fin-q067",
+  "domain": "finance",
+  "category": "single_hop",
+  "intent": "alert_evidence",
+  "question": "What evidence supports Risk Alert Celkel-19?",
+  "target_label": "EvidenceDocument",
+  "params": {
+   "alert": "fin-alert-019"
+  },
+  "gold": [
+   "fin-ev-019-0"
+  ]
+ }
+]

@@ -40,7 +40,8 @@ CASES = [
                   "WHERE n > 10 RETURN count(a)",
         "after": "MATCH (a:Account {tenant_id: $tenant}) WITH a, COUNT { (a)-[:SENT]->() } AS n "
                  "WHERE n > 10 RETURN count(a)",
-        "fix": "COUNT { } on a typed single hop is answered from the stored node degree (GetDegree).",
+        "fix": "Negative result: Neo4j 5 compiles both forms to the same degree lookup (GetDegree), so the "
+               "rewrite is cosmetic. Kept to show the habit: measure before you refactor.",
     },
     {
         "title": "Multi-hop neighbourhood: variable-length union vs two bounded hops",
@@ -50,7 +51,8 @@ CASES = [
                  "OPTIONAL MATCH (a)-[:SENT|RECEIVED_BY]-(:Transaction)-[:SENT|RECEIVED_BY]-(b:Account) "
                  "WITH collect(DISTINCT a) + collect(DISTINCT b) AS xs UNWIND xs AS x "
                  "RETURN DISTINCT x.id",
-        "fix": "Express the exact hop structure; avoid enumerating every path of length 1..3.",
+        "fix": "Negative result: on this graph the planner's pruning var-length expand already beats the "
+               "hand-written two-hop form. Rewrites are hypotheses until PROFILE confirms them.",
     },
 ]
 

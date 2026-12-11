@@ -149,3 +149,10 @@ def test_schema_text_and_owl_in_sync():
             assert f"{d.prefix}:{cls} a owl:Class" in ttl
         for r in d.relationships:
             assert f"{d.prefix}:{r.name} a owl:ObjectProperty" in ttl
+
+
+def test_ngrams_cover_multiword_names():
+    from graphrag_platform.retrieval.linking import ngrams
+
+    g = ngrams("Which research studies connect Medication Zorivex to Condition Ravi-lex?")
+    assert "medication zorivex" in g and "condition ravi-lex" in g

@@ -1,0 +1,491 @@
+{
+  "overall": {
+    "vector_rag": {
+      "precision": 0.1838,
+      "recall": 0.402,
+      "f1": 0.1985,
+      "exact": 0.0245,
+      "recall@10": 0.402,
+      "mrr": 0.4369,
+      "ndcg@10": 0.3843,
+      "p50_ms": 6.1,
+      "p95_ms": 10.1,
+      "n": 163
+    },
+    "hybrid_rag": {
+      "precision": 0.1479,
+      "recall": 0.4313,
+      "f1": 0.1872,
+      "exact": 0.0,
+      "recall@10": 0.4313,
+      "mrr": 0.4483,
+      "ndcg@10": 0.402,
+      "p50_ms": 12.6,
+      "p95_ms": 19.0,
+      "n": 163
+    },
+    "graph_expand": {
+      "precision": 0.6425,
+      "recall": 0.5313,
+      "f1": 0.5136,
+      "exact": 0.411,
+      "recall@10": 0.5041,
+      "mrr": 0.6596,
+      "ndcg@10": 0.5384,
+      "p50_ms": 12.2,
+      "p95_ms": 25.3,
+      "n": 163
+    },
+    "text2cypher": {
+      "precision": 0.6701,
+      "recall": 0.6666,
+      "f1": 0.6666,
+      "exact": 0.6319,
+      "recall@10": 0.5833,
+      "mrr": 0.6759,
+      "ndcg@10": 0.6645,
+      "p50_ms": 13.3,
+      "p95_ms": 65.4,
+      "n": 163
+    },
+    "graphrag_router": {
+      "precision": 0.6748,
+      "recall": 0.684,
+      "f1": 0.674,
+      "exact": 0.6319,
+      "recall@10": 0.5954,
+      "mrr": 0.6817,
+      "ndcg@10": 0.671,
+      "p50_ms": 10.1,
+      "p95_ms": 21.3,
+      "n": 163
+    }
+  },
+  "by_category": {
+    "vector_rag|single_hop": {
+      "precision": 0.322,
+      "recall": 0.9703,
+      "f1": 0.4099,
+      "exact": 0.0625,
+      "recall@10": 0.9703,
+      "mrr": 1.0,
+      "ndcg@10": 0.979,
+      "p50_ms": 5.9,
+      "p95_ms": 10.9,
+      "n": 48
+    },
+    "vector_rag|multi_hop": {
+      "precision": 0.073,
+      "recall": 0.1656,
+      "f1": 0.0777,
+      "exact": 0.0,
+      "recall@10": 0.1656,
+      "mrr": 0.1535,
+      "ndcg@10": 0.1166,
+      "p50_ms": 7.5,
+      "p95_ms": 10.3,
+      "n": 75
+    },
+    "vector_rag|aggregation": {
+      "precision": 0.4195,
+      "recall": 0.2904,
+      "f1": 0.3122,
+      "exact": 0.05,
+      "recall@10": 0.2904,
+      "mrr": 0.5333,
+      "ndcg@10": 0.317,
+      "p50_ms": 5.4,
+      "p95_ms": 8.4,
+      "n": 20
+    },
+    "vector_rag|comparison": {
+      "precision": 0.0322,
+      "recall": 0.0363,
+      "f1": 0.0302,
+      "exact": 0.0,
+      "recall@10": 0.0363,
+      "mrr": 0.0517,
+      "ndcg@10": 0.0283,
+      "p50_ms": 5.3,
+      "p95_ms": 6.5,
+      "n": 20
+    },
+    "hybrid_rag|single_hop": {
+      "precision": 0.2395,
+      "recall": 1.0,
+      "f1": 0.3603,
+      "exact": 0.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.9996,
+      "p50_ms": 12.6,
+      "p95_ms": 19.0,
+      "n": 48
+    },
+    "hybrid_rag|multi_hop": {
+      "precision": 0.0819,
+      "recall": 0.1781,
+      "f1": 0.0833,
+      "exact": 0.0,
+      "recall@10": 0.1781,
+      "mrr": 0.1867,
+      "ndcg@10": 0.1301,
+      "p50_ms": 11.9,
+      "p95_ms": 17.6,
+      "n": 75
+    },
+    "hybrid_rag|aggregation": {
+      "precision": 0.3042,
+      "recall": 0.4113,
+      "f1": 0.3234,
+      "exact": 0.0,
+      "recall@10": 0.4113,
+      "mrr": 0.5058,
+      "ndcg@10": 0.3635,
+      "p50_ms": 13.4,
+      "p95_ms": 18.3,
+      "n": 20
+    },
+    "hybrid_rag|comparison": {
+      "precision": 0.0196,
+      "recall": 0.0363,
+      "f1": 0.0249,
+      "exact": 0.0,
+      "recall@10": 0.0363,
+      "mrr": 0.0472,
+      "ndcg@10": 0.0263,
+      "p50_ms": 16.2,
+      "p95_ms": 20.0,
+      "n": 20
+    },
+    "graph_expand|single_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 13.1,
+      "p95_ms": 32.0,
+      "n": 48
+    },
+    "graph_expand|multi_hop": {
+      "precision": 0.6631,
+      "recall": 0.4016,
+      "f1": 0.3847,
+      "exact": 0.2533,
+      "recall@10": 0.3549,
+      "mrr": 0.6643,
+      "ndcg@10": 0.4374,
+      "p50_ms": 12.5,
+      "p95_ms": 29.5,
+      "n": 75
+    },
+    "graph_expand|aggregation": {
+      "precision": 0.3238,
+      "recall": 0.3246,
+      "f1": 0.3016,
+      "exact": 0.0,
+      "recall@10": 0.3204,
+      "mrr": 0.4546,
+      "ndcg@10": 0.3146,
+      "p50_ms": 10.7,
+      "p95_ms": 16.8,
+      "n": 20
+    },
+    "graph_expand|comparison": {
+      "precision": 0.0261,
+      "recall": 0.1,
+      "f1": 0.0413,
+      "exact": 0.0,
+      "recall@10": 0.0571,
+      "mrr": 0.03,
+      "ndcg@10": 0.0332,
+      "p50_ms": 11.9,
+      "p95_ms": 14.9,
+      "n": 20
+    },
+    "text2cypher|single_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 12.1,
+      "p95_ms": 45.3,
+      "n": 48
+    },
+    "text2cypher|multi_hop": {
+      "precision": 0.7333,
+      "recall": 0.7333,
+      "f1": 0.7333,
+      "exact": 0.7333,
+      "recall@10": 0.5522,
+      "mrr": 0.7333,
+      "ndcg@10": 0.7333,
+      "p50_ms": 14.9,
+      "p95_ms": 84.5,
+      "n": 75
+    },
+    "text2cypher|aggregation": {
+      "precision": 0.3111,
+      "recall": 0.2829,
+      "f1": 0.2826,
+      "exact": 0.0,
+      "recall@10": 0.2829,
+      "mrr": 0.3583,
+      "ndcg@10": 0.2657,
+      "p50_ms": 10.1,
+      "p95_ms": 21.6,
+      "n": 20
+    },
+    "text2cypher|comparison": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "exact": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "p50_ms": 10.7,
+      "p95_ms": 34.8,
+      "n": 20
+    },
+    "graphrag_router|single_hop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 9.3,
+      "p95_ms": 18.2,
+      "n": 48
+    },
+    "graphrag_router|multi_hop": {
+      "precision": 0.7333,
+      "recall": 0.7333,
+      "f1": 0.7333,
+      "exact": 0.7333,
+      "recall@10": 0.5522,
+      "mrr": 0.7333,
+      "ndcg@10": 0.7333,
+      "p50_ms": 10.4,
+      "p95_ms": 16.8,
+      "n": 75
+    },
+    "graphrag_router|aggregation": {
+      "precision": 0.3238,
+      "recall": 0.3246,
+      "f1": 0.3016,
+      "exact": 0.0,
+      "recall@10": 0.3246,
+      "mrr": 0.3755,
+      "ndcg@10": 0.285,
+      "p50_ms": 9.3,
+      "p95_ms": 18.5,
+      "n": 20
+    },
+    "graphrag_router|comparison": {
+      "precision": 0.0261,
+      "recall": 0.1,
+      "f1": 0.0413,
+      "exact": 0.0,
+      "recall@10": 0.0571,
+      "mrr": 0.03,
+      "ndcg@10": 0.0332,
+      "p50_ms": 20.0,
+      "p95_ms": 26.3,
+      "n": 20
+    }
+  },
+  "by_domain": {
+    "vector_rag|healthcare": {
+      "precision": 0.1646,
+      "recall": 0.3905,
+      "f1": 0.1791,
+      "exact": 0.0211,
+      "recall@10": 0.3905,
+      "mrr": 0.3811,
+      "ndcg@10": 0.3427,
+      "p50_ms": 5.7,
+      "p95_ms": 10.1,
+      "n": 95
+    },
+    "hybrid_rag|healthcare": {
+      "precision": 0.1226,
+      "recall": 0.4111,
+      "f1": 0.164,
+      "exact": 0.0,
+      "recall@10": 0.4111,
+      "mrr": 0.3691,
+      "ndcg@10": 0.3481,
+      "p50_ms": 13.3,
+      "p95_ms": 19.9,
+      "n": 95
+    },
+    "graph_expand|healthcare": {
+      "precision": 0.4489,
+      "recall": 0.4789,
+      "f1": 0.4506,
+      "exact": 0.3684,
+      "recall@10": 0.4584,
+      "mrr": 0.4765,
+      "ndcg@10": 0.4492,
+      "p50_ms": 11.6,
+      "p95_ms": 19.5,
+      "n": 95
+    },
+    "text2cypher|healthcare": {
+      "precision": 0.4339,
+      "recall": 0.428,
+      "f1": 0.4279,
+      "exact": 0.3684,
+      "recall@10": 0.428,
+      "mrr": 0.4439,
+      "ndcg@10": 0.4244,
+      "p50_ms": 10.3,
+      "p95_ms": 65.4,
+      "n": 95
+    },
+    "graphrag_router|healthcare": {
+      "precision": 0.4421,
+      "recall": 0.4578,
+      "f1": 0.4406,
+      "exact": 0.3684,
+      "recall@10": 0.4488,
+      "mrr": 0.4538,
+      "ndcg@10": 0.4354,
+      "p50_ms": 9.3,
+      "p95_ms": 22.0,
+      "n": 95
+    },
+    "vector_rag|finance": {
+      "precision": 0.2107,
+      "recall": 0.418,
+      "f1": 0.2255,
+      "exact": 0.0294,
+      "recall@10": 0.418,
+      "mrr": 0.5149,
+      "ndcg@10": 0.4424,
+      "p50_ms": 7.6,
+      "p95_ms": 10.3,
+      "n": 68
+    },
+    "hybrid_rag|finance": {
+      "precision": 0.1834,
+      "recall": 0.4597,
+      "f1": 0.2196,
+      "exact": 0.0,
+      "recall@10": 0.4597,
+      "mrr": 0.5589,
+      "ndcg@10": 0.4774,
+      "p50_ms": 11.1,
+      "p95_ms": 17.6,
+      "n": 68
+    },
+    "graph_expand|finance": {
+      "precision": 0.913,
+      "recall": 0.6047,
+      "f1": 0.6015,
+      "exact": 0.4706,
+      "recall@10": 0.5679,
+      "mrr": 0.9155,
+      "ndcg@10": 0.6631,
+      "p50_ms": 14.2,
+      "p95_ms": 28.4,
+      "n": 68
+    },
+    "text2cypher|finance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.8002,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 16.0,
+      "p95_ms": 68.0,
+      "n": 68
+    },
+    "graphrag_router|finance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 1.0,
+      "recall@10": 0.8002,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "p50_ms": 12.1,
+      "p95_ms": 19.0,
+      "n": 68
+    }
+  },
+  "errors": 0,
+  "entity_resolution": {
+    "records": 1222,
+    "entities": 771,
+    "by_threshold": {
+      "0.75": {
+        "precision": 0.6663,
+        "recall": 0.8958,
+        "f1": 0.7642,
+        "pred_pairs": 800,
+        "gold_pairs": 595
+      },
+      "0.8": {
+        "precision": 0.9571,
+        "recall": 0.6756,
+        "f1": 0.7921,
+        "pred_pairs": 420,
+        "gold_pairs": 595
+      },
+      "0.85": {
+        "precision": 1.0,
+        "recall": 0.6756,
+        "f1": 0.8064,
+        "pred_pairs": 402,
+        "gold_pairs": 595
+      },
+      "0.9": {
+        "precision": 1.0,
+        "recall": 0.6706,
+        "f1": 0.8028,
+        "pred_pairs": 399,
+        "gold_pairs": 595
+      },
+      "0.95": {
+        "precision": 1.0,
+        "recall": 0.6706,
+        "f1": 0.8028,
+        "pred_pairs": 399,
+        "gold_pairs": 595
+      }
+    }
+  },
+  "datasets": {
+    "healthcare": {
+      "entities": 1165,
+      "relationships": 2553,
+      "documents": 335,
+      "questions": 95
+    },
+    "finance": {
+      "entities": 7669,
+      "relationships": 24056,
+      "documents": 1042,
+      "questions": 68
+    }
+  },
+  "meta": {
+    "neo4j_version": "5.26.35 enterprise",
+    "embedder": "hashing-256",
+    "scale": 1.0,
+    "generated_at": "2026-12-11T06:34:38.575716+00:00",
+    "python": "3.12.16"
+  }
+}

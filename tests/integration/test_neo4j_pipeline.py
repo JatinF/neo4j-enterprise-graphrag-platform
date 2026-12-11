@@ -99,3 +99,13 @@ def test_benchmark_graphrag_beats_vector_on_multi_hop(env):
     assert out["errors"] == 0
     cat = out["by_category"]
     assert cat["graphrag_router|multi_hop"]["f1"] > cat["vector_rag|multi_hop"]["f1"]
+
+
+def test_linker_exact_at_full_scale_names(env):
+    """Generic words ('medication', 'study') must not crowd out the linked entity."""
+    g, _, hc, _ = env
+    from graphrag_platform.retrieval.linking import link_entities
+
+    for q in hc.questions:
+        ids = {e["id"] for e in link_entities(g, hc.tenant_id, q.question)}
+        assert set(q.params.values()) <= ids, q.question
