@@ -78,7 +78,7 @@ def main() -> int:
                      for q in ds.questions)
             return f"{ok}/{len(ds.questions)} exact"
 
-        check("Text2Cypher on Aura", accuracy, results)
+        check("Text2Cypher on target database", accuracy, results)
 
         def latency():
             lat = []
@@ -88,7 +88,7 @@ def main() -> int:
                 lat.append((time.perf_counter() - t0) * 1000)
             return {"p50_ms": round(statistics.median(lat), 1), "max_ms": round(max(lat), 1)}
 
-        check("query latency (client → Aura round trip)", latency, results)
+        check("query latency (client → database round trip)", latency, results)
         if not a.keep:
             check("cleanup", lambda: g.write("MATCH (n {tenant_id: $t}) DETACH DELETE n", t=tenant) and "done"
                   or "done", results)

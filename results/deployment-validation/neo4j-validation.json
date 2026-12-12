@@ -1,0 +1,87 @@
+{
+  "target": "neo4j",
+  "uri_host": "localhost",
+  "generated_at": "2026-12-11T08:39:19.051644+00:00",
+  "server": {
+    "name": "Neo4j Kernel",
+    "version": "5.26.35",
+    "edition": "enterprise"
+  },
+  "checks": [
+    {
+      "check": "connectivity",
+      "ok": true,
+      "detail": "connected",
+      "ms": 13.4
+    },
+    {
+      "check": "encrypted scheme",
+      "ok": true,
+      "detail": "neo4j",
+      "ms": 0.0
+    },
+    {
+      "check": "version / edition",
+      "ok": true,
+      "detail": {
+        "name": "Neo4j Kernel",
+        "version": "5.26.35",
+        "edition": "enterprise"
+      },
+      "ms": 86.9
+    },
+    {
+      "check": "APOC Core available",
+      "ok": true,
+      "detail": "5.26.35",
+      "ms": 72.1
+    },
+    {
+      "check": "migrations",
+      "ok": true,
+      "detail": [
+        "V001__core_constraints.cypher",
+        "V002__enterprise_constraints.cypher",
+        "V003__search_indexes.cypher"
+      ],
+      "ms": 1918.5
+    },
+    {
+      "check": "indexes online",
+      "ok": true,
+      "detail": "19 online",
+      "ms": 88.9
+    },
+    {
+      "check": "write round trip (seed isolated tenant)",
+      "ok": true,
+      "detail": {
+        "run_id": "run-20261211T083906-1e56b8",
+        "questions": 88
+      },
+      "ms": 9256.5
+    },
+    {
+      "check": "Text2Cypher on target database",
+      "ok": true,
+      "detail": "88/88 exact",
+      "ms": 2501.9
+    },
+    {
+      "check": "query latency (client \u2192 Aura round trip)",
+      "ok": true,
+      "detail": {
+        "p50_ms": 20.1,
+        "max_ms": 28.3
+      },
+      "ms": 409.3
+    },
+    {
+      "check": "cleanup",
+      "ok": true,
+      "detail": "done",
+      "ms": 458.1
+    }
+  ],
+  "passed": true
+}

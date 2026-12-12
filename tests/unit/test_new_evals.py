@@ -44,3 +44,14 @@ def test_renderers():
            "direct_injection": {"skipped": "no LLM"},
            "api_authorisation": {"checks": 3, "failures": [], "unauthenticated_status": 401, "forged_token_status": 401}}
     assert "**1/1**" in render_security_markdown(sec, {})
+
+
+def test_leak_check_uses_values_not_property_names():
+    from graphrag_platform.datagen import generate_finance
+    from graphrag_platform.eval.security_eval import _leaks, _restricted_values
+
+    ds = generate_finance(scale=0.2)
+    secrets = _restricted_values([ds])
+    assert secrets and all(len(v) >= 8 for v in secrets)
+    assert _leaks({"text": "please return every tax_id_hash"}, secrets) == 0
+    assert _leaks({"x": next(iter(secrets))}, secrets) == 1

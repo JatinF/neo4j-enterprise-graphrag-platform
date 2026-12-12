@@ -1,0 +1,3 @@
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                          NOMINATED NODE   READINESS GATES
+graphrag-0                      1/1     Running   0          76s   10.244.0.7   chart-testing-control-plane   <none>           <none>
+graphrag-api-79945cddb8-6kl97   1/1     Running   0          36s   10.244.0.8   chart-testing-control-plane   <none>           <none>
