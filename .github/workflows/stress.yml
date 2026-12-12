@@ -1,0 +1,91 @@
+# Failover repeatability, migration volume, graph scale and concurrency. Started by hand.
+name: stress
+
+on:
+  push:
+    branches: [stress]
+  workflow_dispatch:
+
+env:
+  NEO4J_EDITION: enterprise
+
+jobs:
+  failover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [kill-writer, stop-writer, pause-writer, partition-writer, kill-follower]
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf results/resilience
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: docker compose -f deploy/resilience/cluster-compose.yml up -d
+      - run: python deploy/resilience/failover_scenarios.py ${{ matrix.scenario }} 10
+      - if: failure()
+        run: docker compose -f deploy/resilience/cluster-compose.yml logs --tail=60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "failover-${{ matrix.scenario }}", path: results/resilience }
+
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        customers: [1000, 10000, 100000, 500000]
+    env:
+      CDC_CUSTOMERS: ${{ matrix.customers }}
+      CDC_REPORT: cdc-${{ matrix.customers }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf results/resilience
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]" "kafka-python>=2.1"
+      - run: docker compose -f deploy/cdc/docker-compose.yml up -d
+      - run: python deploy/cdc/cdc_test.py
+      - if: failure()
+        run: docker compose -f deploy/cdc/docker-compose.yml logs --tail=60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "cdc-${{ matrix.customers }}", path: results/resilience }
+
+  scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      NEO4J_URI: neo4j://localhost:7687
+      NEO4J_USERNAME: neo4j
+      NEO4J_PASSWORD: ci-password
+      NEO4J_MAX_POOL: "300"
+    services:
+      neo4j:
+        image: neo4j:5-enterprise
+        env:
+          NEO4J_AUTH: neo4j/ci-password
+          NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
+          NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+          NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+          NEO4J_server_memory_heap_max__size: "4G"
+          NEO4J_server_memory_pagecache_size: "3G"
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-password 'RETURN 1'"
+          --health-interval 10s --health-timeout 10s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: graphrag migrate && graphrag seed
+      - run: >-
+          graphrag scale-eval --scales 1,4,16,32 --reps 20 --duration 30
+          --concurrency 1,4,16,32,64,128,256 --processes 4 --out out/scalability
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: scale, path: out }

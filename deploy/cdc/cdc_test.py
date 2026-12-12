@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -16,12 +17,14 @@ from neo4j import GraphDatabase
 sys.path.insert(0, str(Path(__file__).parents[1] / "resilience"))
 from report import Report, wait_for  # noqa: E402
 
-from graphrag_platform.cdc import CONSTRAINTS, to_operation  # noqa: E402
+from graphrag_platform.cdc import CONSTRAINTS, to_batches  # noqa: E402
 
 HERE = Path(__file__).parent
 TENANT = "cdc-demo"
 TOPICS = [f"crm.public.{t}" for t in ("customers", "organizations", "ownership")]
-CUSTOMERS, ORGS, LINKS = 1000, 200, 1500
+CUSTOMERS = int(os.environ.get("CDC_CUSTOMERS", "1000"))
+ORGS, LINKS = CUSTOMERS // 5, CUSTOMERS * 3 // 2
+WAIT_S = 240 + CUSTOMERS // 200  # larger sources need longer before the test gives up
 
 SCHEMA = f"""
 CREATE TABLE customers (id text PRIMARY KEY, name text NOT NULL, segment text NOT NULL);
@@ -80,22 +83,18 @@ def graph_state(d) -> dict:
 
 def consumer(group: str) -> KafkaConsumer:
     return KafkaConsumer(*TOPICS, bootstrap_servers="localhost:29092", group_id=group,
-                         auto_offset_reset="earliest", enable_auto_commit=False, max_poll_records=500)
+                         auto_offset_reset="earliest", enable_auto_commit=False, max_poll_records=5000)
 
 
 def apply(d, batch: dict) -> int:
-    n = 0
-    for tp, messages in batch.items():
-        for m in messages:
-            if m.value is None:
-                continue
-            cypher, params = to_operation(tp.topic.rsplit(".", 1)[1], json.loads(m.value), TENANT)
-            d.execute_query(cypher, **params)
-            n += 1
-    return n
+    events = [(tp.topic.rsplit(".", 1)[1], json.loads(m.value))
+              for tp, messages in batch.items() for m in messages if m.value is not None]
+    for cypher, params in to_batches(events, TENANT):
+        d.execute_query(cypher, **params)
+    return len(events)
 
 
-def apply_until(c: KafkaConsumer, d, expected: dict, timeout: float = 240) -> tuple[bool, int, float]:
+def apply_until(c: KafkaConsumer, d, expected: dict, timeout: float = WAIT_S) -> tuple[bool, int, float]:
     """Apply events until the topics go quiet and the graph equals the source. Commit after each batch."""
     t0, applied, done_at, quiet = time.monotonic(), 0, 0.0, 0
     while time.monotonic() - t0 < timeout:
@@ -116,9 +115,9 @@ def counts(state: dict) -> str:
 
 
 def main() -> int:
-    rep = Report("cdc", "PostgreSQL to Neo4j migration and change data capture",
-                 "PostgreSQL 16, Debezium 3.0, Kafka 3.9 (one broker) and Neo4j 5 Enterprise in containers on a "
-                 "CI runner. Small synthetic CRM dataset; a functional test, not a throughput benchmark.")
+    rep = Report(os.environ.get("CDC_REPORT", "cdc"), "PostgreSQL to Neo4j migration and change data capture",
+                 "PostgreSQL 16, Debezium 3.0, Kafka 3.9 (one broker) and Neo4j 5 Enterprise in containers on one "
+                 f"CI runner. Synthetic CRM dataset with {CUSTOMERS:,} customers.")
     try:
         d = GraphDatabase.driver("neo4j://localhost:7687", auth=("neo4j", "ci-password"))
         wait_for(lambda: d.verify_connectivity() or True, 240, what="Neo4j")
@@ -152,7 +151,7 @@ def main() -> int:
                 probe.close()
 
         wait_for(running, 120, what="Debezium task")
-        wait_for(topics_exist, 120, what="change topics")
+        wait_for(topics_exist, WAIT_S, what="change topics")
 
         group = f"graph-{uuid.uuid4().hex[:8]}"
         c = consumer(group)

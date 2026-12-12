@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 from typing import Any
 
@@ -16,7 +17,7 @@ class Graph:
         self.driver = driver or GraphDatabase.driver(
             self.settings.neo4j_uri,
             auth=(self.settings.neo4j_user, self.settings.neo4j_password),
-            max_connection_pool_size=50,
+            max_connection_pool_size=int(os.environ.get("NEO4J_MAX_POOL", "50")),
         )
         self.database = self.settings.neo4j_database
 

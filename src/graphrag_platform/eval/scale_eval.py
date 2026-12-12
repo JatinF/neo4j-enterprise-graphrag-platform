@@ -8,6 +8,7 @@ percentiles are reported.
 
 from __future__ import annotations
 
+import multiprocessing
 import random
 import statistics
 import threading
@@ -37,7 +38,8 @@ def _time_retrieve(retriever, q, tenant: str, reps: int) -> list[float]:
 
 
 def run_scale_eval(graph: Graph, embedder: Embedder, scales: list[float], reps: int = 5,
-                   concurrency: list[int] = (1, 4, 16, 32), duration_s: float = 15.0) -> dict:
+                   concurrency: list[int] = (1, 4, 16, 32), duration_s: float = 15.0,
+                   processes: list[int] = ()) -> dict:
     rows, conc = [], []
     for scale in scales:
         tag = str(scale).replace(".", "_")
@@ -71,6 +73,8 @@ def run_scale_eval(graph: Graph, embedder: Embedder, scales: list[float], reps: 
                          "p95_ms": round(percentile(v, 95), 1)})
         if scale == max(scales):
             conc = run_concurrency(graph, embedder, dss, concurrency, duration_s)
+            conc += [run_process_level(p, level, scale, duration_s) for p in processes for level in concurrency
+                     if level >= p]
         for ds in dss:
             _wipe(graph, ds.tenant_id)
     return {"latency": rows, "concurrency": conc}
@@ -82,14 +86,15 @@ def run_concurrency(graph: Graph, embedder: Embedder, dss, levels, duration_s: f
     return [_run_level(n, work, routers, duration_s) for n in levels]
 
 
-def _run_level(n: int, work: list, routers: dict, duration_s: float) -> dict:
+def _load(n: int, work: list, routers: dict, duration_s: float, seed: int = 0) -> tuple[list[float], int]:
+    """Run the query mix from n threads for duration_s; return latencies (ms) and the error count."""
     lat: list[float] = []
     errors = [0]
     lock = threading.Lock()
     stop = time.perf_counter() + duration_s
 
-    def worker(seed: int) -> None:
-        rng = random.Random(seed)
+    def worker(i: int) -> None:
+        rng = random.Random(seed + i)
         while time.perf_counter() < stop:
             ds, q = rng.choice(work)
             t0 = time.perf_counter()
@@ -102,13 +107,52 @@ def _run_level(n: int, work: list, routers: dict, duration_s: float) -> dict:
                 with lock:
                     errors[0] += 1
 
-    t0 = time.perf_counter()
     with ThreadPoolExecutor(max_workers=n) as ex:
         list(ex.map(worker, range(n)))
-    elapsed = time.perf_counter() - t0
-    return {"threads": n, "requests": len(lat), "errors": errors[0], "qps": round(len(lat) / elapsed, 1),
-            "p50_ms": round(percentile(lat, 50), 1), "p95_ms": round(percentile(lat, 95), 1),
-            "p99_ms": round(percentile(lat, 99), 1)}
+    return lat, errors[0]
+
+
+def _row(processes: int, threads: int, lat: list[float], errors: int, elapsed: float) -> dict:
+    return {"processes": processes, "threads": threads, "requests": len(lat), "errors": errors,
+            "qps": round(len(lat) / elapsed, 1), "p50_ms": round(percentile(lat, 50), 1),
+            "p95_ms": round(percentile(lat, 95), 1), "p99_ms": round(percentile(lat, 99), 1)}
+
+
+def _run_level(n: int, work: list, routers: dict, duration_s: float) -> dict:
+    t0 = time.perf_counter()
+    lat, errors = _load(n, work, routers, duration_s)
+    return _row(1, n, lat, errors, time.perf_counter() - t0)
+
+
+def _process_worker(args: tuple) -> tuple[list[float], int, float]:
+    """One load-generating process with its own driver, so client-side Python is not serialised."""
+    scale, threads, duration_s, seed = args
+    from ..config import get_settings
+    from ..embeddings import get_embedder
+
+    tag = str(scale).replace(".", "_")
+    dss = [generate_healthcare(scale=scale, tenant_id=f"hc-scale-{tag}"),
+           generate_finance(scale=scale, tenant_id=f"fin-scale-{tag}")]
+    settings = get_settings()
+    graph = Graph(settings)
+    embedder = get_embedder(settings.embed_provider, settings.embed_dim)
+    routers = {ds.domain: RouterRetriever(graph, embedder, ds.domain) for ds in dss}
+    work = [(ds, q) for ds in dss for q in ds.questions]
+    try:
+        t0 = time.perf_counter()
+        lat, errors = _load(threads, work, routers, duration_s, seed)
+        return lat, errors, time.perf_counter() - t0
+    finally:
+        graph.close()
+
+
+def run_process_level(processes: int, threads: int, scale: float, duration_s: float) -> dict:
+    """threads in total, split across processes."""
+    each = max(1, threads // processes)
+    with multiprocessing.get_context("spawn").Pool(processes) as pool:
+        parts = pool.map(_process_worker, [(scale, each, duration_s, 1000 * p) for p in range(processes)])
+    lat = [x for part in parts for x in part[0]]
+    return _row(processes, each * processes, lat, sum(p[1] for p in parts), max(p[2] for p in parts))
 
 
 def render_scale_markdown(r: dict, meta: dict) -> str:
@@ -124,9 +168,10 @@ def render_scale_markdown(r: dict, meta: dict) -> str:
 def render_concurrency_markdown(r: dict, meta: dict) -> str:
     L = ["# Concurrency", "", f"Router query mix (Text2Cypher templates with fallbacks) on the largest scale · "
          f"{meta.get('duration_s')} s per level · Neo4j {meta.get('neo4j_version', '?')} · "
-         "single GitHub-hosted runner (client and database share 4 vCPU)", "",
-         "| Threads | Requests | Errors | QPS | p50 ms | p95 ms | p99 ms |", "|---|---|---|---|---|---|---|"]
+         f"{meta.get('runner', 'single host')} (client and database share the host)", "",
+         "| Client processes | Threads in total | Requests | Errors | QPS | p50 ms | p95 ms | p99 ms |",
+         "|---|---|---|---|---|---|---|---|"]
     for c in r["concurrency"]:
-        L.append(f"| {c['threads']} | {c['requests']} | {c['errors']} | {c['qps']} | {c['p50_ms']} | "
+        L.append(f"| {c.get('processes', 1)} | {c['threads']} | {c['requests']} | {c['errors']} | {c['qps']} | {c['p50_ms']} | "
                  f"{c['p95_ms']} | {c['p99_ms']} |")
     return "\n".join(L) + "\n"

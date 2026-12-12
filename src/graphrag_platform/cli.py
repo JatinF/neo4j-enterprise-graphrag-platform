@@ -63,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     se.add_argument("--scales", default="0.5,1,2,4")
     se.add_argument("--reps", type=int, default=5)
     se.add_argument("--duration", type=float, default=15.0)
+    se.add_argument("--concurrency", default="1,4,16,32", help="comma list of total thread counts")
+    se.add_argument("--processes", default="", help="also drive load from this many processes, e.g. 4")
     se.add_argument("--out", default="results/scalability")
     sec = sub.add_parser("security-eval")
     sec.add_argument("--out", default="results/security")
@@ -208,7 +210,9 @@ def main(argv: list[str] | None = None) -> int:
                 )
 
                 scales = [float(x) for x in args.scales.split(",")]
-                r = run_scale_eval(graph, _embedder(settings), scales, args.reps, duration_s=args.duration)
+                r = run_scale_eval(graph, _embedder(settings), scales, args.reps,
+                                   [int(x) for x in args.concurrency.split(",")], args.duration,
+                                   [int(x) for x in args.processes.split(",") if x])
                 meta = {"neo4j_version": nv, "reps": args.reps, "duration_s": args.duration,
                         "runner": f"{platform.system()} {os.cpu_count()} CPU"}
                 (out / "summary.json").write_text(json.dumps({**r, "meta": meta}, indent=2), encoding="utf-8")
