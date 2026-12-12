@@ -41,16 +41,16 @@ INSERT INTO ownership SELECT 'c'||(1 + i % {CUSTOMERS}), 'o'||(1 + (i * 7) % {OR
 """
 
 CHANGES = {
-    "insert": "INSERT INTO customers VALUES ('c9001','New','sme');"
-              "INSERT INTO ownership VALUES ('c9001','o1',55);",
+    "insert": "INSERT INTO customers VALUES ('c-new','New','sme');"
+              "INSERT INTO ownership VALUES ('c-new','o1',55);",
     "update": "UPDATE customers SET segment='corporate' WHERE id='c1';"
-              "UPDATE ownership SET pct=99 WHERE customer_id='c9001';",
+              "UPDATE ownership SET pct=99 WHERE customer_id='c-new';",
     "delete": "DELETE FROM customers WHERE id='c2'; DELETE FROM ownership WHERE customer_id='c3';",
 }
 
-WHILE_STOPPED = ("INSERT INTO organizations VALUES ('o9001','Late Org','US');"
+WHILE_STOPPED = ("INSERT INTO organizations VALUES ('o-late','Late Org','US');"
                  "UPDATE customers SET name='Renamed' WHERE id='c4';"
-                 "INSERT INTO ownership VALUES ('c4','o9001',10);"
+                 "INSERT INTO ownership VALUES ('c4','o-late',10);"
                  "DELETE FROM organizations WHERE id='o2';")
 
 

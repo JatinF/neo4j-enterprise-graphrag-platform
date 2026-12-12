@@ -18,7 +18,6 @@ import threading
 import time
 
 from cluster_test import PORTS, all_online, compose, driver, members, stored, writer
-from neo4j import Query
 from report import Report, wait_for
 
 SCENARIOS = {
@@ -49,7 +48,7 @@ class Load:
     """Writer threads; each acknowledged write is recorded as (started, acknowledged, seq)."""
 
     def __init__(self, d, threads: int = 4):
-        self.d, self.acks, self.errors = d, [], 0
+        self.d, self.acks, self.errors, self.last_error = d, [], 0, ""
         self.stop = threading.Event()
         self.seq = itertools.count()
         self.threads = [threading.Thread(target=self.run, daemon=True) for _ in range(threads)]
@@ -61,11 +60,11 @@ class Load:
             seq, started = next(self.seq), time.monotonic()
             try:
                 with self.d.session(database="neo4j") as s:
-                    s.execute_write(lambda tx, n=seq: tx.run(
-                        Query("MERGE (:FailoverProbe {seq: $seq})"), seq=n).consume())
+                    s.execute_write(lambda tx, n=seq: tx.run("MERGE (:FailoverProbe {seq: $seq})", seq=n).consume())
                 self.acks.append((started, time.monotonic(), seq))
-            except Exception:
+            except Exception as e:
                 self.errors += 1
+                self.last_error = f"{type(e).__name__}: {e}"[:200]
             time.sleep(0.05)
 
     def close(self) -> None:
@@ -106,7 +105,10 @@ def main(scenario: str, trials: int) -> int:
         network = docker("inspect", "-f", "{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}",
                          container("server1"))
         load = Load(d)
-        wait_for(lambda: len(load.acks) > 50, 60, what="write load")
+        try:
+            wait_for(lambda: len(load.acks) > 50, 60, what="write load")
+        except TimeoutError as e:
+            raise TimeoutError(f"{e} last write error: {load.last_error}") from e
         for trial in range(trials):
             leader = writer(d)
             victim = next(n for n in PORTS if n != leader) if scenario == "kill-follower" else leader
