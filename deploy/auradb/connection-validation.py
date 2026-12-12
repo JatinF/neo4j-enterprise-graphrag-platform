@@ -19,6 +19,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 
+def tls_status(uri: str) -> tuple[bool | None, str]:
+    """True = encrypted, False = a target that requires TLS is not using it, None = not tested."""
+    scheme = uri.split("://")[0]
+    if scheme.endswith("+s"):
+        return True, f"{scheme}: encrypted, certificate verified"
+    if scheme.endswith("+ssc"):
+        return True, f"{scheme}: encrypted, certificate NOT verified"
+    if "databases.neo4j.io" in uri:
+        return False, f"{scheme}: AuraDB requires neo4j+s://"
+    return None, f"{scheme}: unencrypted, TLS not tested"
+
+
+def label(ok: bool | None) -> str:
+    return "not tested" if ok is None else "pass" if ok else "FAIL"
+
+
 def check(name: str, fn, results: list[dict]):
     t0 = time.perf_counter()
     try:
@@ -52,8 +68,8 @@ def main() -> int:
     g = Graph(s)
     tenant = "aura-validation"
     check("connectivity", lambda: g.verify() or "connected", results)
-    check("encrypted scheme", lambda: (_ for _ in ()).throw(ValueError("use neo4j+s:// for Aura"))
-          if "+s" not in uri and "databases.neo4j.io" in uri else uri.split("://")[0], results)
+    tls_ok, tls_detail = tls_status(uri)
+    results.append({"check": "TLS encryption", "ok": tls_ok, "detail": tls_detail, "ms": 0.0})
     info = check("version / edition", lambda: g.read(
         "CALL dbms.components() YIELD name, versions, edition RETURN name, versions[0] AS version, edition")[0],
         results)
@@ -78,7 +94,7 @@ def main() -> int:
                      for q in ds.questions)
             return f"{ok}/{len(ds.questions)} exact"
 
-        check("Text2Cypher on target database", accuracy, results)
+        check("Text2Cypher templates on target database", accuracy, results)
 
         def latency():
             lat = []
@@ -99,11 +115,12 @@ def main() -> int:
     target = "auradb" if "databases.neo4j.io" in uri else "neo4j"
     report = {"target": target, "uri_host": uri.split("@")[-1].split("://")[-1].split(":")[0],
               "generated_at": datetime.now(UTC).isoformat(), "server": info, "checks": results,
-              "passed": all(r["ok"] for r in results if r["check"] != "APOC Core available")}
+              "passed": all(r["ok"] is not False for r in results if r["check"] != "APOC Core available")}
     (out / f"{target}-validation.json").write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-    lines = [f"# Deployment validation: {target}", "", f"Generated {report['generated_at']} · server "
+    title = "AuraDB" if target == "auradb" else f"Neo4j {(info or {}).get('edition', 'unknown edition')}, single instance"
+    lines = [f"# Deployment validation: {title}", "", f"Generated {report['generated_at']} · server "
              f"{info}", "", "| Check | Result | Detail | ms |", "|---|---|---|---|"]
-    lines += [f"| {r['check']} | {'pass' if r['ok'] else 'FAIL'} | {str(r['detail'])[:120]} | {r['ms']} |"
+    lines += [f"| {r['check']} | {label(r['ok'])} | {str(r['detail'])[:120]} | {r['ms']} |"
               for r in results]
     (out / f"{target}-validation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

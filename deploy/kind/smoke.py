@@ -70,10 +70,11 @@ def main() -> int:
             p["status"]["phase"] == "Running" for p in items) else (_ for _ in ()).throw(AssertionError("not running")))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    report = {"target": "kind (Kubernetes) + Helm chart + official Neo4j chart",
+    report = {"target": "kind (Kubernetes) + Helm chart + official Neo4j chart, Neo4j Community, single instance",
               "generated_at": datetime.now(UTC).isoformat(), "checks": checks, "passed": all(c["ok"] for c in checks)}
     (out / "kubernetes-helm-validation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     lines = ["# Deployment validation: Kubernetes (kind) + Helm", "", f"Generated {report['generated_at']}", "",
+             f"Target: {report['target']}. One API replica; autoscaling, clustering and TLS are not tested.", "",
              "| Check | Result | Detail | ms |", "|---|---|---|---|"]
     lines += [f"| {c['check']} | {'pass' if c['ok'] else 'FAIL'} | {str(c['detail'])[:120]} | {c['ms']} |" for c in checks]
     (out / "kubernetes-helm-validation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
