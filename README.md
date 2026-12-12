@@ -45,8 +45,8 @@ all 163 questions reworded so that no Cypher template matches. This is the more 
 Comparison questions are a known weak spot: hybrid retrieval (0.547) beats the router (0.411).
 
 **LLM-generated Cypher** ([`benchmarks/llm_generated_cypher`](benchmarks/llm_generated_cypher/results/summary.md)):
-with templates disabled, `qwen2.5-coder:3b` reaches F1 **0.778** on original and **0.444** on unseen phrasings
-(18 questions each, one run). Before the prompt and arrow-direction fixes it scored 0.278 and 0.111.
+with templates disabled, `qwen2.5-coder:3b` reaches F1 **0.778** on original and **0.39 to 0.44** on unseen phrasings
+(18 questions each, two runs). Before the prompt and arrow-direction fixes it scored 0.278 and 0.111.
 Those fixes were written after reading failures on this same question set, so these are development-set
 figures, **not an independent holdout**. Comparison (conflicting evidence) questions still score 0.
 The [multi-model comparison](results/llm-provider-comparison/summary.md) predates the fixes; hosted models
