@@ -41,8 +41,10 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--scale", type=float, default=1.0)
     b.add_argument("--out", default="results/latest")
     b.add_argument("--unseen", action="store_true", help="evaluate held-out paraphrased questions")
+    b.add_argument("--holdout", action="store_true", help="evaluate the frozen holdout set")
     ce = sub.add_parser("cypher-eval")
-    ce.add_argument("--per-category", type=int, default=3)
+    ce.add_argument("--per-category", type=int, default=3, help="0 runs every question")
+    ce.add_argument("--sets", default="original,unseen", help="comma list of original, unseen, holdout")
     ce.add_argument("--out", default="benchmarks/llm-generated-cypher/results")
     a = sub.add_parser("ask")
     a.add_argument("domain", choices=["healthcare", "finance"])
@@ -106,6 +108,10 @@ def main(argv: list[str] | None = None) -> int:
                 from .datagen.paraphrase import paraphrase_dataset
 
                 datasets = [paraphrase_dataset(d) for d in datasets]
+            if args.holdout:
+                from .datagen.holdout import holdout_dataset
+
+                datasets = [holdout_dataset(d) for d in datasets]
             result = run_benchmark(graph, _embedder(settings), datasets)
             names = [e["name"] for d in datasets for e in d.entities
                      if e["label"] in ("Organization", "Medication", "Counterparty", "Customer")]
@@ -161,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
             out = Path(args.out)
             out.mkdir(parents=True, exist_ok=True)
             s = run_cypher_eval(graph, _datasets(1.0), get_llm(settings.llm_provider, settings.llm_model),
-                                args.per_category)
+                                args.per_category, tuple(args.sets.split(",")))
             version = graph.read("CALL dbms.components() YIELD versions, edition "
                                  "RETURN versions[0] AS v, edition AS e")[0]
             meta = {"model": f"{settings.llm_provider}:{settings.llm_model}",

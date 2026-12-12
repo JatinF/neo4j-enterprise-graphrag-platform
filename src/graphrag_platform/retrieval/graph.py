@@ -67,6 +67,23 @@ LIMIT 200
         return res
 
 
+RESOLVE_CYPHER = """
+MATCH (e:Entity {tenant_id: $tenant}) WHERE e.id IN $ids
+RETURN e.id AS id, e.name AS name, e.entity_type AS label
+"""
+
+
+def contract_problem(rows: list[dict]) -> str | None:
+    """Why an executed query does not answer in the shape callers need, or None."""
+    if not rows:
+        return ("The query ran but returned no rows. Check relationship directions, node labels and "
+                "property values against the schema.")
+    if "id" not in rows[0]:
+        return (f"The result columns were {sorted(rows[0])}. Return exactly these column names: id, name, "
+                "label, evidence, with one row per entity that answers the question.")
+    return None
+
+
 def _literal_ids(t) -> str:
     """Few-shot Cypher with id parameters shown as literals, since the model is only given $tenant."""
     cypher = t.cypher
@@ -106,10 +123,26 @@ class Text2CypherRetriever:
             rows = []
         res.items = [Item(r["id"], r.get("label", ""), r.get("name", ""), 1.0,
                           [str(x) for x in (r.get("evidence") or [])]) for r in rows if r.get("id")]
+        if res.intent == "llm_generated":
+            res.items = self._resolve(res.items, tenant)
         if target_label:
             res.items = [i for i in res.items if i.label == target_label] or res.items
         res.latency_ms = (time.perf_counter() - t0) * 1000
         return res
+
+    def _resolve(self, items: list[Item], tenant: str) -> list[Item]:
+        """Take names and classes of model-returned ids from the graph; ids that are not this
+        tenant's entities are dropped, and each entity is listed once."""
+        if not items:
+            return []
+        found = {r["id"]: r for r in self.graph.read(RESOLVE_CYPHER, tenant=tenant,
+                                                     ids=[str(i.id) for i in items])}
+        out: dict[str, Item] = {}
+        for i in items:
+            row = found.get(str(i.id))
+            if row and row["id"] not in out:
+                out[row["id"]] = Item(row["id"], row["label"], row["name"], i.score, i.evidence)
+        return list(out.values())
 
     def build_prompt(self, question: str, linked: list[dict]) -> str:
         examples = "\n\n".join(f"Question: {t.example}\nCypher:\n{_literal_ids(t)}"
@@ -117,7 +150,8 @@ class Text2CypherRetriever:
                                if t.domain == self.domain and t.intent not in self.exclude_intents)
         ents = "\n".join(f"- {e['name']} ({e['label']}) id={e['id']}" for e in linked) or "- none"
         return (f"{schema_text(self.domain)}\n\nRules: read-only; filter every anchored node with "
-                f"tenant_id = $tenant; return columns id, name, label, evidence. $tenant is the ONLY parameter: "
+                f"tenant_id = $tenant; return columns id, name, label, evidence, one row per entity of the "
+                "kind the question asks for (not the entity it mentions). $tenant is the ONLY parameter: "
                 "write entity ids as string literals copied from Linked entities. Variable-length paths need "
                 "an upper bound, for example *1..5. Follow the relationship directions listed above.\n\n"
                 f"Examples:\n{examples}\n\nLinked entities:\n{ents}\n\nQuestion: {question}\nCypher:")
@@ -125,16 +159,20 @@ class Text2CypherRetriever:
     def _llm_query(self, question: str, tenant: str, linked: list[dict], res: RetrievalResult) -> list[dict]:
         system = "You translate questions into a single read-only Neo4j Cypher query. Output only Cypher."
         prompt = self.build_prompt(question, linked)
-        last_error = ""
+        feedback = ""
         for attempt in range(3):
             res.attempts = attempt + 1
-            text = strip_code_fence(self.llm.complete(system, prompt + (f"\n\nPrevious error: {last_error}"
-                                                                         if last_error else "")))
+            text = strip_code_fence(self.llm.complete(system, prompt + feedback))
             try:
                 text = fix_directions(text, self.domain, {e["id"]: e["label"] for e in linked})
                 guarded = check_cypher(text, max_rows=self.max_rows)
                 check_plan(self.graph.explain(guarded.cypher, tenant=tenant))
                 rows = self.graph.read(guarded.cypher, tenant=tenant)
+                problem = contract_problem(rows)
+                if problem and attempt < 2:
+                    res.warnings.append(f"retry: {problem[:120]}")
+                    feedback = f"\n\nPrevious query:\n{text}\nProblem: {problem}\nCypher:"
+                    continue
                 res.cypher.append(guarded.cypher)  # recorded only once it has actually run
                 return rows
             except GuardrailViolation as e:
@@ -142,10 +180,10 @@ class Text2CypherRetriever:
                 res.guardrail_codes.append(e.code)
                 if e.code in ("WRITE_CLAUSE", "PROCEDURE", "MULTI_STATEMENT", "SUBQUERY"):
                     return []  # never retry around a security violation
-                last_error = str(e)
+                feedback = f"\n\nPrevious query:\n{text}\nProblem: {e}\nCypher:"
             except Exception as e:  # syntax / runtime error -> self-repair
-                last_error = str(e)[:500]
-                res.warnings.append(f"repair: {last_error[:120]}")
+                feedback = f"\n\nPrevious query:\n{text}\nProblem: {str(e)[:500]}\nCypher:"
+                res.warnings.append(f"repair: {str(e)[:120]}")
         return []
 
 

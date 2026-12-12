@@ -7,11 +7,13 @@ model cannot copy the answer pattern. Every query passes the same guardrails as 
 
 from __future__ import annotations
 
+import random
 import statistics
 import time
 from collections import defaultdict
 
 from ..datagen.base import Dataset
+from ..datagen.holdout import holdout_dataset
 from ..datagen.paraphrase import paraphrase_dataset
 from ..db import Graph
 from ..llm import LLM
@@ -20,10 +22,26 @@ from .llm_eval import sample_questions
 from .metrics import set_prf
 
 
-def run_cypher_eval(graph: Graph, datasets: list[Dataset], llm: LLM, per_category: int = 3) -> dict:
+def question_sets(datasets: list[Dataset], names: tuple[str, ...]) -> list[tuple[str, list[Dataset]]]:
+    build = {"original": lambda d: d, "unseen": paraphrase_dataset, "holdout": holdout_dataset}
+    return [(n, [build[n](d) for d in datasets]) for n in names]
+
+
+def bootstrap_ci(values: list[float], samples: int = 2000, seed: int = 3) -> list[float]:
+    """95% percentile bootstrap interval for the mean."""
+    rng = random.Random(seed)
+    means = sorted(statistics.fmean(rng.choices(values, k=len(values))) for _ in range(samples))
+    return [round(means[int(0.025 * samples)], 3), round(means[int(0.975 * samples) - 1], 3)]
+
+
+def run_cypher_eval(graph: Graph, datasets: list[Dataset], llm: LLM, per_category: int = 3,
+                    sets: tuple[str, ...] = ("original", "unseen")) -> dict:
+    """per_category=0 runs every question of each set."""
     rows = []
-    for phrasing, dss in (("original", datasets), ("unseen", [paraphrase_dataset(d) for d in datasets])):
-        for ds, q in sample_questions(dss, per_category):
+    for phrasing, dss in question_sets(datasets, sets):
+        sample = [(d, q) for d in dss for q in d.questions] if not per_category \
+            else sample_questions(dss, per_category)
+        for ds, q in sample:
             r = Text2CypherRetriever(graph, ds.domain, llm, use_templates=False, exclude_intents=(q.intent,))
             t0 = time.perf_counter()
             try:
@@ -51,6 +69,7 @@ def summarize_cypher_eval(rows: list[dict]) -> dict:
             "first_try_rate": round(sum(r["executed"] and r["attempts"] == 1 for r in rs) / len(rs), 3),
             "guardrail_block_rate": round(sum(bool(r["guardrail_codes"]) for r in rs) / len(rs), 3),
             "f1": round(statistics.fmean(r["f1"] for r in rs), 3),
+            "f1_ci95": bootstrap_ci([r["f1"] for r in rs]),
             "exact": round(statistics.fmean(r["exact"] for r in rs), 3),
             "mean_attempts": round(statistics.fmean(r["attempts"] for r in rs), 2),
             "p50_ms": round(statistics.median(r["latency_ms"] for r in rs), 0),
@@ -73,11 +92,12 @@ def render_cypher_markdown(s: dict, meta: dict) -> str:
     L = ["# LLM-generated Cypher evaluation", "",
          f"Model `{meta['model']}` · Neo4j {meta.get('neo4j_version', '?')} · templates **disabled** · "
          "few-shot examples exclude the question's own intent (leave-one-intent-out)", "",
-         "| Phrasing | n | Executed | First try | Guardrail blocks | F1 | Exact | Mean attempts | p50 ms |",
-         "|---|---|---|---|---|---|---|---|---|"]
+         "| Phrasing | n | Executed | First try | Guardrail blocks | F1 | F1 95% CI | Exact | Mean attempts | p50 ms |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for k, v in s["overall"].items():
         L.append(f"| {k} | {v['n']} | {v['executed_rate']} | {v['first_try_rate']} | {v['guardrail_block_rate']} | "
-                 f"{v['f1']} | {v['exact']} | {v['mean_attempts']} | {v['p50_ms']:.0f} |")
+                 f"{v['f1']} | {v['f1_ci95'][0]} to {v['f1_ci95'][1]} | {v['exact']} | {v['mean_attempts']} | "
+                 f"{v['p50_ms']:.0f} |")
     L += ["", "## By category", "", "| Phrasing | Category | n | Executed | F1 | Exact |", "|---|---|---|---|---|---|"]
     for k, v in s["by_category"].items():
         p, c = k.split("|")

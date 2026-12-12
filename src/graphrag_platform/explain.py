@@ -11,9 +11,18 @@ UNWIND $ids AS eid
 MATCH (e:Entity {tenant_id: $tenant, id: eid})<-[:MENTIONS]-(c:Chunk)-[:PART_OF]->(d:Document)
 WITH e, c, d ORDER BY c.id
 WITH e, collect({chunk_id: c.id, document_id: d.id, title: d.title, uri: d.uri,
-                 snippet: left(c.text, 240)})[..$per] AS cites
-RETURN e.id AS entity_id, cites
+                 text: c.text})[..$per] AS cites
+RETURN e.id AS entity_id, e.name AS name, cites
 """
+
+SNIPPET_CHARS = 240
+
+
+def snippet_around(text: str, name: str, width: int = SNIPPET_CHARS) -> str:
+    """A window of the chunk that shows the cited entity, not just the chunk's opening."""
+    at = text.lower().find(name.lower())
+    start = max(0, min(at - width // 3, len(text) - width)) if at >= 0 else 0
+    return text[start:start + width]
 
 SUBGRAPH_CYPHER = """
 MATCH (a:Entity {tenant_id: $tenant}) WHERE a.id IN $ids
@@ -36,7 +45,20 @@ def citations(graph: Graph, tenant: str, ids: list[str], per_entity: int = 2) ->
     if not ids:
         return {}
     rows = graph.read(CITATION_CYPHER, tenant=tenant, ids=ids, per=per_entity)
-    return {r["entity_id"]: r["cites"] for r in rows}
+    out = {}
+    for r in rows:
+        out[r["entity_id"]] = [{**{k: v for k, v in c.items() if k != "text"},
+                                "snippet": snippet_around(c["text"], r["name"])} for c in r["cites"]]
+    return out
+
+
+def compose_answer(claims: list[dict], total: int) -> str:
+    """Answer text written from graph rows: every returned entity, each with its citations."""
+    lines = [f"Found {total} result(s):"]
+    lines += [f"- {c['text']}" + "".join(f" [{i}]" for i in c["citation_ids"]) for c in claims]
+    if total > len(claims):
+        lines.append(f"- … and {total - len(claims)} more")
+    return "\n".join(lines)
 
 
 def build_answer(graph: Graph, tenant: str, question: str, res: RetrievalResult,
@@ -58,9 +80,9 @@ def build_answer(graph: Graph, tenant: str, question: str, res: RetrievalResult,
                        "grounded": bool(refs) or bool(it.evidence)})
     if not items:
         answer = "Insufficient evidence in the knowledge graph to answer this question."
-    elif isinstance(llm, NoLLM):
-        answer = f"Found {len(res.items)} result(s): " + "; ".join(c["text"] for c in claims[:10]) + (
-            " …" if len(res.items) > 10 else "")
+    elif res.cypher or isinstance(llm, NoLLM):
+        # graph rows are already the answer: a language model can only drop or invent entries
+        answer = compose_answer(claims, len(res.items))
     else:
         context = "\n".join(f"[{c['id']}] {c['snippet']}" for c in cite_list[:30])
         answer = llm.complete(

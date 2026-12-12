@@ -19,8 +19,8 @@ class FakeGraph:
         if "GOVERNS" in cypher:
             return [{"id": "fin-pol-01", "name": "Policy Zed", "label": "Policy", "evidence": ["fin-prod-0"]}]
         if "MENTIONS" in cypher and "PART_OF" in cypher:
-            return [{"entity_id": "fin-pol-01", "cites": [{"chunk_id": "c#0", "document_id": "d",
-                                                          "title": "t", "uri": "u", "snippet": "s"}]}]
+            return [{"entity_id": "fin-pol-01", "name": "Policy Zed", "cites": [
+                {"chunk_id": "c#0", "document_id": "d", "title": "t", "uri": "u", "text": "Policy Zed text"}]}]
         if "properties(e)" in cypher:
             return [{"entity": {"id": "fin-cust-1", "name": "C", "tax_id_hash": "SECRET", "embedding": [0.1]},
                      "neighbours": []}]

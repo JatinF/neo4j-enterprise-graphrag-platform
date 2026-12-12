@@ -27,6 +27,7 @@ class Domain:
     classes: dict[str, str]
     relationships: tuple[RelType, ...]
     restricted_properties: dict[str, tuple[str, ...]]
+    properties: dict[str, str]  # readable class-specific properties, shown to Text2Cypher
 
 
 HEALTHCARE = Domain(
@@ -57,6 +58,8 @@ HEALTHCARE = Domain(
         RelType("GOVERNS", "Policy", "Organization", "Policy governs an organization's processes."),
     ),
     restricted_properties={"Provider": ("license_number",)},
+    properties={"ResearchStudy": "phase (string), year (integer)",
+                "Finding": "direction ('positive'|'negative'|'null'), effect_size (float)"},
 )
 
 FINANCE = Domain(
@@ -91,6 +94,9 @@ FINANCE = Domain(
         RelType("DEFINES", "Regulation", "Requirement", "Regulation defines a requirement."),
     ),
     restricted_properties={"Customer": ("tax_id_hash", "date_of_birth"), "Account": ("iban_hash",)},
+    properties={"Customer": "segment ('retail'|'sme'|'private')",
+                "Transaction": "amount (float), timestamp (ISO-8601 string)",
+                "RiskIndicator": "type (string)"},
 )
 
 DOMAINS = {d.name: d for d in (HEALTHCARE, FINANCE)}
@@ -122,6 +128,8 @@ def schema_text(domain: str, hide_properties: bool = True) -> str:
     lines.append("Relationships:")
     for r in d.relationships:
         lines.append(f"  (:{r.source})-[:{r.name}]->(:{r.target})  // {r.description}")
+    lines.append("Class properties:")
+    lines += [f"  {label}: {props}" for label, props in d.properties.items()]
     if not hide_properties:
         for label, props in d.restricted_properties.items():
             lines.append(f"Restricted on {label}: {', '.join(props)}")
