@@ -1,0 +1,30 @@
+# Validates a live AuraDB instance. Needs repository secrets AURA_URI, AURA_USERNAME, AURA_PASSWORD.
+name: auradb-validation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEO4J_URI: ${{ secrets.AURA_URI }}
+      NEO4J_USERNAME: ${{ secrets.AURA_USERNAME }}
+      NEO4J_PASSWORD: ${{ secrets.AURA_PASSWORD }}
+      NEO4J_EDITION: aura
+      AURA_URI: ${{ secrets.AURA_URI }}
+      AURA_USERNAME: ${{ secrets.AURA_USERNAME }}
+      AURA_PASSWORD: ${{ secrets.AURA_PASSWORD }}
+    steps:
+      - name: Require the connection secrets
+        run: test -n "$NEO4J_URI" || { echo "Set the AURA_URI, AURA_USERNAME and AURA_PASSWORD secrets"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: python deploy/auradb/connection-validation.py --out out --seed-scale 0.1
+      - run: pytest deploy/auradb/integration-tests -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: auradb-validation, path: out }
