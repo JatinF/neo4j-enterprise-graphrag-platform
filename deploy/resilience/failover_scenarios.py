@@ -20,6 +20,7 @@ import threading
 import time
 
 from cluster_test import PORTS, all_online, compose, driver, members, stored, writer
+from neo4j import GraphDatabase
 from report import Report, wait_for
 
 SCENARIOS = {
@@ -90,12 +91,19 @@ def inject(scenario: str, victim: str, cid: str, network: str):
     return lambda: docker("network", "connect", "--alias", victim, network, cid)
 
 
-def probe_recovery(timeout: float = 300) -> float:
-    """Start a new client every half second until one of them gets a write acknowledged."""
+def probe_recovery(avoid: str, timeout: float = 300) -> float:
+    """Start a new client every half second until one of them gets a write acknowledged.
+
+    New clients are not given the victim as a starting address: a frozen server accepts the TCP
+    connection and never answers, which would hang the client before it reaches the cluster.
+    """
     done: list[float] = []
 
     def attempt() -> None:
-        d = driver(retry_s=5)
+        d = GraphDatabase.driver(
+            "neo4j://cluster:7687", auth=("neo4j", "ci-password"), connection_timeout=5,
+            max_transaction_retry_time=5,
+            resolver=lambda _: [("localhost", p) for n, p in PORTS.items() if n != avoid])
         try:
             with d.session(database="neo4j") as s:
                 s.execute_write(lambda tx: tx.run("CREATE (:RecoveryProbe)").consume())
@@ -126,6 +134,7 @@ def main(scenario: str, trials: int) -> int:
     load = None
     recoveries: list[float] = []
     gaps: list[float] = []
+    injections: list[float] = []
     try:
         wait_for(lambda: all_online(d), 420, what="three-primary cluster")
         network = docker("inspect", "-f", "{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}",
@@ -142,12 +151,13 @@ def main(scenario: str, trials: int) -> int:
             fault = time.monotonic()
             undo = inject(scenario, victim, cid, network)
             try:
-                recoveries.append(probe_recovery() - fault)
+                injections.append(time.monotonic() - fault)
+                recoveries.append(probe_recovery(victim) - fault)
                 time.sleep(5)
             finally:
                 undo()
             wait_for(lambda: all_online(d), 420, what="cluster healthy again")
-            times = [fault] + sorted(a for _, a, _ in list(load.acks) if a >= fault)
+            times = [fault] + sorted(a for _, a, _ in list(load.acks) if a >= fault) + [time.monotonic()]
             gaps.append(max(b - a for a, b in itertools.pairwise(times)))
             roles = ", ".join(f"{m['address']}={m['role']}" for m in members(d))
             print(f"trial {trial + 1}: {victim} recovery {recoveries[-1]:.1f}s gap {gaps[-1]:.1f}s ({roles})",
@@ -166,6 +176,8 @@ def main(scenario: str, trials: int) -> int:
             rep.metrics["fault to first write from a new client (s)"] = spread(recoveries)
         if gaps:
             rep.metrics["longest stall for connected writers per trial (s)"] = spread(gaps)
+        if injections:
+            rep.metrics["of which: time to apply the fault (s)"] = spread(injections)
         rep.write()
         d.close()
     return 0 if rep.passed else 1
