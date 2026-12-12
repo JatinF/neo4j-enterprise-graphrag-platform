@@ -1,0 +1,46 @@
+name: cypher-eval
+
+on:
+  push:
+    branches: [main, t2c]
+    paths: ["src/graphrag_platform/retrieval/**", ".github/workflows/cypher-eval.yml"]
+  workflow_dispatch:
+
+env:
+  NEO4J_URI: neo4j://localhost:7687
+  NEO4J_USERNAME: neo4j
+  NEO4J_PASSWORD: ci-password
+  NEO4J_EDITION: enterprise
+  LLM_PROVIDER: ollama
+  LLM_MODEL: qwen2.5-coder:3b
+
+jobs:
+  template-free-text2cypher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      neo4j:
+        image: neo4j:5-enterprise
+        env:
+          NEO4J_AUTH: neo4j/ci-password
+          NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
+          NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+          NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-password 'RETURN 1'"
+          --health-interval 10s --health-timeout 10s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev,llm]"
+      - run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s localhost:11434/api/tags && break; sleep 2; done
+          ollama pull "$LLM_MODEL"
+      - run: graphrag migrate && graphrag seed
+      - run: graphrag cypher-eval --per-category 3 --out benchmarks/llm_generated_cypher/results
+      - uses: actions/upload-artifact@v4
+        with: { name: cypher-eval, path: benchmarks/llm_generated_cypher/results }

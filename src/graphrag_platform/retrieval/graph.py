@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 
 from ..db import Graph
@@ -10,6 +11,7 @@ from ..guardrails import GuardrailViolation, check_cypher, check_plan
 from ..llm import LLM, NoLLM, strip_code_fence
 from ..ontology import DOMAINS, schema_text
 from .base import Item, RetrievalResult, items_from_chunks
+from .direction import fix_directions
 from .linking import link_entities
 from .search import HybridRetriever
 from .templates import TEMPLATES, bind_params, match_template
@@ -65,6 +67,14 @@ LIMIT 200
         return res
 
 
+def _literal_ids(t) -> str:
+    """Few-shot Cypher with id parameters shown as literals, since the model is only given $tenant."""
+    cypher = t.cypher
+    for name, label in t.params.items():
+        cypher = re.sub(rf"\${name}\b", f"'<{label} id>'", cypher)
+    return cypher
+
+
 class Text2CypherRetriever:
     name = "text2cypher"
 
@@ -102,12 +112,14 @@ class Text2CypherRetriever:
         return res
 
     def build_prompt(self, question: str, linked: list[dict]) -> str:
-        examples = "\n\n".join(f"Question: {t.example}\nCypher:\n{t.cypher}"
+        examples = "\n\n".join(f"Question: {t.example}\nCypher:\n{_literal_ids(t)}"
                                for t in TEMPLATES
                                if t.domain == self.domain and t.intent not in self.exclude_intents)
         ents = "\n".join(f"- {e['name']} ({e['label']}) id={e['id']}" for e in linked) or "- none"
         return (f"{schema_text(self.domain)}\n\nRules: read-only; filter every anchored node with "
-                f"tenant_id = $tenant; return columns id, name, label, evidence; bounded paths only.\n\n"
+                f"tenant_id = $tenant; return columns id, name, label, evidence. $tenant is the ONLY parameter: "
+                "write entity ids as string literals copied from Linked entities. Variable-length paths need "
+                "an upper bound, for example *1..5. Follow the relationship directions listed above.\n\n"
                 f"Examples:\n{examples}\n\nLinked entities:\n{ents}\n\nQuestion: {question}\nCypher:")
 
     def _llm_query(self, question: str, tenant: str, linked: list[dict], res: RetrievalResult) -> list[dict]:
@@ -119,10 +131,12 @@ class Text2CypherRetriever:
             text = strip_code_fence(self.llm.complete(system, prompt + (f"\n\nPrevious error: {last_error}"
                                                                          if last_error else "")))
             try:
+                text = fix_directions(text, self.domain, {e["id"]: e["label"] for e in linked})
                 guarded = check_cypher(text, max_rows=self.max_rows)
                 check_plan(self.graph.explain(guarded.cypher, tenant=tenant))
-                res.cypher.append(guarded.cypher)
-                return self.graph.read(guarded.cypher, tenant=tenant)
+                rows = self.graph.read(guarded.cypher, tenant=tenant)
+                res.cypher.append(guarded.cypher)  # recorded only once it has actually run
+                return rows
             except GuardrailViolation as e:
                 res.warnings.append(f"guardrail: {e}")
                 res.guardrail_codes.append(e.code)
