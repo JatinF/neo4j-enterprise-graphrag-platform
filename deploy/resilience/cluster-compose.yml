@@ -1,0 +1,38 @@
+# Three-primary Neo4j Enterprise cluster for failover testing (evaluation licence).
+x-env: &env
+  NEO4J_AUTH: neo4j/ci-password
+  NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
+  NEO4J_initial_server_mode__constraint: PRIMARY
+  NEO4J_initial_dbms_default__primaries__count: "3"
+  NEO4J_dbms_cluster_minimum__initial__system__primaries__count: "3"
+  NEO4J_dbms_cluster_discovery_version: V2_ONLY
+  NEO4J_dbms_cluster_discovery_resolver__type: LIST
+  NEO4J_dbms_cluster_discovery_v2_endpoints: server1:6000,server2:6000,server3:6000
+  NEO4J_server_memory_heap_max__size: 768m
+  NEO4J_server_memory_pagecache_size: 256m
+
+services:
+  server1:
+    image: neo4j:5-enterprise
+    hostname: server1
+    ports: ["7681:7687"]
+    environment:
+      <<: *env
+      NEO4J_server_default__advertised__address: server1
+      NEO4J_server_bolt_advertised__address: localhost:7681
+  server2:
+    image: neo4j:5-enterprise
+    hostname: server2
+    ports: ["7682:7687"]
+    environment:
+      <<: *env
+      NEO4J_server_default__advertised__address: server2
+      NEO4J_server_bolt_advertised__address: localhost:7682
+  server3:
+    image: neo4j:5-enterprise
+    hostname: server3
+    ports: ["7683:7687"]
+    environment:
+      <<: *env
+      NEO4J_server_default__advertised__address: server3
+      NEO4J_server_bolt_advertised__address: localhost:7683

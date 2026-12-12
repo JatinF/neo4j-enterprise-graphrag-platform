@@ -1,0 +1,59 @@
+name: resilience
+
+on:
+  push:
+    branches: [main, resilience]
+    paths: ["deploy/resilience/**", "deploy/cdc/**", "src/graphrag_platform/cdc.py", ".github/workflows/resilience.yml"]
+  workflow_dispatch:
+
+env:
+  NEO4J_EDITION: enterprise
+
+jobs:
+  cluster-failover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf results/resilience
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: docker compose -f deploy/resilience/cluster-compose.yml up -d
+      - run: python deploy/resilience/cluster_test.py
+      - if: failure()
+        run: docker compose -f deploy/resilience/cluster-compose.yml logs --tail=60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cluster-failover, path: results/resilience }
+
+  backup-restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf results/resilience
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: python deploy/resilience/backup_restore.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: backup-restore, path: results/resilience }
+
+  cdc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf results/resilience
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]" "kafka-python>=2.1"
+      - run: docker compose -f deploy/cdc/docker-compose.yml up -d
+      - run: python deploy/cdc/cdc_test.py
+      - if: failure()
+        run: docker compose -f deploy/cdc/docker-compose.yml logs --tail=60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cdc, path: results/resilience }

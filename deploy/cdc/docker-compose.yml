@@ -1,0 +1,38 @@
+# PostgreSQL -> Debezium -> Kafka -> Neo4j
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: ci-password, POSTGRES_DB: crm }
+    command: ["postgres", "-c", "wal_level=logical"]
+  kafka:
+    image: apache/kafka:3.9.0
+    hostname: kafka
+    ports: ["29092:29092"]
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+  connect:
+    image: quay.io/debezium/connect:3.0.0.Final
+    depends_on: [kafka, postgres]
+    ports: ["8083:8083"]
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: "1"
+      CONFIG_STORAGE_TOPIC: connect_configs
+      OFFSET_STORAGE_TOPIC: connect_offsets
+      STATUS_STORAGE_TOPIC: connect_status
+  neo4j:
+    image: neo4j:5-enterprise
+    ports: ["7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/ci-password
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
