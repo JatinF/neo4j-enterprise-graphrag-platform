@@ -1,0 +1,525 @@
+{
+  "latency": [
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:study_org",
+      "p50_ms": 10.9,
+      "p95_ms": 76.2
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:pair_studies",
+      "p50_ms": 13.1,
+      "p95_ms": 121.2
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:med_orgs",
+      "p50_ms": 12.3,
+      "p95_ms": 84.5
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:conflicts",
+      "p50_ms": 13.1,
+      "p95_ms": 211.4
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:guideline_policies",
+      "p50_ms": 14.3,
+      "p95_ms": 80.5
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "graph_expand:healthcare",
+      "p50_ms": 11.0,
+      "p95_ms": 12.4
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "vector:healthcare",
+      "p50_ms": 9.8,
+      "p95_ms": 11.3
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:flagged_neighbourhood",
+      "p50_ms": 14.5,
+      "p95_ms": 190.3
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:shared_counterparties",
+      "p50_ms": 13.7,
+      "p95_ms": 79.8
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:ownership_customers",
+      "p50_ms": 8.8,
+      "p95_ms": 113.7
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:product_policies",
+      "p50_ms": 8.3,
+      "p95_ms": 50.0
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "text2cypher:alert_evidence",
+      "p50_ms": 10.4,
+      "p95_ms": 53.9
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "graph_expand:finance",
+      "p50_ms": 10.0,
+      "p95_ms": 12.3
+    },
+    {
+      "scale": 0.5,
+      "nodes": 5884,
+      "rels": 16986,
+      "ingest_s": 8.0,
+      "query": "vector:finance",
+      "p50_ms": 7.8,
+      "p95_ms": 8.4
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:study_org",
+      "p50_ms": 7.2,
+      "p95_ms": 11.6
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:pair_studies",
+      "p50_ms": 9.3,
+      "p95_ms": 11.3
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:med_orgs",
+      "p50_ms": 8.2,
+      "p95_ms": 11.4
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:conflicts",
+      "p50_ms": 8.7,
+      "p95_ms": 9.3
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:guideline_policies",
+      "p50_ms": 10.0,
+      "p95_ms": 13.0
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "graph_expand:healthcare",
+      "p50_ms": 8.0,
+      "p95_ms": 8.7
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "vector:healthcare",
+      "p50_ms": 6.2,
+      "p95_ms": 7.9
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:flagged_neighbourhood",
+      "p50_ms": 10.7,
+      "p95_ms": 13.4
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:ownership_customers",
+      "p50_ms": 8.3,
+      "p95_ms": 8.6
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:product_policies",
+      "p50_ms": 6.4,
+      "p95_ms": 6.7
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "text2cypher:alert_evidence",
+      "p50_ms": 9.2,
+      "p95_ms": 10.4
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "graph_expand:finance",
+      "p50_ms": 10.0,
+      "p95_ms": 13.4
+    },
+    {
+      "scale": 1.0,
+      "nodes": 11590,
+      "rels": 34502,
+      "ingest_s": 10.6,
+      "query": "vector:finance",
+      "p50_ms": 6.8,
+      "p95_ms": 9.2
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:study_org",
+      "p50_ms": 8.0,
+      "p95_ms": 22.9
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:pair_studies",
+      "p50_ms": 12.2,
+      "p95_ms": 36.3
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:med_orgs",
+      "p50_ms": 8.3,
+      "p95_ms": 40.0
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:conflicts",
+      "p50_ms": 11.5,
+      "p95_ms": 33.7
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:guideline_policies",
+      "p50_ms": 10.2,
+      "p95_ms": 25.6
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "graph_expand:healthcare",
+      "p50_ms": 9.8,
+      "p95_ms": 10.0
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "vector:healthcare",
+      "p50_ms": 8.5,
+      "p95_ms": 9.7
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:flagged_neighbourhood",
+      "p50_ms": 14.0,
+      "p95_ms": 43.6
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:ownership_customers",
+      "p50_ms": 8.2,
+      "p95_ms": 34.5
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:product_policies",
+      "p50_ms": 12.7,
+      "p95_ms": 20.5
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "text2cypher:alert_evidence",
+      "p50_ms": 8.5,
+      "p95_ms": 27.6
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "graph_expand:finance",
+      "p50_ms": 10.3,
+      "p95_ms": 11.5
+    },
+    {
+      "scale": 2.0,
+      "nodes": 22867,
+      "rels": 68633,
+      "ingest_s": 19.6,
+      "query": "vector:finance",
+      "p50_ms": 6.7,
+      "p95_ms": 7.9
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:study_org",
+      "p50_ms": 8.0,
+      "p95_ms": 58.4
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:pair_studies",
+      "p50_ms": 8.3,
+      "p95_ms": 10.9
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:med_orgs",
+      "p50_ms": 8.6,
+      "p95_ms": 10.6
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:conflicts",
+      "p50_ms": 10.2,
+      "p95_ms": 11.2
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:guideline_policies",
+      "p50_ms": 12.1,
+      "p95_ms": 18.9
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "graph_expand:healthcare",
+      "p50_ms": 10.4,
+      "p95_ms": 100.8
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "vector:healthcare",
+      "p50_ms": 11.1,
+      "p95_ms": 61.0
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:flagged_neighbourhood",
+      "p50_ms": 13.8,
+      "p95_ms": 15.3
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:ownership_customers",
+      "p50_ms": 6.4,
+      "p95_ms": 9.9
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:product_policies",
+      "p50_ms": 5.7,
+      "p95_ms": 9.0
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "text2cypher:alert_evidence",
+      "p50_ms": 7.7,
+      "p95_ms": 10.8
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "graph_expand:finance",
+      "p50_ms": 17.3,
+      "p95_ms": 106.6
+    },
+    {
+      "scale": 4.0,
+      "nodes": 45337,
+      "rels": 136291,
+      "ingest_s": 37.9,
+      "query": "vector:finance",
+      "p50_ms": 13.3,
+      "p95_ms": 14.3
+    }
+  ],
+  "concurrency": [
+    {
+      "threads": 1,
+      "requests": 1752,
+      "errors": 0,
+      "qps": 116.8,
+      "p50_ms": 8.1,
+      "p95_ms": 13.9,
+      "p99_ms": 20.3
+    },
+    {
+      "threads": 4,
+      "requests": 2274,
+      "errors": 0,
+      "qps": 151.4,
+      "p50_ms": 26.3,
+      "p95_ms": 40.0,
+      "p99_ms": 47.6
+    },
+    {
+      "threads": 16,
+      "requests": 1945,
+      "errors": 0,
+      "qps": 128.9,
+      "p50_ms": 124.5,
+      "p95_ms": 209.6,
+      "p99_ms": 243.7
+    },
+    {
+      "threads": 32,
+      "requests": 1822,
+      "errors": 0,
+      "qps": 120.4,
+      "p50_ms": 272.4,
+      "p95_ms": 447.7,
+      "p99_ms": 518.2
+    }
+  ],
+  "meta": {
+    "neo4j_version": "5.26.35 enterprise",
+    "reps": 5,
+    "duration_s": 15.0,
+    "runner": "Linux 4 CPU"
+  }
+}

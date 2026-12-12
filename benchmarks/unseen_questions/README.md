@@ -8,5 +8,5 @@ template catalogue and must generalise: router fallbacks to graph expansion, hyb
 graphrag benchmark --unseen --out results/unseen-question-evaluation
 ```
 
-Results (CI, Neo4j Enterprise): [`results/summary.md`](results/summary.md). LLM-generated Cypher on
+Results (CI, Neo4j Enterprise): [`results/summary.md`](../../results/unseen-question-evaluation/summary.md). LLM-generated Cypher on
 the same unseen phrasings: [`../llm_generated_cypher`](../llm_generated_cypher).

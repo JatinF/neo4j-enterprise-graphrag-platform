@@ -1,0 +1,114 @@
+{
+  "overall": {
+    "original": {
+      "n": 18,
+      "executed_rate": 0.889,
+      "first_try_rate": 0.667,
+      "guardrail_block_rate": 0.111,
+      "f1": 0.278,
+      "exact": 0.278,
+      "mean_attempts": 1.67,
+      "p50_ms": 11064.0
+    },
+    "unseen": {
+      "n": 18,
+      "executed_rate": 0.889,
+      "first_try_rate": 0.556,
+      "guardrail_block_rate": 0.056,
+      "f1": 0.111,
+      "exact": 0.111,
+      "mean_attempts": 1.83,
+      "p50_ms": 11674.0
+    }
+  },
+  "by_category": {
+    "original|aggregation": {
+      "n": 3,
+      "executed_rate": 1.0,
+      "first_try_rate": 1.0,
+      "guardrail_block_rate": 0.0,
+      "f1": 0.0,
+      "exact": 0.0,
+      "mean_attempts": 1.0,
+      "p50_ms": 6622.0
+    },
+    "original|comparison": {
+      "n": 3,
+      "executed_rate": 1.0,
+      "first_try_rate": 0.667,
+      "guardrail_block_rate": 0.0,
+      "f1": 0.0,
+      "exact": 0.0,
+      "mean_attempts": 1.67,
+      "p50_ms": 12974.0
+    },
+    "original|multi_hop": {
+      "n": 6,
+      "executed_rate": 0.667,
+      "first_try_rate": 0.5,
+      "guardrail_block_rate": 0.333,
+      "f1": 0.333,
+      "exact": 0.333,
+      "mean_attempts": 2.0,
+      "p50_ms": 12641.0
+    },
+    "original|single_hop": {
+      "n": 6,
+      "executed_rate": 1.0,
+      "first_try_rate": 0.667,
+      "guardrail_block_rate": 0.0,
+      "f1": 0.5,
+      "exact": 0.5,
+      "mean_attempts": 1.67,
+      "p50_ms": 10888.0
+    },
+    "unseen|aggregation": {
+      "n": 3,
+      "executed_rate": 1.0,
+      "first_try_rate": 1.0,
+      "guardrail_block_rate": 0.0,
+      "f1": 0.0,
+      "exact": 0.0,
+      "mean_attempts": 1.0,
+      "p50_ms": 6430.0
+    },
+    "unseen|comparison": {
+      "n": 3,
+      "executed_rate": 1.0,
+      "first_try_rate": 0.667,
+      "guardrail_block_rate": 0.0,
+      "f1": 0.0,
+      "exact": 0.0,
+      "mean_attempts": 1.67,
+      "p50_ms": 15575.0
+    },
+    "unseen|multi_hop": {
+      "n": 6,
+      "executed_rate": 0.833,
+      "first_try_rate": 0.333,
+      "guardrail_block_rate": 0.0,
+      "f1": 0.333,
+      "exact": 0.333,
+      "mean_attempts": 2.17,
+      "p50_ms": 23943.0
+    },
+    "unseen|single_hop": {
+      "n": 6,
+      "executed_rate": 0.833,
+      "first_try_rate": 0.5,
+      "guardrail_block_rate": 0.167,
+      "f1": 0.0,
+      "exact": 0.0,
+      "mean_attempts": 2.0,
+      "p50_ms": 10792.0
+    }
+  },
+  "guardrail_codes": {
+    "UNBOUNDED_PATH": 6,
+    "TENANT_SCOPE": 3
+  },
+  "meta": {
+    "model": "ollama:qwen2.5-coder:3b",
+    "neo4j_version": "5.26.35 enterprise"
+  }
+}

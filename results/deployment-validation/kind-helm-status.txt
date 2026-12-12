@@ -1,54 +1,54 @@
 NAME: graphrag
-LAST DEPLOYED: Fri Dec 11 08:39:47 2026
+LAST DEPLOYED: Sat Dec 12 04:03:13 2026
 NAMESPACE: graphrag
 STATUS: deployed
 REVISION: 2
 DESCRIPTION: Upgrade complete
 RESOURCES:
-==> v1/Service
-NAME                      TYPE           CLUSTER-IP    EXTERNAL-IP   PORT(S)                                        AGE
-graphrag-neo4j-lb-neo4j   LoadBalancer   10.96.17.13   <pending>     7474:31419/TCP,7473:31092/TCP,7687:32522/TCP   76s
-graphrag   ClusterIP   10.96.74.174   <none>   7687/TCP,7474/TCP   76s
-graphrag-admin   ClusterIP   10.96.185.157   <none>   7687/TCP,7474/TCP   76s
-graphrag-api   ClusterIP   10.96.86.213   <none>   80/TCP   76s
-
-==> v2/HorizontalPodAutoscaler
-NAME           REFERENCE                 TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
-graphrag-api   Deployment/graphrag-api   cpu: <unknown>/70%   1         8         1          76s
-
-==> v1/StatefulSet
-NAME       READY   AGE
-graphrag   1/1     76s
-
 ==> v1/NetworkPolicy
 NAME                     POD-SELECTOR         AGE
-graphrag-neo4j-ingress   app=graphrag-neo4j   76s
+graphrag-neo4j-ingress   app=graphrag-neo4j   57s
 
 ==> v1/PodDisruptionBudget
 NAME           MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-graphrag-api   1               N/A               0                     76s
-
-==> v1/Secret
-NAME                  TYPE     DATA   AGE
-graphrag-neo4j-auth   Opaque   1      76s
+graphrag-api   1               N/A               0                     57s
 
 ==> v1/ConfigMap
 NAME                  DATA   AGE
-graphrag-k8s-config   1      76s
-graphrag-user-config   5     76s
-graphrag-default-config   13    76s
-graphrag-server-logs-config   1     76s
-graphrag-user-logs-config   1     76s
-graphrag-env   7     76s
+graphrag-k8s-config   1      57s
+graphrag-user-config   5     57s
+graphrag-default-config   13    57s
+graphrag-server-logs-config   1     57s
+graphrag-user-logs-config   1     57s
+graphrag-env   7     57s
+
+==> v1/Service
+NAME                      TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                                        AGE
+graphrag-neo4j-lb-neo4j   LoadBalancer   10.96.104.238   <pending>     7474:32089/TCP,7473:30641/TCP,7687:32010/TCP   57s
+graphrag   ClusterIP   10.96.56.135   <none>   7687/TCP,7474/TCP   57s
+graphrag-admin   ClusterIP   10.96.93.7   <none>   7687/TCP,7474/TCP   57s
+graphrag-api   ClusterIP   10.96.235.7   <none>   80/TCP   57s
 
 ==> v1/Deployment
 NAME           READY   UP-TO-DATE   AVAILABLE   AGE
-graphrag-api   1/1     1            1           76s
+graphrag-api   1/1     1            1           57s
 
 ==> v1/Pod(related)
 NAME                            READY   STATUS    RESTARTS   AGE
-graphrag-api-79945cddb8-6kl97   1/1     Running   0          36s
-graphrag-0   1/1   Running   0     76s
+graphrag-api-79945cddb8-wlgxf   1/1     Running   0          26s
+graphrag-0   1/1   Running   0     57s
+
+==> v1/Secret
+NAME                  TYPE     DATA   AGE
+graphrag-neo4j-auth   Opaque   1      57s
+
+==> v2/HorizontalPodAutoscaler
+NAME           REFERENCE                 TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+graphrag-api   Deployment/graphrag-api   cpu: <unknown>/70%   1         8         1          57s
+
+==> v1/StatefulSet
+NAME       READY   AGE
+graphrag   1/1     57s
 
 
 TEST SUITE: None

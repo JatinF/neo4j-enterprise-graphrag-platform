@@ -1,0 +1,347 @@
+{
+  "results": {
+    "ollama:qwen2.5-coder:3b": {
+      "overall": {
+        "original": {
+          "n": 12,
+          "executed_rate": 0.917,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.083,
+          "f1": 0.083,
+          "exact": 0.083,
+          "mean_attempts": 1.92,
+          "p50_ms": 13266.0
+        },
+        "unseen": {
+          "n": 12,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.667,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.083,
+          "exact": 0.083,
+          "mean_attempts": 1.67,
+          "p50_ms": 9229.0
+        }
+      },
+      "by_category": {
+        "original|aggregation": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 8570.0
+        },
+        "original|comparison": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 3.0,
+          "p50_ms": 33846.0
+        },
+        "original|multi_hop": {
+          "n": 4,
+          "executed_rate": 0.75,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.25,
+          "f1": 0.25,
+          "exact": 0.25,
+          "mean_attempts": 1.75,
+          "p50_ms": 12927.0
+        },
+        "original|single_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.0,
+          "p50_ms": 11846.0
+        },
+        "unseen|aggregation": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 8550.0
+        },
+        "unseen|comparison": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 3.0,
+          "p50_ms": 31095.0
+        },
+        "unseen|multi_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.25,
+          "exact": 0.25,
+          "mean_attempts": 1.0,
+          "p50_ms": 7295.0
+        },
+        "unseen|single_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.0,
+          "p50_ms": 9595.0
+        }
+      },
+      "guardrail_codes": {
+        "UNBOUNDED_PATH": 3
+      }
+    },
+    "ollama:llama3.2:3b": {
+      "overall": {
+        "original": {
+          "n": 12,
+          "executed_rate": 0.583,
+          "first_try_rate": 0.167,
+          "guardrail_block_rate": 0.5,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.33,
+          "p50_ms": 98080.0
+        },
+        "unseen": {
+          "n": 12,
+          "executed_rate": 0.833,
+          "first_try_rate": 0.75,
+          "guardrail_block_rate": 0.167,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.5,
+          "p50_ms": 16260.0
+        }
+      },
+      "by_category": {
+        "original|aggregation": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.5,
+          "p50_ms": 51287.0
+        },
+        "original|comparison": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.0,
+          "guardrail_block_rate": 0.5,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.0,
+          "p50_ms": 73289.0
+        },
+        "original|multi_hop": {
+          "n": 4,
+          "executed_rate": 0.25,
+          "first_try_rate": 0.0,
+          "guardrail_block_rate": 0.75,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.75,
+          "p50_ms": 107083.0
+        },
+        "original|single_hop": {
+          "n": 4,
+          "executed_rate": 0.5,
+          "first_try_rate": 0.25,
+          "guardrail_block_rate": 0.5,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.5,
+          "p50_ms": 153857.0
+        },
+        "unseen|aggregation": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 28330.0
+        },
+        "unseen|comparison": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 16164.0
+        },
+        "unseen|multi_hop": {
+          "n": 4,
+          "executed_rate": 0.5,
+          "first_try_rate": 0.25,
+          "guardrail_block_rate": 0.5,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 2.5,
+          "p50_ms": 145926.0
+        },
+        "unseen|single_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 8476.0
+        }
+      },
+      "guardrail_codes": {
+        "NO_RETURN": 12,
+        "UNBOUNDED_PATH": 4
+      }
+    },
+    "ollama:qwen2.5:3b": {
+      "overall": {
+        "original": {
+          "n": 12,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.25,
+          "exact": 0.25,
+          "mean_attempts": 1.0,
+          "p50_ms": 9173.0
+        },
+        "unseen": {
+          "n": 12,
+          "executed_rate": 0.667,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.167,
+          "f1": 0.25,
+          "exact": 0.25,
+          "mean_attempts": 2.0,
+          "p50_ms": 11326.0
+        }
+      },
+      "by_category": {
+        "original|aggregation": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 15214.0
+        },
+        "original|comparison": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 8811.0
+        },
+        "original|multi_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.25,
+          "exact": 0.25,
+          "mean_attempts": 1.0,
+          "p50_ms": 12292.0
+        },
+        "original|single_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.5,
+          "exact": 0.5,
+          "mean_attempts": 1.0,
+          "p50_ms": 7080.0
+        },
+        "unseen|aggregation": {
+          "n": 2,
+          "executed_rate": 1.0,
+          "first_try_rate": 1.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 1.0,
+          "p50_ms": 8196.0
+        },
+        "unseen|comparison": {
+          "n": 2,
+          "executed_rate": 0.0,
+          "first_try_rate": 0.0,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.0,
+          "exact": 0.0,
+          "mean_attempts": 3.0,
+          "p50_ms": 42273.0
+        },
+        "unseen|multi_hop": {
+          "n": 4,
+          "executed_rate": 0.5,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.5,
+          "f1": 0.25,
+          "exact": 0.25,
+          "mean_attempts": 2.0,
+          "p50_ms": 11303.0
+        },
+        "unseen|single_hop": {
+          "n": 4,
+          "executed_rate": 1.0,
+          "first_try_rate": 0.5,
+          "guardrail_block_rate": 0.0,
+          "f1": 0.5,
+          "exact": 0.5,
+          "mean_attempts": 2.0,
+          "p50_ms": 13891.0
+        }
+      },
+      "guardrail_codes": {
+        "UNBOUNDED_PATH": 5,
+        "PATH_TOO_LONG": 1
+      }
+    }
+  },
+  "skipped": [
+    {
+      "provider": "openai:gpt-4.1-mini",
+      "reason": "API key not configured"
+    },
+    {
+      "provider": "anthropic:claude-sonnet-5-5",
+      "reason": "API key not configured"
+    },
+    {
+      "provider": "gemini:gemini-2.5-flash",
+      "reason": "API key not configured"
+    }
+  ]
+}

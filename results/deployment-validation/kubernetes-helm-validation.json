@@ -1,47 +1,47 @@
 {
-  "target": "kind (Kubernetes) + Helm chart + official Neo4j chart",
-  "generated_at": "2026-12-11T08:40:25.349366+00:00",
+  "target": "kind (Kubernetes) + Helm chart + official Neo4j chart, Neo4j Community, single instance",
+  "generated_at": "2026-12-12T04:03:41.578707+00:00",
   "checks": [
     {
       "check": "liveness /healthz",
       "ok": true,
       "detail": "ok",
-      "ms": 37.4
+      "ms": 23.7
     },
     {
       "check": "readiness /readyz (Neo4j reachable)",
       "ok": true,
       "detail": "ready",
-      "ms": 10.6
+      "ms": 7.4
     },
     {
       "check": "auth enforced (no token \u2192 401)",
       "ok": true,
       "detail": 401,
-      "ms": 11.3
+      "ms": 8.5
     },
     {
       "check": "GraphRAG query with citations",
       "ok": true,
       "detail": "7 cited results, intent product_policies",
-      "ms": 1516.2
+      "ms": 1089.9
     },
     {
       "check": "guardrails active",
       "ok": true,
       "detail": "WRITE_CLAUSE",
-      "ms": 11.2
+      "ms": 8.6
     },
     {
       "check": "Prometheus metrics",
       "ok": true,
       "detail": "histogram exported",
-      "ms": 11.6
+      "ms": 11.0
     },
     {
       "check": "all pods Running",
       "ok": true,
-      "detail": "graphrag-0=Running, graphrag-api-79945cddb8-6kl97=Running",
+      "detail": "graphrag-0=Running, graphrag-api-79945cddb8-wlgxf=Running",
       "ms": 0.0
     }
   ],

@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - run: rm -rf results/deployment-validation  # upload only this run's reports
       - uses: azure/setup-helm@v4
       - uses: helm/kind-action@v1
       - uses: actions/setup-python@v5
@@ -47,6 +48,7 @@ jobs:
       NEO4J_EDITION: enterprise
     steps:
       - uses: actions/checkout@v4
+      - run: rm -rf results/deployment-validation
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e ".[dev]"

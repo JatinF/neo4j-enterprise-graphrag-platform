@@ -1,16 +1,16 @@
 # Benchmark results: conventional RAG vs GraphRAG
 
-Generated 2026-12-11T07:04:34.108674+00:00 · Neo4j 5.26.35 enterprise · embedder `sentence-transformers-384` · errors: 0
+Generated 2026-12-11T08:41:24.454520+00:00 · Neo4j 5.26.35 enterprise · embedder `sentence-transformers-384` · errors: 0
 
 ## Overall (all questions)
 
 | Strategy | n | Precision | Recall | F1 | Exact | MRR | nDCG@10 | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| R1 Vector RAG (baseline) | 163 | 0.264 | 0.720 | 0.347 | 0.012 | 0.703 | 0.674 | 18.1 | 30.3 |
-| R2 Hybrid RAG (vector + full-text, RRF) | 163 | 0.254 | 0.738 | 0.339 | 0.012 | 0.728 | 0.709 | 27.1 | 35.3 |
-| R3 GraphRAG local expansion | 163 | 0.782 | 0.835 | 0.684 | 0.534 | 0.893 | 0.793 | 21.8 | 44.2 |
-| R4 Text2Cypher (template catalogue) | 163 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 14.5 | 65.3 |
-| R6 GraphRAG router | 163 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 13.1 | 18.4 |
+| R1 Vector RAG (baseline) | 163 | 0.264 | 0.720 | 0.347 | 0.012 | 0.703 | 0.674 | 32.8 | 48.4 |
+| R2 Hybrid RAG (vector + full-text, RRF) | 163 | 0.254 | 0.738 | 0.339 | 0.012 | 0.728 | 0.709 | 34.7 | 49.5 |
+| R3 GraphRAG local expansion | 163 | 0.782 | 0.835 | 0.684 | 0.534 | 0.893 | 0.793 | 23.3 | 33.6 |
+| R4 Text2Cypher (template catalogue) | 163 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 17.9 | 63.2 |
+| R6 GraphRAG router | 163 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 18.0 | 32.1 |
 
 ## F1 by question category
 
