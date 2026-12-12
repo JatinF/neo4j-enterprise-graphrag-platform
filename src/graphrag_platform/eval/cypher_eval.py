@@ -14,6 +14,7 @@ from collections import defaultdict
 
 from ..datagen.base import Dataset
 from ..datagen.holdout import holdout_dataset
+from ..datagen.holdout2 import base_datasets, holdout2_dataset
 from ..datagen.paraphrase import paraphrase_dataset
 from ..db import Graph
 from ..llm import LLM
@@ -24,7 +25,8 @@ from .metrics import set_prf
 
 def question_sets(datasets: list[Dataset], names: tuple[str, ...]) -> list[tuple[str, list[Dataset]]]:
     build = {"original": lambda d: d, "unseen": paraphrase_dataset, "holdout": holdout_dataset}
-    return [(n, [build[n](d) for d in datasets]) for n in names]
+    return [(n, [holdout2_dataset(d) for d in base_datasets()] if n == "holdout2"
+             else [build[n](d) for d in datasets]) for n in names]
 
 
 def bootstrap_ci(values: list[float], samples: int = 2000, seed: int = 3) -> list[float]:

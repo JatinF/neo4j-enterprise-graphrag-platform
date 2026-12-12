@@ -22,9 +22,36 @@ def _rel_filter(domain: str) -> str:
     return "|".join(sorted({r.name for r in DOMAINS[domain].relationships}))
 
 
+# questions that ask where the evidence disagrees
+_DISAGREEMENT = re.compile(r"\b(conflict\w*|disagree\w*|contradict\w*)\b", re.IGNORECASE)
+
+DIRECTION_CYPHER = """
+UNWIND $ids AS sid
+MATCH (s:ResearchStudy {tenant_id: $tenant, id: sid})-[:REPORTS]->(f:Finding)
+RETURN s.id AS id, collect(DISTINCT f.direction) AS directions
+"""
+
+
+def keep_disagreeing(items: list[Item], directions: dict[str, list[str]]) -> list[Item]:
+    """When studies report both positive and negative outcomes, keep the ones that take a side and
+    record which side as evidence; otherwise there is nothing to separate and items are unchanged."""
+    sides = {d for i in items for d in directions.get(i.id, [])}
+    if not {"positive", "negative"} <= sides:
+        return items
+    out = []
+    for i in items:
+        took = [d for d in directions.get(i.id, []) if d in ("positive", "negative")]
+        if took:
+            out.append(Item(i.id, i.label, i.name, i.score, [*i.evidence, *took]))
+    return out
+
+
 class GraphExpandRetriever:
     """Local search: link entities in the question (falling back to entities mentioned in
-    hybrid-retrieved chunks), then traverse the domain graph to the nearest target nodes."""
+    hybrid-retrieved chunks), then traverse the domain graph to the nearest target nodes.
+
+    When the question names several entities, targets that are nearest to all of them win over
+    targets near only one ("conditions both drugs were studied for")."""
 
     name = "graph_expand"
 
@@ -38,10 +65,17 @@ UNWIND $seeds AS sid
 MATCH (s:Entity {{tenant_id: $tenant, id: sid}})
 MATCH p = (s)-[:{_rel_filter(self.domain)}*1..{int(self.max_hops)}]-(t:Entity)
 WHERE t.tenant_id = $tenant AND t.entity_type = $label AND t.id <> s.id
-WITH t, min(length(p)) AS hops, count(DISTINCT s) AS support, collect(DISTINCT s.id) AS seeds
-WITH collect({{t: t, hops: hops, support: support, seeds: seeds}}) AS rows, min(hops) AS best
+WITH s, t, min(length(p)) AS d
+WITH s, collect({{t: t, d: d}}) AS reached, min(d) AS nearest
+UNWIND reached AS c
+WITH s, c, nearest
+WHERE NOT $shared OR c.d = nearest
+WITH c.t AS t, min(c.d) AS hops, count(DISTINCT s) AS support, collect(DISTINCT s.id) AS seeds
+WITH collect({{t: t, hops: hops, support: support, seeds: seeds}}) AS rows, min(hops) AS best,
+     max(support) AS most
 UNWIND rows AS r
-WITH r WHERE r.hops = best
+WITH r, best, most
+WHERE CASE WHEN $shared AND most > 1 THEN r.support = most ELSE r.hops = best END
 RETURN r.t.id AS id, r.t.name AS name, r.t.entity_type AS label,
        toFloat(r.support) / r.hops AS score, r.seeds AS evidence
 ORDER BY score DESC
@@ -60,9 +94,13 @@ LIMIT 200
             res.warnings.append("no linked entities; seeded from hybrid retrieval")
         if target_label and seeds:
             q = self.cypher()
-            rows = self.graph.read(q, seeds=seeds, tenant=tenant, label=target_label)
+            # only entities the question names are required jointly, not ones guessed from search
+            rows = self.graph.read(q, seeds=seeds, tenant=tenant, label=target_label, shared=len(linked) > 1)
             res.items = [Item(r["id"], r["label"], r["name"], float(r["score"]), r["evidence"]) for r in rows]
             res.cypher.append(q)
+            if res.items and target_label == "ResearchStudy" and _DISAGREEMENT.search(question):
+                found = self.graph.read(DIRECTION_CYPHER, ids=[i.id for i in res.items], tenant=tenant)
+                res.items = keep_disagreeing(res.items, {r["id"]: r["directions"] for r in found})
         res.latency_ms = (time.perf_counter() - t0) * 1000
         return res
 

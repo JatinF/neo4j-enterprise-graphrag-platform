@@ -83,7 +83,52 @@ def run_scale_eval(graph: Graph, embedder: Embedder, scales: list[float], reps: 
 def run_concurrency(graph: Graph, embedder: Embedder, dss, levels, duration_s: float) -> list[dict]:
     work = [(ds, q) for ds in dss for q in ds.questions]
     routers = {ds.domain: RouterRetriever(graph, embedder, ds.domain) for ds in dss}
-    return [_run_level(n, work, routers, duration_s) for n in levels]
+    rows = []
+    for n in levels:
+        with PoolSampler(graph) as pool:
+            started = time.time()
+            row = _run_level(n, work, routers, duration_s)
+        rows.append(row | {"pool_peak_in_use": pool.peak, "pool_mean_in_use": pool.mean,
+                           "started": started, "ended": time.time()})
+    return rows
+
+
+def connections_in_use(driver) -> int | None:
+    """Connections the driver has checked out. Reads driver internals, so None if they change."""
+    try:
+        return sum(c.in_use for conns in list(driver._pool.connections.values()) for c in list(conns))
+    except AttributeError:
+        return None
+
+
+class PoolSampler:
+    """Sample connection-pool use every 100 ms for the duration of a with-block."""
+
+    def __init__(self, graph: Graph):
+        self.graph, self.samples, self.stop = graph, [], threading.Event()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self) -> None:
+        while not self.stop.wait(0.1):
+            n = connections_in_use(self.graph.driver)
+            if n is not None:
+                self.samples.append(n)
+
+    def __enter__(self):
+        self.thread.start()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.stop.set()
+        self.thread.join()
+
+    @property
+    def peak(self) -> int | None:
+        return max(self.samples, default=None)
+
+    @property
+    def mean(self) -> float | None:
+        return round(statistics.fmean(self.samples), 1) if self.samples else None
 
 
 def _load(n: int, work: list, routers: dict, duration_s: float, seed: int = 0) -> tuple[list[float], int]:

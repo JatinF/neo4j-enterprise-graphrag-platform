@@ -42,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--out", default="results/latest")
     b.add_argument("--unseen", action="store_true", help="evaluate held-out paraphrased questions")
     b.add_argument("--holdout", action="store_true", help="evaluate the frozen holdout set")
+    b.add_argument("--holdout2", action="store_true", help="load unseen graphs and evaluate the second holdout")
     ce = sub.add_parser("cypher-eval")
     ce.add_argument("--per-category", type=int, default=3, help="0 runs every question")
     ce.add_argument("--sets", default="original,unseen", help="comma list of original, unseen, holdout")
@@ -114,6 +115,13 @@ def main(argv: list[str] | None = None) -> int:
                 from .datagen.holdout import holdout_dataset
 
                 datasets = [holdout_dataset(d) for d in datasets]
+            if args.holdout2:
+                from .datagen.holdout2 import base_datasets, holdout2_dataset
+                from .ingestion.writer import write_dataset
+
+                datasets = [holdout2_dataset(d) for d in base_datasets()]
+                for ds in datasets:
+                    write_dataset(graph, ds, _embedder(settings))
             result = run_benchmark(graph, _embedder(settings), datasets)
             names = [e["name"] for d in datasets for e in d.entities
                      if e["label"] in ("Organization", "Medication", "Counterparty", "Customer")]
@@ -168,6 +176,12 @@ def main(argv: list[str] | None = None) -> int:
 
             out = Path(args.out)
             out.mkdir(parents=True, exist_ok=True)
+            if "holdout2" in args.sets.split(","):
+                from .datagen.holdout2 import base_datasets
+                from .ingestion.writer import write_dataset
+
+                for ds in base_datasets():
+                    write_dataset(graph, ds, _embedder(settings))
             s = run_cypher_eval(graph, _datasets(1.0), get_llm(settings.llm_provider, settings.llm_model),
                                 args.per_category, tuple(args.sets.split(",")))
             version = graph.read("CALL dbms.components() YIELD versions, edition "
