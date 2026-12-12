@@ -45,9 +45,12 @@ all 163 questions reworded so that no Cypher template matches. This is the more 
 Comparison questions are a known weak spot: hybrid retrieval (0.547) beats the router (0.411).
 
 **LLM-generated Cypher** ([`benchmarks/llm_generated_cypher`](benchmarks/llm_generated_cypher/results/summary.md)):
-with templates disabled, `qwen2.5-coder:3b` reaches F1 0.278 on original and 0.111 on unseen phrasings
-(18 questions each). Small local models are **not** accurate enough for this task. Hosted models were
-[not run](results/llm-provider-comparison/summary.md) because no API keys were configured.
+with templates disabled, `qwen2.5-coder:3b` reaches F1 **0.778** on original and **0.444** on unseen phrasings
+(18 questions each, one run). Before the prompt and arrow-direction fixes it scored 0.278 and 0.111.
+Those fixes were written after reading failures on this same question set, so these are development-set
+figures, **not an independent holdout**. Comparison (conflicting evidence) questions still score 0.
+The [multi-model comparison](results/llm-provider-comparison/summary.md) predates the fixes; hosted models
+were not run because no API keys were configured.
 
 **Neural embeddings** ([`results/neural/summary.md`](results/neural/summary.md), `all-MiniLM-L6-v2`,
 384-d): vector RAG improves to F1 0.347 (from 0.308), but its multi-hop F1 stays at 0.198. Better
