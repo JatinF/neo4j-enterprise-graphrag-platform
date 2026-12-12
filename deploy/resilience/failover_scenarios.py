@@ -3,8 +3,10 @@
     python deploy/resilience/failover_scenarios.py SCENARIO TRIALS
 
 For each trial one fault is injected while four threads write. Recorded per trial:
-  * recovery: fault to the first acknowledgement of a write that started after the fault
-  * longest gap between acknowledgements from the fault until the cluster is healthy again
+  * recovery: fault to the first acknowledged write from a new client that connected after the fault
+    had taken effect (so it measures the cluster, not connections left hanging on the victim)
+  * stall: longest gap between acknowledgements seen by the already-connected writer threads, from
+    the fault until the cluster is healthy again (includes the victim rejoining)
 After all trials every acknowledged write is read back.
 """
 
@@ -88,6 +90,30 @@ def inject(scenario: str, victim: str, cid: str, network: str):
     return lambda: docker("network", "connect", "--alias", victim, network, cid)
 
 
+def probe_recovery(timeout: float = 300) -> float:
+    """Start a new client every half second until one of them gets a write acknowledged."""
+    done: list[float] = []
+
+    def attempt() -> None:
+        d = driver(retry_s=5)
+        try:
+            with d.session(database="neo4j") as s:
+                s.execute_write(lambda tx: tx.run("CREATE (:RecoveryProbe)").consume())
+            done.append(time.monotonic())
+        except Exception:  # not available yet
+            pass
+        finally:
+            d.close()
+
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        threading.Thread(target=attempt, daemon=True).start()
+        time.sleep(0.5)
+        if done:
+            return min(done)
+    raise TimeoutError(f"no new client could write within {timeout}s of the fault")
+
+
 def spread(values: list[float]) -> str:
     return f"min {min(values):.1f} · median {statistics.median(values):.1f} · max {max(values):.1f}"
 
@@ -116,9 +142,7 @@ def main(scenario: str, trials: int) -> int:
             fault = time.monotonic()
             undo = inject(scenario, victim, cid, network)
             try:
-                first = wait_for(lambda since=fault: next((a for s, a, _ in list(load.acks) if s > since), None), 300, 0.2,
-                                 what="a write after the fault")
-                recoveries.append(first - fault)
+                recoveries.append(probe_recovery() - fault)
                 time.sleep(5)
             finally:
                 undo()
@@ -139,9 +163,9 @@ def main(scenario: str, trials: int) -> int:
         if load:
             load.stop.set()
         if recoveries:
-            rep.metrics["fault to first new write acknowledged (s)"] = spread(recoveries)
+            rep.metrics["fault to first write from a new client (s)"] = spread(recoveries)
         if gaps:
-            rep.metrics["longest write stall per trial (s)"] = spread(gaps)
+            rep.metrics["longest stall for connected writers per trial (s)"] = spread(gaps)
         rep.write()
         d.close()
     return 0 if rep.passed else 1
