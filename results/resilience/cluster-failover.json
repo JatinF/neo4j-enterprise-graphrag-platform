@@ -1,0 +1,46 @@
+{
+  "title": "Neo4j Enterprise cluster failover",
+  "scope": "Three primaries in Docker containers on one CI runner (evaluation licence). Not a multi-host or multi-zone deployment; no TLS.",
+  "generated_at": "2026-12-12T04:34:35.027335+00:00",
+  "passed": true,
+  "metrics": {
+    "writer kill to next acknowledged write (s)": 22.1
+  },
+  "checks": [
+    {
+      "check": "cluster formed",
+      "ok": true,
+      "detail": "3 servers enabled, database neo4j online on 3 members, 1 writer"
+    },
+    {
+      "check": "platform migrations and seed on cluster",
+      "ok": true,
+      "detail": "1678 entities written"
+    },
+    {
+      "check": "writer failover",
+      "ok": true,
+      "detail": "killed server1; server2 became writer"
+    },
+    {
+      "check": "no acknowledged write lost",
+      "ok": true,
+      "detail": "100 acknowledged, 0 missing"
+    },
+    {
+      "check": "killed server rejoins",
+      "ok": true,
+      "detail": "server1 online again"
+    },
+    {
+      "check": "writes refused without quorum",
+      "ok": true,
+      "detail": "2 of 3 servers down: TransientError"
+    },
+    {
+      "check": "writes resume after quorum restored",
+      "ok": true,
+      "detail": "0 acknowledged writes missing"
+    }
+  ]
+}

@@ -86,9 +86,20 @@ Run by the [`deployment-validation`](.github/workflows/deployment-validation.yml
 | Neo4j 5.26 **Enterprise**, single instance (container) | Migrations, 19 indexes online, seeding, 88/88 template Text2Cypher, latency | [neo4j-validation.md](results/deployment-validation/neo4j-validation.md) |
 | Kubernetes (kind) + Helm, Neo4j **Community**, one API replica | Health, readiness, auth, cited query, guardrails, Prometheus metrics, pod status | [kubernetes-helm-validation.md](results/deployment-validation/kubernetes-helm-validation.md) |
 
-**Not demonstrated:** a live AuraDB deployment, TLS, three-primary clustering and failover, backup/restore
-and disaster recovery, autoscaling under load, database-level RBAC, CDC (Kafka/Debezium), PostgreSQL
-migration, and applying the Terraform to AWS EKS.
+### Resilience and change data capture
+
+Run by the [`resilience`](.github/workflows/resilience.yml) workflow in containers on CI runners.
+
+| Test | Result | Report |
+|---|---|---|
+| Three-primary Enterprise cluster: writer killed, then quorum lost | New writer elected; next write acknowledged 22.1 s after the kill; 0 of 100 acknowledged writes lost; writes refused with 2 of 3 servers down | [cluster-failover.md](results/resilience/cluster-failover.md) |
+| Online backup, server and data destroyed, restore to a new server | 5,887 nodes and 16,986 relationships with identical content hash; verified in 29.2 s; writes after the backup are lost | [backup-restore.md](results/resilience/backup-restore.md) |
+| PostgreSQL → Debezium → Kafka → Neo4j | Initial load, insert, update, delete, consumer restart and full replay all reconcile with the source | [cdc.md](results/resilience/cdc.md) |
+
+These are single-host functional tests on small synthetic graphs, not production or multi-zone evidence.
+
+**Not demonstrated:** a live AuraDB deployment, TLS, multi-host or multi-zone clustering, autoscaling under
+load, database-level RBAC and applying the Terraform to AWS EKS.
 
 ## What it demonstrates
 
