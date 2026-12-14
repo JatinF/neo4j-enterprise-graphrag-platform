@@ -196,6 +196,93 @@ flowchart LR
   class CH,DOC,COM lex
 ```
 
+## Deployment & High-Availability Topology
+
+```mermaid
+flowchart TB
+  subgraph EDGE["Edge & Ingress"]
+    direction LR
+    INGRESS["HTTPS / TLS Ingress<br/>Rate Limiting · JWT Verification"]
+  end
+
+  subgraph K8S["Kubernetes / AWS EKS (Helm)"]
+    direction TB
+    subgraph APP["Stateless Application Tier (HPA)"]
+      direction LR
+      API1["FastAPI Pod 1<br/>R1-R6 Engine · Guardrails"]
+      API2["FastAPI Pod 2<br/>R1-R6 Engine · Guardrails"]
+      UI_POD["React + Cytoscape.js<br/>Static UI"]
+    end
+    subgraph CDC_TIER["Streaming CDC Pipeline"]
+      direction LR
+      PG[("PostgreSQL<br/>Source OLTP")] --> DBZ["Debezium<br/>CDC Connector"] --> KFK["Apache Kafka<br/>Change Events"] --> CONS["CDC Consumer<br/>Idempotent MERGE"]
+    end
+  end
+
+  subgraph CLUSTER["Neo4j 5 Enterprise Cluster (3-Primary HA)"]
+    direction LR
+    P1[("Primary 1<br/>Raft Leader · Writes")]
+    P2[("Primary 2<br/>Raft Follower · Reads")]
+    P3[("Primary 3<br/>Raft Follower · Reads")]
+    P1 <-->|"Raft Consensus"| P2
+    P2 <-->|"Raft Consensus"| P3
+    P1 <-->|"Raft Consensus"| P3
+  end
+
+  subgraph MON["Observability & Backup"]
+    direction LR
+    PROM["Prometheus<br/>/metrics · Neo4j JMX"]
+    GRAF["Grafana<br/>Latency · Guardrails · HA"]
+    BKP[("Online Backup<br/>Point-in-Time Restore")]
+  end
+
+  INGRESS --> UI_POD
+  INGRESS --> API1
+  INGRESS --> API2
+  API1 -->|"READ / WRITE routing"| CLUSTER
+  API2 -->|"READ / WRITE routing"| CLUSTER
+  CONS -->|"batched UNWIND"| P1
+  APP -. "scrape" .-> PROM
+  CLUSTER -. "scrape" .-> PROM
+  PROM --> GRAF
+  P2 -. "online backup" .-> BKP
+
+  classDef edge fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
+  classDef app fill:#f0f9ff,stroke:#0284c7,color:#0c4a6e
+  classDef cdc fill:#faf5ff,stroke:#7c3aed,color:#3b0764
+  classDef neo fill:#ecfdf5,stroke:#059669,color:#064e3b
+  classDef mon fill:#f8fafc,stroke:#475569,color:#0f172a
+
+  class INGRESS edge
+  class API1,API2,UI_POD app
+  class PG,DBZ,KFK,CONS cdc
+  class P1,P2,P3 neo
+  class PROM,GRAF,BKP mon
+```
+
+## Security, Multi-Tenancy & Guardrails
+
+```mermaid
+flowchart LR
+  REQ["Incoming Request<br/>Bearer JWT / OIDC"] --> AUTHN["AuthN & Claims<br/>sub · role · tenant_id"]
+  AUTHN --> RBAC["5-Role API RBAC<br/>viewer · analyst · investigator<br/>auditor · admin"]
+  RBAC --> SCOPE["Tenant Isolation<br/>Mandatory $tenant_id<br/>Predicate Injection"]
+  SCOPE --> GATE["Cypher Guardrail Gate<br/>1. Deny writes & admin procs<br/>2. Enforce bounded path hops<br/>3. Inject LIMIT ceiling<br/>4. Verify EXPLAIN plan"]
+  GATE -->|"Approved"| RO_TX["Neo4j Read-Only Tx<br/>Enterprise RBAC · Timeout"]
+  GATE -->|"Blocked"| DENY["400 / 403 Reject<br/>Log Security Event"]
+  RO_TX --> REDACT["Role-Based Redaction<br/>Mask Sensitive Properties"]
+  REDACT --> AUDIT[("Append-Only Audit Log<br/>Query · Cypher · Latency · Role")]
+  DENY --> AUDIT
+
+  classDef sec fill:#fff7ed,stroke:#c2410c,color:#7c2d12
+  classDef ok fill:#ecfdf5,stroke:#059669,color:#064e3b
+  classDef err fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
+
+  class REQ,AUTHN,RBAC,SCOPE,GATE,REDACT,AUDIT sec
+  class RO_TX ok
+  class DENY err
+```
+
 ## One canonical graph, two layers
 
 * **Domain graph**: every node carries `:Entity` plus its ontology class (`:Entity:Medication`), with
@@ -212,17 +299,17 @@ flowchart LR
 | Driver, managed transactions, EXPLAIN/PROFILE | `src/graphrag_platform/db.py` |
 | Versioned schema migrations | `cypher/migrations`, `migrate.py` |
 | Ontology (OWL + SHACL generated) | `ontology.py`, `scripts/export_owl.py`, `ontology/` |
-| Synthetic data with ground truth | `datagen/` |
+| Synthetic data & holdout benchmarks | `datagen/`, `datagen/holdout2.py` |
 | Batched, idempotent ingestion | `ingestion/writer.py` |
 | LLM KG construction (neo4j-graphrag SimpleKGPipeline) | `ingestion/unstructured.py` |
-| Entity resolution | `resolution.py` |
+| Entity resolution (RapidFuzz + GDS WCC + APOC merge) | `resolution.py` |
 | Retrievers R1-R4, R6 | `retrieval/` |
 | GDS (PageRank, Leiden) + R5 global search | `gds.py` |
 | Text2Cypher guardrails | `guardrails.py` |
 | LangChain / LlamaIndex adapters, LangGraph agent | `adapters.py` |
 | Citations + evidence subgraph | `explain.py` |
-| Benchmark + metrics | `eval/` |
-| AuthN/Z, redaction, audit | `security.py`, `cypher/security/rbac_enterprise.cypher` |
+| Benchmark, scale & Cypher eval | `eval/`, `eval/scale_eval.py`, `eval/cypher_eval.py` |
+| AuthN/Z, redaction, audit, Enterprise RBAC & TLS tests | `security.py`, `cypher/security/rbac_enterprise.cypher`, `deploy/security/` |
 | PROFILE case studies | `perf.py` |
 | API / UI | `api/main.py`, `ui/` |
-| Deploy | `docker-compose.yml`, `Dockerfile`, `deploy/helm` |
+| Deploy, HA failover, CDC & K8s HPA | `docker-compose.yml`, `Dockerfile`, `deploy/helm`, `deploy/kind/`, `deploy/resilience/` |
