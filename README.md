@@ -340,7 +340,7 @@ flowchart LR
   class CH,DOC,COM lex
 ```
 
-Details: [docs/architecture.md](docs/architecture.md).
+Details, including **Deployment & High-Availability Topology** and **Security / Guardrails Architecture** diagrams: [docs/architecture.md](docs/architecture.md).
 
 ## Quick start
 
