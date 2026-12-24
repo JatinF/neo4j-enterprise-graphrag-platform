@@ -1,5 +1,11 @@
 # Architecture
 
+![Neo4j Enterprise GraphRAG Platform Architecture](diagrams/architecture.svg)
+
+*Editable Excalidraw source: [`docs/diagrams/architecture.excalidraw`](diagrams/architecture.excalidraw) (regenerated via `python scripts/generate_architecture_diagram.py`).*
+
+## System diagram (Mermaid)
+
 ```mermaid
 flowchart TB
   subgraph Clients["Clients & Integrations"]
