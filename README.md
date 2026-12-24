@@ -144,6 +144,13 @@ gold answers.
 
 ## Architecture
 
+![Neo4j Enterprise GraphRAG Platform Architecture](docs/diagrams/architecture.svg)
+
+*Editable Excalidraw source: [`docs/diagrams/architecture.excalidraw`](docs/diagrams/architecture.excalidraw) (open in [excalidraw.com](https://excalidraw.com) or the VS Code Excalidraw extension; regenerated via `python scripts/generate_architecture_diagram.py`).*
+
+<details>
+<summary>Interactive Mermaid architecture diagram</summary>
+
 ```mermaid
 flowchart TB
   subgraph Clients["Clients & Integrations"]
@@ -244,6 +251,8 @@ flowchart TB
   class SRC,CHUNK,EXTR,ER,ONT ing
   class LLM,EVAL,OBS ops
 ```
+
+</details>
 
 ### Query flow
 
